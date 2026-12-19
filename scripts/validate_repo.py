@@ -24,6 +24,7 @@ REQUIRED = [
     'theory/理论精要_v1.2_20261220.md',
     'theory/理论精要_v1.2.2_20261220.md',
     'docs/公开审阅与复现指南.md',
+    'docs/全面检查核验记录_v1.2.2.md',
     'research/v22/anchor_theory_tests.json',
     'research/v23/execution_boundary_tests.json',
     'research/v23/execution_aware_gap_tests.json',
