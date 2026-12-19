@@ -8,6 +8,7 @@
 | `v23/` | v0.2 | 99 日执行边界、GAP_LO 扫描、实盘成交质量、盘前覆盖 | A（可复算历史样本，实盘仅 6 笔） |
 | `v24/` | v1.0 | 3 日 tick 条件执行四分位、虚拟价误差、10:30 五档容量、实盘订单规模 | A（tick 仅 3 日）/ B（容量静态下界） |
 | `v25/` | v1.1 | 476 笔毛收益-深度仿射拟合与边界几何校准 | B（探索性，斜率不显著） |
+| `v26/` | v1.2 | H9–H12 样本内复核、限价路径选择分解、执行前沿边界解、容量时间窗、4 日 tick 对照 | A/B（99 日可复算；路径与 tick 为探索性） |
 
 ## 证据等级
 
@@ -22,6 +23,7 @@
 ```bash
 python desk/theory_v1_tests.py
 python desk/theory_v1_1_tests.py
+python desk/theory_v1_2_tests.py
 ```
 
 `v24/live_auction_fills_sanitized.jsonl` 只保留 `t`、`symbol`、`fill_px`、`fill_vol` 四个字段，供缺少本机日志时回退。v22/v23 的脚本与 JSON 保留了原策略库口径；其中依赖本机路径的脚本已改为环境变量。若缺少原始数据，脚本会报错而不是伪造输出。
