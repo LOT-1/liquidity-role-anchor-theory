@@ -13,7 +13,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 REQUIRED = [
     'README.md', 'VERSION', 'CHANGELOG.md', 'ROADMAP.md',
-    'ITERATION_PROTOCOL.md', 'CITATION.cff',
+    'ITERATION_PROTOCOL.md', 'CITATION.cff', 'LICENSE.md',
     'theory/README.md',
     'theory/流动性角色与锚定价差理论_v1.0_20261220.md',
     'theory/流动性角色与锚定价差理论_v1.1_20261220.md',
@@ -22,6 +22,8 @@ REQUIRED = [
     'theory/理论精要_v1.0_20261220.md',
     'theory/理论精要_v1.1_20261220.md',
     'theory/理论精要_v1.2_20261220.md',
+    'theory/理论精要_v1.2.2_20261220.md',
+    'docs/公开审阅与复现指南.md',
     'research/v22/anchor_theory_tests.json',
     'research/v23/execution_boundary_tests.json',
     'research/v23/execution_aware_gap_tests.json',
