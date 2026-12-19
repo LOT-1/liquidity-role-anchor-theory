@@ -19,10 +19,12 @@ REQUIRED = [
     'theory/流动性角色与锚定价差理论_v1.1_20261220.md',
     'theory/流动性角色与锚定价差理论_v1.2_20261220.md',
     'theory/流动性角色与锚定价差理论_v1.2.1_附注_20261220.md',
+    'theory/流动性角色与锚定价差理论_v1.3_20261220.md',
     'theory/理论精要_v1.0_20261220.md',
     'theory/理论精要_v1.1_20261220.md',
     'theory/理论精要_v1.2_20261220.md',
     'theory/理论精要_v1.2.2_20261220.md',
+    'theory/理论精要_v1.3_20261220.md',
     'docs/公开审阅与复现指南.md',
     'docs/全面检查核验记录_v1.2.2.md',
     'research/v22/anchor_theory_tests.json',
@@ -35,6 +37,10 @@ REQUIRED = [
     'research/v26/robustness.json',
     'research/v26/README.md',
     'research/v26/PREREGISTRATION.md',
+    'research/v27/README.md',
+    'research/v27/simulation_lab.json',
+    'lab/README.md',
+    'lab/frontier_lab.py',
     'desk/theory_v1_tests.py', 'desk/theory_v1_1_tests.py', 'desk/theory_v1_2_tests.py',
     'desk/theory_v1_2_robustness.py',
 ]
@@ -71,6 +77,17 @@ def check_version(errors):
         errors.append('CHANGELOG has no version header')
     elif m.group(1) != ver:
         errors.append('VERSION %s != changelog top %s' % (ver, m.group(1)))
+    cit = io.open(os.path.join(ROOT, 'CITATION.cff'), encoding='utf-8').read()
+    cm = re.search(r'^version:\s*"([0-9]+\.[0-9]+\.[0-9]+)"', cit, re.M)
+    if not cm:
+        errors.append('CITATION.cff has no version field')
+    elif cm.group(1) != ver:
+        errors.append('VERSION %s != CITATION.cff version %s' % (ver, cm.group(1)))
+    rm = re.search(r'\*\*版本：v([0-9]+\.[0-9]+\.[0-9]+)', io.open(os.path.join(ROOT, 'README.md'), encoding='utf-8').read())
+    if not rm:
+        errors.append('README has no version banner')
+    elif rm.group(1) != ver:
+        errors.append('VERSION %s != README banner %s' % (ver, rm.group(1)))
 
 
 def check_sensitive(rel, text, errors):
