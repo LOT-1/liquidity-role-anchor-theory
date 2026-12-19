@@ -10,6 +10,7 @@
 | `v25/` | v1.1 | 476 笔毛收益-深度仿射拟合与边界几何校准 | B（探索性，斜率不显著） |
 | `v26/` | v1.2 / v1.2.1 | H9–H12 样本内复核、限价路径选择分解、执行前沿边界解、容量时间窗、4 日 tick 对照；v1.2.1 成本、成交规则、分位、分半与三日 tick 前收校验 | A/B（99 日可复算；路径与 tick 为探索性） |
 | `v27/` | v1.3 | 命题 14 的 v1.2 数值会计重写与固定种子合成实验台；不含新真实市场样本 | C（分析推导与合成演示） |
+| `v28/` | v1.4 | 99 日 top5 阈值曲线实测、2000 次日聚类 bootstrap、分半/跳空分位/top3-5-10/成本敏感性、命题 16 分解与 H15 方向迁移 | B/C（同源分钟样本的探索性证据；H15 退化一致） |
 
 ## 证据等级
 
@@ -27,6 +28,7 @@ python desk/theory_v1_1_tests.py
 python desk/theory_v1_2_tests.py
 python desk/theory_v1_2_robustness.py
 python lab/frontier_lab.py
+python lab/threshold_curves.py
 ```
 
 `v24/live_auction_fills_sanitized.jsonl` 只保留 `t`、`symbol`、`fill_px`、`fill_vol` 四个字段，供缺少本机日志时回退。v22/v23 的脚本与 JSON 保留了原策略库口径；其中依赖本机路径的脚本已改为环境变量。若缺少原始数据，脚本会报错而不是伪造输出。

@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 title: "流动性角色与锚定价差理论（Liquidity-Role and Anchor-Spread Theory）"
-version: "1.3.0"
+version: "1.4.0"
 date-released: "2026-12-20"
 authors:
   - name: "LOT-1"
@@ -14,5 +14,7 @@ keywords:
   - 市场微观结构
   - 执行前沿
   - 阈值判据
+  - 保本成交门槛
   - 合成实验
+  - 块状 bootstrap
 repository-code: "https://github.com/LOT-1/liquidity-role-anchor-theory"
