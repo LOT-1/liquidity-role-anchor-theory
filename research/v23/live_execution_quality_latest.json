@@ -1,0 +1,126 @@
+{
+  "generated_at": "2026-12-20 00:20:36",
+  "audit_files": [
+    "cb_auction_audit.jsonl"
+  ],
+  "summary_all": {
+    "n": 6,
+    "wedge_mean_pct": 0.0618,
+    "wedge_median_pct": 0.3865,
+    "f_mean": 0.8977,
+    "f_median": 0.93,
+    "gap_down_n": 4,
+    "gap_down_wedge_mean_pct": 0.5815,
+    "gap_down_f_mean": 0.7422,
+    "gap_up_n": 2,
+    "gap_up_wedge_mean_pct": -0.9775,
+    "gap_up_f_mean": 1.2085,
+    "breakeven_wedge_pct_10bp": 0.625,
+    "gap_down_margin_pct": 0.0435,
+    "gap_down_status": "BELOW_BREAKEVEN",
+    "note": "仅 gap_down（低开，g>0）的楔子可直接与 break-even 比较；全样本混入高开负楔子，不能直接下结论。"
+  },
+  "summary_by_day": {
+    "2026-12-14": {
+      "n": 2,
+      "wedge_mean_pct": -0.9775,
+      "wedge_median_pct": -0.9775,
+      "f_mean": 1.2085,
+      "f_median": 1.2085,
+      "gap_down_n": 0,
+      "gap_down_wedge_mean_pct": null,
+      "gap_down_f_mean": null,
+      "gap_up_n": 2,
+      "gap_up_wedge_mean_pct": -0.9775,
+      "gap_up_f_mean": 1.2085
+    },
+    "2026-12-17": {
+      "n": 4,
+      "wedge_mean_pct": 0.5815,
+      "wedge_median_pct": 0.6635,
+      "f_mean": 0.7422,
+      "f_median": 0.767,
+      "gap_down_n": 4,
+      "gap_down_wedge_mean_pct": 0.5815,
+      "gap_down_f_mean": 0.7422,
+      "gap_up_n": 0,
+      "gap_up_wedge_mean_pct": null,
+      "gap_up_f_mean": null
+    }
+  },
+  "fills": [
+    {
+      "file": "cb_auction_audit.jsonl",
+      "day": "2026-12-14",
+      "symbol": "SHSE.113703",
+      "pre_close": 143.85,
+      "open": 146.0,
+      "fill_px": 143.6957,
+      "gap_open_pct": 1.495,
+      "g_pct": -1.473,
+      "wedge_pct": -1.578,
+      "f": 1.072
+    },
+    {
+      "file": "cb_auction_audit.jsonl",
+      "day": "2026-12-14",
+      "symbol": "SHSE.118065",
+      "pre_close": 135.419,
+      "open": 135.8,
+      "fill_px": 135.2876,
+      "gap_open_pct": 0.281,
+      "g_pct": -0.281,
+      "wedge_pct": -0.377,
+      "f": 1.345
+    },
+    {
+      "file": "cb_auction_audit.jsonl",
+      "day": "2026-12-17",
+      "symbol": "SHSE.110084",
+      "pre_close": 118.996,
+      "open": 117.0,
+      "fill_px": 117.883,
+      "gap_open_pct": -1.677,
+      "g_pct": 1.706,
+      "wedge_pct": 0.755,
+      "f": 0.442
+    },
+    {
+      "file": "cb_auction_audit.jsonl",
+      "day": "2026-12-17",
+      "symbol": "SHSE.113066",
+      "pre_close": 126.99,
+      "open": 126.609,
+      "fill_px": 126.863,
+      "gap_open_pct": -0.3,
+      "g_pct": 0.301,
+      "wedge_pct": 0.201,
+      "f": 0.667
+    },
+    {
+      "file": "cb_auction_audit.jsonl",
+      "day": "2026-12-17",
+      "symbol": "SHSE.113652",
+      "pre_close": 117.74,
+      "open": 116.666,
+      "fill_px": 117.5974,
+      "gap_open_pct": -0.912,
+      "g_pct": 0.921,
+      "wedge_pct": 0.798,
+      "f": 0.867
+    },
+    {
+      "file": "cb_auction_audit.jsonl",
+      "day": "2026-12-17",
+      "symbol": "SZSE.123216",
+      "pre_close": 104.6,
+      "open": 104.001,
+      "fill_px": 104.596,
+      "gap_open_pct": -0.573,
+      "g_pct": 0.576,
+      "wedge_pct": 0.572,
+      "f": 0.993
+    }
+  ],
+  "note": "样本仅含真实竞价审计成交；wedge_pct=fill_px/open-1；g_pct=pre_close/open-1；f=(fill_px-open)/(pre_close-open)，可为负或大于1。"
+}

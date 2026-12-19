@@ -1,0 +1,662 @@
+{
+  "sample": {
+    "start": "2026-07-15",
+    "end": "2026-12-08",
+    "days": 99,
+    "cost_bp": 10.0,
+    "note": "只读扫描；GAP_LO 是候选优化，不据此直接改生产。"
+  },
+  "base_gap_lo": -6.0,
+  "base": {
+    "f0.00": {
+      "days": 99,
+      "mean_pct": 0.552,
+      "t": 3.74,
+      "win_rate_pct": 64.6,
+      "max_dd_pct": -3.61,
+      "cum_pct": 70.67
+    },
+    "f0.27": {
+      "days": 99,
+      "mean_pct": 0.2467,
+      "t": 1.72,
+      "win_rate_pct": 57.6,
+      "max_dd_pct": -7.09,
+      "cum_pct": 26.37
+    },
+    "f0.50": {
+      "days": 99,
+      "mean_pct": -0.0108,
+      "t": -0.08,
+      "win_rate_pct": 50.5,
+      "max_dd_pct": -13.64,
+      "cum_pct": -2.03
+    },
+    "f0.74": {
+      "days": 99,
+      "mean_pct": -0.2772,
+      "t": -1.96,
+      "win_rate_pct": 36.4,
+      "max_dd_pct": -26.2,
+      "cum_pct": -24.77
+    }
+  },
+  "scan": [
+    {
+      "gap_lo": -4.0,
+      "picks_differ_days": 5,
+      "f0.00": {
+        "days": 99,
+        "mean_pct": 0.5509,
+        "t": 4.06,
+        "win_rate_pct": 65.7,
+        "max_dd_pct": -3.43,
+        "cum_pct": 70.77,
+        "diff_vs_base_pct": -0.0011,
+        "diff_t": -0.03
+      },
+      "f0.27": {
+        "days": 99,
+        "mean_pct": 0.2532,
+        "t": 1.92,
+        "win_rate_pct": 58.6,
+        "max_dd_pct": -6.57,
+        "cum_pct": 27.37,
+        "diff_vs_base_pct": 0.0064,
+        "diff_t": 0.19
+      },
+      "f0.50": {
+        "days": 99,
+        "mean_pct": 0.0018,
+        "t": 0.01,
+        "win_rate_pct": 51.5,
+        "max_dd_pct": -11.59,
+        "cum_pct": -0.64,
+        "diff_vs_base_pct": 0.0127,
+        "diff_t": 0.36
+      },
+      "f0.74": {
+        "days": 99,
+        "mean_pct": -0.2582,
+        "t": -1.97,
+        "win_rate_pct": 36.4,
+        "max_dd_pct": -24.47,
+        "cum_pct": -23.23,
+        "diff_vs_base_pct": 0.019,
+        "diff_t": 0.52
+      }
+    },
+    {
+      "gap_lo": -3.5,
+      "picks_differ_days": 10,
+      "f0.00": {
+        "days": 99,
+        "mean_pct": 0.5643,
+        "t": 4.11,
+        "win_rate_pct": 66.7,
+        "max_dd_pct": -3.43,
+        "cum_pct": 73.0,
+        "diff_vs_base_pct": 0.0123,
+        "diff_t": 0.31
+      },
+      "f0.27": {
+        "days": 99,
+        "mean_pct": 0.2764,
+        "t": 2.05,
+        "win_rate_pct": 59.6,
+        "max_dd_pct": -6.57,
+        "cum_pct": 30.28,
+        "diff_vs_base_pct": 0.0297,
+        "diff_t": 0.77
+      },
+      "f0.50": {
+        "days": 99,
+        "mean_pct": 0.0332,
+        "t": 0.25,
+        "win_rate_pct": 50.5,
+        "max_dd_pct": -11.59,
+        "cum_pct": 2.45,
+        "diff_vs_base_pct": 0.044,
+        "diff_t": 1.16
+      },
+      "f0.74": {
+        "days": 99,
+        "mean_pct": -0.2187,
+        "t": -1.64,
+        "win_rate_pct": 37.4,
+        "max_dd_pct": -22.73,
+        "cum_pct": -20.18,
+        "diff_vs_base_pct": 0.0585,
+        "diff_t": 1.53
+      }
+    },
+    {
+      "gap_lo": -3.0,
+      "picks_differ_days": 14,
+      "f0.00": {
+        "days": 99,
+        "mean_pct": 0.5792,
+        "t": 4.21,
+        "win_rate_pct": 66.7,
+        "max_dd_pct": -3.43,
+        "cum_pct": 75.55,
+        "diff_vs_base_pct": 0.0272,
+        "diff_t": 0.77
+      },
+      "f0.27": {
+        "days": 99,
+        "mean_pct": 0.2956,
+        "t": 2.2,
+        "win_rate_pct": 59.6,
+        "max_dd_pct": -6.2,
+        "cum_pct": 32.78,
+        "diff_vs_base_pct": 0.0488,
+        "diff_t": 1.39
+      },
+      "f0.50": {
+        "days": 99,
+        "mean_pct": 0.0559,
+        "t": 0.42,
+        "win_rate_pct": 51.5,
+        "max_dd_pct": -11.16,
+        "cum_pct": 4.78,
+        "diff_vs_base_pct": 0.0667,
+        "diff_t": 1.85
+      },
+      "f0.74": {
+        "days": 99,
+        "mean_pct": -0.1924,
+        "t": -1.45,
+        "win_rate_pct": 38.4,
+        "max_dd_pct": -21.87,
+        "cum_pct": -18.06,
+        "diff_vs_base_pct": 0.0848,
+        "diff_t": 2.23
+      }
+    },
+    {
+      "gap_lo": -2.8,
+      "picks_differ_days": 19,
+      "f0.00": {
+        "days": 99,
+        "mean_pct": 0.5621,
+        "t": 4.15,
+        "win_rate_pct": 66.7,
+        "max_dd_pct": -3.43,
+        "cum_pct": 72.66,
+        "diff_vs_base_pct": 0.01,
+        "diff_t": 0.25
+      },
+      "f0.27": {
+        "days": 99,
+        "mean_pct": 0.285,
+        "t": 2.13,
+        "win_rate_pct": 60.6,
+        "max_dd_pct": -6.2,
+        "cum_pct": 31.41,
+        "diff_vs_base_pct": 0.0383,
+        "diff_t": 1.02
+      },
+      "f0.50": {
+        "days": 99,
+        "mean_pct": 0.0508,
+        "t": 0.38,
+        "win_rate_pct": 51.5,
+        "max_dd_pct": -11.16,
+        "cum_pct": 4.26,
+        "diff_vs_base_pct": 0.0616,
+        "diff_t": 1.66
+      },
+      "f0.74": {
+        "days": 99,
+        "mean_pct": -0.1918,
+        "t": -1.44,
+        "win_rate_pct": 38.4,
+        "max_dd_pct": -21.54,
+        "cum_pct": -18.02,
+        "diff_vs_base_pct": 0.0854,
+        "diff_t": 2.22
+      }
+    },
+    {
+      "gap_lo": -2.6,
+      "picks_differ_days": 24,
+      "f0.00": {
+        "days": 99,
+        "mean_pct": 0.5768,
+        "t": 4.34,
+        "win_rate_pct": 67.7,
+        "max_dd_pct": -3.16,
+        "cum_pct": 75.24,
+        "diff_vs_base_pct": 0.0248,
+        "diff_t": 0.61
+      },
+      "f0.27": {
+        "days": 99,
+        "mean_pct": 0.3044,
+        "t": 2.33,
+        "win_rate_pct": 62.6,
+        "max_dd_pct": -6.18,
+        "cum_pct": 34.0,
+        "diff_vs_base_pct": 0.0577,
+        "diff_t": 1.47
+      },
+      "f0.50": {
+        "days": 99,
+        "mean_pct": 0.0741,
+        "t": 0.57,
+        "win_rate_pct": 52.5,
+        "max_dd_pct": -10.48,
+        "cum_pct": 6.74,
+        "diff_vs_base_pct": 0.0849,
+        "diff_t": 2.14
+      },
+      "f0.74": {
+        "days": 99,
+        "mean_pct": -0.1645,
+        "t": -1.26,
+        "win_rate_pct": 39.4,
+        "max_dd_pct": -20.02,
+        "cum_pct": -15.74,
+        "diff_vs_base_pct": 0.1127,
+        "diff_t": 2.73
+      }
+    },
+    {
+      "gap_lo": -2.4,
+      "picks_differ_days": 30,
+      "f0.00": {
+        "days": 99,
+        "mean_pct": 0.5792,
+        "t": 4.3,
+        "win_rate_pct": 67.7,
+        "max_dd_pct": -3.55,
+        "cum_pct": 75.61,
+        "diff_vs_base_pct": 0.0272,
+        "diff_t": 0.63
+      },
+      "f0.27": {
+        "days": 99,
+        "mean_pct": 0.3124,
+        "t": 2.36,
+        "win_rate_pct": 62.6,
+        "max_dd_pct": -7.15,
+        "cum_pct": 35.04,
+        "diff_vs_base_pct": 0.0657,
+        "diff_t": 1.59
+      },
+      "f0.50": {
+        "days": 99,
+        "mean_pct": 0.0868,
+        "t": 0.66,
+        "win_rate_pct": 51.5,
+        "max_dd_pct": -11.3,
+        "cum_pct": 8.06,
+        "diff_vs_base_pct": 0.0976,
+        "diff_t": 2.34
+      },
+      "f0.74": {
+        "days": 99,
+        "mean_pct": -0.1471,
+        "t": -1.12,
+        "win_rate_pct": 39.4,
+        "max_dd_pct": -18.96,
+        "cum_pct": -14.29,
+        "diff_vs_base_pct": 0.1301,
+        "diff_t": 2.99
+      }
+    },
+    {
+      "gap_lo": -2.2,
+      "picks_differ_days": 32,
+      "f0.00": {
+        "days": 99,
+        "mean_pct": 0.5542,
+        "t": 4.19,
+        "win_rate_pct": 66.7,
+        "max_dd_pct": -2.91,
+        "cum_pct": 71.4,
+        "diff_vs_base_pct": 0.0022,
+        "diff_t": 0.05
+      },
+      "f0.27": {
+        "days": 99,
+        "mean_pct": 0.2945,
+        "t": 2.25,
+        "win_rate_pct": 60.6,
+        "max_dd_pct": -6.75,
+        "cum_pct": 32.7,
+        "diff_vs_base_pct": 0.0477,
+        "diff_t": 1.04
+      },
+      "f0.50": {
+        "days": 99,
+        "mean_pct": 0.0747,
+        "t": 0.57,
+        "win_rate_pct": 50.5,
+        "max_dd_pct": -10.76,
+        "cum_pct": 6.8,
+        "diff_vs_base_pct": 0.0855,
+        "diff_t": 1.85
+      },
+      "f0.74": {
+        "days": 99,
+        "mean_pct": -0.1531,
+        "t": -1.18,
+        "win_rate_pct": 39.4,
+        "max_dd_pct": -19.19,
+        "cum_pct": -14.78,
+        "diff_vs_base_pct": 0.1241,
+        "diff_t": 2.57
+      }
+    },
+    {
+      "gap_lo": -2.0,
+      "picks_differ_days": 38,
+      "f0.00": {
+        "days": 99,
+        "mean_pct": 0.468,
+        "t": 3.64,
+        "win_rate_pct": 65.7,
+        "max_dd_pct": -4.33,
+        "cum_pct": 57.51,
+        "diff_vs_base_pct": -0.0841,
+        "diff_t": -1.57
+      },
+      "f0.27": {
+        "days": 99,
+        "mean_pct": 0.2185,
+        "t": 1.71,
+        "win_rate_pct": 59.6,
+        "max_dd_pct": -9.08,
+        "cum_pct": 23.15,
+        "diff_vs_base_pct": -0.0282,
+        "diff_t": -0.55
+      },
+      "f0.50": {
+        "days": 99,
+        "mean_pct": 0.0075,
+        "t": 0.06,
+        "win_rate_pct": 50.5,
+        "max_dd_pct": -13.22,
+        "cum_pct": -0.06,
+        "diff_vs_base_pct": 0.0183,
+        "diff_t": 0.36
+      },
+      "f0.74": {
+        "days": 99,
+        "mean_pct": -0.2115,
+        "t": -1.64,
+        "win_rate_pct": 41.4,
+        "max_dd_pct": -23.76,
+        "cum_pct": -19.56,
+        "diff_vs_base_pct": 0.0657,
+        "diff_t": 1.26
+      }
+    },
+    {
+      "gap_lo": -1.8,
+      "picks_differ_days": 45,
+      "f0.00": {
+        "days": 99,
+        "mean_pct": 0.4242,
+        "t": 3.32,
+        "win_rate_pct": 63.6,
+        "max_dd_pct": -5.61,
+        "cum_pct": 50.87,
+        "diff_vs_base_pct": -0.1279,
+        "diff_t": -1.69
+      },
+      "f0.27": {
+        "days": 99,
+        "mean_pct": 0.189,
+        "t": 1.48,
+        "win_rate_pct": 58.6,
+        "max_dd_pct": -7.75,
+        "cum_pct": 19.62,
+        "diff_vs_base_pct": -0.0577,
+        "diff_t": -0.8
+      },
+      "f0.50": {
+        "days": 99,
+        "mean_pct": -0.0101,
+        "t": -0.08,
+        "win_rate_pct": 52.5,
+        "max_dd_pct": -14.19,
+        "cum_pct": -1.78,
+        "diff_vs_base_pct": 0.0008,
+        "diff_t": 0.01
+      },
+      "f0.74": {
+        "days": 99,
+        "mean_pct": -0.2167,
+        "t": -1.68,
+        "win_rate_pct": 42.4,
+        "max_dd_pct": -23.3,
+        "cum_pct": -19.98,
+        "diff_vs_base_pct": 0.0605,
+        "diff_t": 0.85
+      }
+    },
+    {
+      "gap_lo": -1.5,
+      "picks_differ_days": 60,
+      "f0.00": {
+        "days": 99,
+        "mean_pct": 0.3277,
+        "t": 2.75,
+        "win_rate_pct": 60.6,
+        "max_dd_pct": -5.52,
+        "cum_pct": 37.31,
+        "diff_vs_base_pct": -0.2243,
+        "diff_t": -2.32
+      },
+      "f0.27": {
+        "days": 99,
+        "mean_pct": 0.1177,
+        "t": 0.99,
+        "win_rate_pct": 54.5,
+        "max_dd_pct": -8.53,
+        "cum_pct": 11.58,
+        "diff_vs_base_pct": -0.1291,
+        "diff_t": -1.41
+      },
+      "f0.50": {
+        "days": 99,
+        "mean_pct": -0.0603,
+        "t": -0.5,
+        "win_rate_pct": 48.5,
+        "max_dd_pct": -14.82,
+        "cum_pct": -6.45,
+        "diff_vs_base_pct": -0.0495,
+        "diff_t": -0.56
+      },
+      "f0.74": {
+        "days": 99,
+        "mean_pct": -0.2452,
+        "t": -2.03,
+        "win_rate_pct": 38.4,
+        "max_dd_pct": -22.98,
+        "cum_pct": -22.13,
+        "diff_vs_base_pct": 0.032,
+        "diff_t": 0.37
+      }
+    },
+    {
+      "gap_lo": -1.2,
+      "picks_differ_days": 72,
+      "f0.00": {
+        "days": 99,
+        "mean_pct": 0.3573,
+        "t": 3.32,
+        "win_rate_pct": 61.6,
+        "max_dd_pct": -3.77,
+        "cum_pct": 41.56,
+        "diff_vs_base_pct": -0.1947,
+        "diff_t": -1.79
+      },
+      "f0.27": {
+        "days": 99,
+        "mean_pct": 0.1725,
+        "t": 1.6,
+        "win_rate_pct": 56.6,
+        "max_dd_pct": -6.22,
+        "cum_pct": 17.94,
+        "diff_vs_base_pct": -0.0743,
+        "diff_t": -0.73
+      },
+      "f0.50": {
+        "days": 99,
+        "mean_pct": 0.0157,
+        "t": 0.15,
+        "win_rate_pct": 49.5,
+        "max_dd_pct": -11.84,
+        "cum_pct": 1.0,
+        "diff_vs_base_pct": 0.0265,
+        "diff_t": 0.27
+      },
+      "f0.74": {
+        "days": 99,
+        "mean_pct": -0.1473,
+        "t": -1.36,
+        "win_rate_pct": 43.4,
+        "max_dd_pct": -18.93,
+        "cum_pct": -14.06,
+        "diff_vs_base_pct": 0.13,
+        "diff_t": 1.36
+      }
+    },
+    {
+      "gap_lo": -1.0,
+      "picks_differ_days": 84,
+      "f0.00": {
+        "days": 99,
+        "mean_pct": 0.3168,
+        "t": 3.1,
+        "win_rate_pct": 63.6,
+        "max_dd_pct": -4.61,
+        "cum_pct": 36.08,
+        "diff_vs_base_pct": -0.2353,
+        "diff_t": -1.99
+      },
+      "f0.27": {
+        "days": 99,
+        "mean_pct": 0.1595,
+        "t": 1.56,
+        "win_rate_pct": 59.6,
+        "max_dd_pct": -7.04,
+        "cum_pct": 16.5,
+        "diff_vs_base_pct": -0.0873,
+        "diff_t": -0.78
+      },
+      "f0.50": {
+        "days": 99,
+        "mean_pct": 0.026,
+        "t": 0.25,
+        "win_rate_pct": 51.5,
+        "max_dd_pct": -13.28,
+        "cum_pct": 2.09,
+        "diff_vs_base_pct": 0.0368,
+        "diff_t": 0.34
+      },
+      "f0.74": {
+        "days": 99,
+        "mean_pct": -0.1128,
+        "t": -1.1,
+        "win_rate_pct": 41.4,
+        "max_dd_pct": -19.33,
+        "cum_pct": -11.03,
+        "diff_vs_base_pct": 0.1644,
+        "diff_t": 1.55
+      }
+    },
+    {
+      "gap_lo": -0.8,
+      "picks_differ_days": 88,
+      "f0.00": {
+        "days": 99,
+        "mean_pct": 0.168,
+        "t": 1.63,
+        "win_rate_pct": 58.6,
+        "max_dd_pct": -6.99,
+        "cum_pct": 17.48,
+        "diff_vs_base_pct": -0.384,
+        "diff_t": -3.15
+      },
+      "f0.27": {
+        "days": 99,
+        "mean_pct": 0.0353,
+        "t": 0.34,
+        "win_rate_pct": 54.5,
+        "max_dd_pct": -12.38,
+        "cum_pct": 3.03,
+        "diff_vs_base_pct": -0.2114,
+        "diff_t": -1.81
+      },
+      "f0.50": {
+        "days": 99,
+        "mean_pct": -0.0773,
+        "t": -0.75,
+        "win_rate_pct": 49.5,
+        "max_dd_pct": -17.01,
+        "cum_pct": -7.85,
+        "diff_vs_base_pct": -0.0665,
+        "diff_t": -0.58
+      },
+      "f0.74": {
+        "days": 99,
+        "mean_pct": -0.1946,
+        "t": -1.89,
+        "win_rate_pct": 44.4,
+        "max_dd_pct": -22.41,
+        "cum_pct": -17.96,
+        "diff_vs_base_pct": 0.0827,
+        "diff_t": 0.74
+      }
+    },
+    {
+      "gap_lo": -0.6,
+      "picks_differ_days": 93,
+      "f0.00": {
+        "days": 99,
+        "mean_pct": 0.0741,
+        "t": 0.91,
+        "win_rate_pct": 58.6,
+        "max_dd_pct": -9.71,
+        "cum_pct": 7.26,
+        "diff_vs_base_pct": -0.478,
+        "diff_t": -3.62
+      },
+      "f0.27": {
+        "days": 99,
+        "mean_pct": -0.0332,
+        "t": -0.41,
+        "win_rate_pct": 53.5,
+        "max_dd_pct": -14.26,
+        "cum_pct": -3.55,
+        "diff_vs_base_pct": -0.28,
+        "diff_t": -2.23
+      },
+      "f0.50": {
+        "days": 99,
+        "mean_pct": -0.1244,
+        "t": -1.52,
+        "win_rate_pct": 48.5,
+        "max_dd_pct": -18.6,
+        "cum_pct": -11.88,
+        "diff_vs_base_pct": -0.1136,
+        "diff_t": -0.93
+      },
+      "f0.74": {
+        "days": 99,
+        "mean_pct": -0.2193,
+        "t": -2.67,
+        "win_rate_pct": 42.4,
+        "max_dd_pct": -23.8,
+        "cum_pct": -19.8,
+        "diff_vs_base_pct": 0.0579,
+        "diff_t": 0.48
+      }
+    }
+  ]
+}

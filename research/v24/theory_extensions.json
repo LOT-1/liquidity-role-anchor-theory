@@ -1,0 +1,323 @@
+{
+  "sample": {
+    "tick_days": [
+      "2026-12-04",
+      "2026-12-07",
+      "2026-12-08"
+    ],
+    "syms": 56,
+    "bond_days": 168,
+    "note": "tick 日期为 12-04/07/08 三个与分钟样本重叠的交易日；盘口量单位为张，已用 09:24 虚拟匹配量与首分钟成交量核对量级。"
+  },
+  "conditional_execution_gap_quartiles": {
+    "n": 32,
+    "note": "gap=(open/prev-1)*100，低开为负；本文统一记号g=(prev/open-1)*100（低开为正）；f=wedge/g；仅成交样本计算f与ret1030。",
+    "groups": [
+      {
+        "group": "Q1_shallow",
+        "n": 8,
+        "g_min_pct": 0.201,
+        "g_max_pct": 0.294,
+        "g_mean_pct": 0.237,
+        "fill_rate_pct": 100.0,
+        "wedge_mean_pct": 0.079,
+        "wedge_median_pct": 0.016,
+        "f_mean": 0.311,
+        "f_median": 0.079,
+        "time_to_fill_median_s": 1.5,
+        "ret1030_mean_pct": 1.587
+      },
+      {
+        "group": "Q2",
+        "n": 8,
+        "g_min_pct": 0.309,
+        "g_max_pct": 0.502,
+        "g_mean_pct": 0.42,
+        "fill_rate_pct": 75.0,
+        "wedge_mean_pct": 0.145,
+        "wedge_median_pct": 0.065,
+        "f_mean": 0.292,
+        "f_median": 0.181,
+        "time_to_fill_median_s": 0.8,
+        "ret1030_mean_pct": 0.089
+      },
+      {
+        "group": "Q3",
+        "n": 8,
+        "g_min_pct": 0.502,
+        "g_max_pct": 0.909,
+        "g_mean_pct": 0.694,
+        "fill_rate_pct": 87.5,
+        "wedge_mean_pct": 0.153,
+        "wedge_median_pct": 0.301,
+        "f_mean": 0.194,
+        "f_median": 0.446,
+        "time_to_fill_median_s": 1.3,
+        "ret1030_mean_pct": -0.435
+      },
+      {
+        "group": "Q4_deep",
+        "n": 8,
+        "g_min_pct": 0.915,
+        "g_max_pct": 1.7,
+        "g_mean_pct": 1.15,
+        "fill_rate_pct": 100.0,
+        "wedge_mean_pct": 0.311,
+        "wedge_median_pct": 0.317,
+        "f_mean": 0.263,
+        "f_median": 0.32,
+        "time_to_fill_median_s": 0.2,
+        "ret1030_mean_pct": -1.753
+      }
+    ],
+    "corr_g_vs_wedge": {
+      "n": 29,
+      "pearson": 0.449,
+      "spearman": 0.383
+    },
+    "corr_g_vs_f": {
+      "n": 29,
+      "pearson": 0.036,
+      "spearman": 0.052
+    },
+    "corr_g_vs_ret1030": {
+      "n": 29,
+      "pearson": -0.383,
+      "spearman": -0.454
+    },
+    "corr_first_ask_vs_open_vs_wedge": {
+      "n": 29,
+      "pearson": 0.891,
+      "spearman": 0.91
+    },
+    "wedge_on_g_ols": {
+      "n": 29,
+      "slope": 0.2984,
+      "intercept_pct": -0.0144,
+      "r2": 0.201,
+      "se_slope": 0.1144,
+      "t_slope": 2.61
+    },
+    "q4_minus_q1_bootstrap": {
+      "wedge_mean_pct": {
+        "n": 8,
+        "estimate": 0.2317,
+        "ci95": [
+          0.1024,
+          0.3558
+        ]
+      },
+      "wedge_median_pct": {
+        "n": 8,
+        "estimate": 0.3008,
+        "ci95": [
+          0.0277,
+          0.4386
+        ]
+      },
+      "f_mean": {
+        "n": 8,
+        "estimate": -0.0479,
+        "ci95": [
+          -0.2899,
+          0.1883
+        ]
+      },
+      "ret1030_mean_pct": {
+        "n": 8,
+        "estimate": -3.3391,
+        "ci95": [
+          -7.284,
+          -0.2603
+        ]
+      },
+      "note": "仅对已成交样本做独立组 bootstrap；n 很小，区间只用于提示不确定性。"
+    },
+    "f_distribution_filled": {
+      "p10": -0.203,
+      "p25": -0.049,
+      "median": 0.294,
+      "p75": 0.599,
+      "p90": 0.83,
+      "min": -0.678,
+      "max": 1.0
+    },
+    "overall_by_fill": {
+      "n_filled": 29,
+      "wedge_mean_pct": 0.175,
+      "wedge_median_pct": 0.157,
+      "f_mean": 0.266,
+      "f_median": 0.294,
+      "time_to_fill_median_s": 0.8,
+      "ret1030_mean_pct": -0.132,
+      "ret1030_note": "ret1030=(10:30最后快照价/实际成交价-1)*100-0.10，只对已成交样本；扣10bp，非生产回测口径。"
+    },
+    "cutoff_50s_sensitivity": {
+      "n_filled": 30,
+      "fill_rate_pct": 93.8,
+      "wedge_mean_pct": 0.178,
+      "wedge_median_pct": 0.178,
+      "f_mean": 0.28,
+      "ret1030_mean_pct": -0.349,
+      "note": "仅把成交观察窗从09:30:30放宽至09:30:50（生产撤单最晚时点），不改变限价或选券。"
+    }
+  },
+  "virtual_price_error_bp": {
+    "v56": {
+      "n": 166,
+      "mean_bp": -24.3,
+      "median_bp": -2.4,
+      "std_bp": 40.3,
+      "p5_bp": -107.367,
+      "p10_bp": -84.957,
+      "p25_bp": -44.282,
+      "p75_bp": 0.0,
+      "p90_bp": 0.0,
+      "p95_bp": 8.764,
+      "mean_abs_bp": 27.8,
+      "share_within_20bp_pct": 58.4,
+      "share_within_50bp_pct": 78.9,
+      "note": "误差=09:24:56/58/59虚拟价涨幅-实际开盘跳空涨幅，单位bp；负值表示虚拟价低于最终开盘。"
+    },
+    "v58": {
+      "n": 166,
+      "mean_bp": -16.6,
+      "median_bp": -0.3,
+      "std_bp": 32.4,
+      "p5_bp": -86.496,
+      "p10_bp": -63.158,
+      "p25_bp": -23.691,
+      "p75_bp": 0.0,
+      "p90_bp": 0.0,
+      "p95_bp": 3.914,
+      "mean_abs_bp": 19.5,
+      "share_within_20bp_pct": 69.9,
+      "share_within_50bp_pct": 84.9,
+      "note": "误差=09:24:56/58/59虚拟价涨幅-实际开盘跳空涨幅，单位bp；负值表示虚拟价低于最终开盘。"
+    },
+    "v59": {
+      "n": 166,
+      "mean_bp": -14.9,
+      "median_bp": 0.0,
+      "std_bp": 31.5,
+      "p5_bp": -86.496,
+      "p10_bp": -55.754,
+      "p25_bp": -17.223,
+      "p75_bp": 0.0,
+      "p90_bp": 0.0,
+      "p95_bp": 1.356,
+      "mean_abs_bp": 17.7,
+      "share_within_20bp_pct": 72.9,
+      "share_within_50bp_pct": 86.7,
+      "note": "误差=09:24:56/58/59虚拟价涨幅-实际开盘跳空涨幅，单位bp；负值表示虚拟价低于最终开盘。"
+    }
+  },
+  "capacity_1030_bid_depth": {
+    "snapshots": 300,
+    "top5_bid_notional_yuan": {
+      "mean": 127890.0,
+      "median": 62806.0,
+      "p25": 37783.0,
+      "p75": 117890.0,
+      "p90": 258803.0
+    },
+    "order_sweep": {
+      "50000": {
+        "full_fill_within_5levels_pct": 60.3,
+        "coverage_median_pct": 100.0,
+        "slippage_median_bp": 0.69,
+        "slippage_p75_bp": 1.7,
+        "slippage_p90_bp": 3.08
+      },
+      "100000": {
+        "full_fill_within_5levels_pct": 31.3,
+        "coverage_median_pct": 62.8,
+        "slippage_median_bp": 0.97,
+        "slippage_p75_bp": 2.04,
+        "slippage_p90_bp": 3.54
+      },
+      "200000": {
+        "full_fill_within_5levels_pct": 13.3,
+        "coverage_median_pct": 31.4,
+        "slippage_median_bp": 1.07,
+        "slippage_p75_bp": 2.18,
+        "slippage_p90_bp": 3.67
+      },
+      "220000": {
+        "full_fill_within_5levels_pct": 11.7,
+        "coverage_median_pct": 28.5,
+        "slippage_median_bp": 1.07,
+        "slippage_p75_bp": 2.19,
+        "slippage_p90_bp": 3.67
+      },
+      "450000": {
+        "full_fill_within_5levels_pct": 4.3,
+        "coverage_median_pct": 14.0,
+        "slippage_median_bp": 1.11,
+        "slippage_p75_bp": 2.19,
+        "slippage_p90_bp": 3.72
+      }
+    }
+  },
+  "live_order_notional_vs_depth": {
+    "n_fills": 6,
+    "live_order_notional_yuan": [
+      298887.0,
+      147463.0,
+      221620.0,
+      223279.0,
+      190508.0,
+      53344.0
+    ],
+    "live_details": [
+      {
+        "t": "2026-12-14 09:31:03",
+        "symbol": "SHSE.113703",
+        "fill_px": 143.6957,
+        "fill_vol": 2080.0,
+        "notional_yuan": 298887.0
+      },
+      {
+        "t": "2026-12-14 09:31:03",
+        "symbol": "SHSE.118065",
+        "fill_px": 135.2876,
+        "fill_vol": 1090.0,
+        "notional_yuan": 147463.0
+      },
+      {
+        "t": "2026-12-17 09:30:40",
+        "symbol": "SHSE.110084",
+        "fill_px": 117.883,
+        "fill_vol": 1880.0,
+        "notional_yuan": 221620.0
+      },
+      {
+        "t": "2026-12-17 09:30:40",
+        "symbol": "SHSE.113066",
+        "fill_px": 126.863,
+        "fill_vol": 1760.0,
+        "notional_yuan": 223279.0
+      },
+      {
+        "t": "2026-12-17 09:30:40",
+        "symbol": "SHSE.113652",
+        "fill_px": 117.5974,
+        "fill_vol": 1620.0,
+        "notional_yuan": 190508.0
+      },
+      {
+        "t": "2026-12-17 09:30:40",
+        "symbol": "SZSE.123216",
+        "fill_px": 104.596,
+        "fill_vol": 510.0,
+        "notional_yuan": 53344.0
+      }
+    ],
+    "live_median_yuan": 206064.0,
+    "live_min_yuan": 53344.0,
+    "live_max_yuan": 298887.0,
+    "share_above_1030_p75": 0.833,
+    "share_above_1030_p90": 0.167,
+    "note": "订单规模从实盘竞价审计的fill_px×fill_vol读取；静态五档深度是瞬时下界，真实执行可拆分等待，但说明1/2仓位的冲击不可忽略。"
+  }
+}

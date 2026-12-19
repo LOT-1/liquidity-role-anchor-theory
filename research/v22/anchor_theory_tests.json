@@ -1,0 +1,372 @@
+{
+  "sample": {
+    "start": "2026-07-15",
+    "end": "2026-12-08",
+    "days": 99,
+    "cost_bp": 10.0,
+    "selection": "v21.5 RRST gamma=0.30, k=3, top5, w=min(90%/n,45%)",
+    "exit": "10:30 close"
+  },
+  "timing_sensitivity": {
+    "op_first_bar_open": {
+      "days": 99,
+      "mean_pct": 0.552,
+      "t": 3.74,
+      "win_rate_pct": 64.6,
+      "max_dd_pct": -3.61,
+      "cum_pct": 70.67,
+      "n_trades": 476,
+      "per_trade_mean_pct": 0.626
+    },
+    "c931": {
+      "days": 99,
+      "mean_pct": 0.0678,
+      "t": 0.53,
+      "win_rate_pct": 50.5,
+      "max_dd_pct": -10.49,
+      "cum_pct": 6.11,
+      "n_trades": 476,
+      "per_trade_mean_pct": 0.067
+    },
+    "h931": {
+      "days": 99,
+      "mean_pct": -0.6004,
+      "t": -4.76,
+      "win_rate_pct": 24.2,
+      "max_dd_pct": -44.93,
+      "cum_pct": -45.34,
+      "n_trades": 476,
+      "per_trade_mean_pct": -0.689
+    },
+    "c932": {
+      "days": 99,
+      "mean_pct": 0.0537,
+      "t": 0.43,
+      "win_rate_pct": 49.5,
+      "max_dd_pct": -10.64,
+      "cum_pct": 4.66,
+      "n_trades": 476,
+      "per_trade_mean_pct": 0.052
+    },
+    "c935": {
+      "days": 99,
+      "mean_pct": 0.0869,
+      "t": 0.73,
+      "win_rate_pct": 47.5,
+      "max_dd_pct": -10.69,
+      "cum_pct": 8.24,
+      "n_trades": 476,
+      "per_trade_mean_pct": 0.096
+    },
+    "c940": {
+      "days": 99,
+      "mean_pct": 0.07,
+      "t": 0.73,
+      "win_rate_pct": 48.5,
+      "max_dd_pct": -6.21,
+      "cum_pct": 6.7,
+      "n_trades": 475,
+      "per_trade_mean_pct": 0.079
+    },
+    "c945": {
+      "days": 99,
+      "mean_pct": 0.0671,
+      "t": 0.73,
+      "win_rate_pct": 39.4,
+      "max_dd_pct": -5.66,
+      "cum_pct": 6.44,
+      "n_trades": 476,
+      "per_trade_mean_pct": 0.074
+    },
+    "c950": {
+      "days": 99,
+      "mean_pct": -0.0254,
+      "t": -0.32,
+      "win_rate_pct": 40.4,
+      "max_dd_pct": -7.18,
+      "cum_pct": -2.77,
+      "n_trades": 476,
+      "per_trade_mean_pct": -0.032
+    },
+    "c955": {
+      "days": 99,
+      "mean_pct": -0.0218,
+      "t": -0.31,
+      "win_rate_pct": 41.4,
+      "max_dd_pct": -7.44,
+      "cum_pct": -2.36,
+      "n_trades": 476,
+      "per_trade_mean_pct": -0.03
+    },
+    "c1000": {
+      "days": 99,
+      "mean_pct": -0.0377,
+      "t": -0.58,
+      "win_rate_pct": 45.5,
+      "max_dd_pct": -7.12,
+      "cum_pct": -3.86,
+      "n_trades": 476,
+      "per_trade_mean_pct": -0.048
+    }
+  },
+  "anchor_fraction": {
+    "0.00": {
+      "days": 99,
+      "mean_pct": 0.552,
+      "t": 3.74,
+      "win_rate_pct": 64.6,
+      "max_dd_pct": -3.61,
+      "cum_pct": 70.67,
+      "n_trades": 476,
+      "per_trade_mean_pct": 0.626
+    },
+    "0.10": {
+      "days": 99,
+      "mean_pct": 0.4386,
+      "t": 3.0,
+      "win_rate_pct": 62.6,
+      "max_dd_pct": -4.37,
+      "cum_pct": 52.66,
+      "n_trades": 476,
+      "per_trade_mean_pct": 0.496
+    },
+    "0.20": {
+      "days": 99,
+      "mean_pct": 0.3256,
+      "t": 2.25,
+      "win_rate_pct": 60.6,
+      "max_dd_pct": -5.65,
+      "cum_pct": 36.59,
+      "n_trades": 476,
+      "per_trade_mean_pct": 0.366
+    },
+    "0.25": {
+      "days": 99,
+      "mean_pct": 0.2692,
+      "t": 1.87,
+      "win_rate_pct": 58.6,
+      "max_dd_pct": -6.66,
+      "cum_pct": 29.21,
+      "n_trades": 476,
+      "per_trade_mean_pct": 0.302
+    },
+    "0.30": {
+      "days": 99,
+      "mean_pct": 0.213,
+      "t": 1.49,
+      "win_rate_pct": 56.6,
+      "max_dd_pct": -7.78,
+      "cum_pct": 22.23,
+      "n_trades": 476,
+      "per_trade_mean_pct": 0.237
+    },
+    "0.40": {
+      "days": 99,
+      "mean_pct": 0.1009,
+      "t": 0.71,
+      "win_rate_pct": 52.5,
+      "max_dd_pct": -10.38,
+      "cum_pct": 9.42,
+      "n_trades": 476,
+      "per_trade_mean_pct": 0.109
+    },
+    "0.50": {
+      "days": 99,
+      "mean_pct": -0.0108,
+      "t": -0.08,
+      "win_rate_pct": 50.5,
+      "max_dd_pct": -13.64,
+      "cum_pct": -2.03,
+      "n_trades": 476,
+      "per_trade_mean_pct": -0.02
+    },
+    "0.60": {
+      "days": 99,
+      "mean_pct": -0.1221,
+      "t": -0.86,
+      "win_rate_pct": 47.5,
+      "max_dd_pct": -17.47,
+      "cum_pct": -12.25,
+      "n_trades": 476,
+      "per_trade_mean_pct": -0.147
+    },
+    "0.70": {
+      "days": 99,
+      "mean_pct": -0.233,
+      "t": -1.64,
+      "win_rate_pct": 37.4,
+      "max_dd_pct": -23.77,
+      "cum_pct": -21.39,
+      "n_trades": 476,
+      "per_trade_mean_pct": -0.275
+    },
+    "0.75": {
+      "days": 99,
+      "mean_pct": -0.2883,
+      "t": -2.03,
+      "win_rate_pct": 36.4,
+      "max_dd_pct": -26.8,
+      "cum_pct": -25.59,
+      "n_trades": 476,
+      "per_trade_mean_pct": -0.338
+    },
+    "0.80": {
+      "days": 99,
+      "mean_pct": -0.3434,
+      "t": -2.42,
+      "win_rate_pct": 36.4,
+      "max_dd_pct": -29.94,
+      "cum_pct": -29.56,
+      "n_trades": 476,
+      "per_trade_mean_pct": -0.401
+    },
+    "0.90": {
+      "days": 99,
+      "mean_pct": -0.4535,
+      "t": -3.18,
+      "win_rate_pct": 31.3,
+      "max_dd_pct": -36.6,
+      "cum_pct": -36.87,
+      "n_trades": 476,
+      "per_trade_mean_pct": -0.528
+    },
+    "1.00": {
+      "days": 99,
+      "mean_pct": -0.5631,
+      "t": -3.92,
+      "win_rate_pct": 28.3,
+      "max_dd_pct": -43.06,
+      "cum_pct": -43.4,
+      "n_trades": 476,
+      "per_trade_mean_pct": -0.653
+    }
+  },
+  "gross_decomposition": {
+    "n_trades": 476,
+    "open_to_0931_close_pct": {
+      "mean": 0.557,
+      "median": 0.511,
+      "p25": -0.043,
+      "p75": 1.118
+    },
+    "0931_close_to_1030_pct": {
+      "mean": 0.167,
+      "median": -0.101,
+      "p25": -1.107,
+      "p75": 1.067
+    },
+    "open_to_1030_pct": {
+      "mean": 0.726,
+      "median": 0.371,
+      "p25": -0.627,
+      "p75": 1.628
+    },
+    "first_minute_share_of_gross": 0.767
+  },
+  "first_minute_distribution": {
+    "prev_close_vs_open_pct": {
+      "mean": 1.294,
+      "median": 1.101,
+      "p25": 0.619,
+      "p75": 1.699
+    },
+    "close1030_vs_prev_close_pct": {
+      "mean": -0.553,
+      "median": -0.533,
+      "p25": -1.954,
+      "p75": 0.575
+    },
+    "high931_vs_open_pct": {
+      "mean": 1.321,
+      "median": 1.104,
+      "p25": 0.645,
+      "p75": 1.715
+    },
+    "low931_vs_open_pct": {
+      "mean": -0.477,
+      "median": -0.112,
+      "p25": -0.634,
+      "p75": 0.0
+    },
+    "close931_vs_open_pct": {
+      "mean": 0.557,
+      "median": 0.511,
+      "p25": -0.043,
+      "p75": 1.118
+    },
+    "close1030_vs_open_pct": {
+      "mean": 0.726,
+      "median": 0.371,
+      "p25": -0.627,
+      "p75": 1.628
+    },
+    "close1030_vs_close931_pct": {
+      "mean": 0.167,
+      "median": -0.101,
+      "p25": -1.107,
+      "p75": 1.067
+    },
+    "first_minute_range_pct": {
+      "mean": 1.798,
+      "median": 1.575,
+      "p25": 1.035,
+      "p75": 2.27
+    }
+  },
+  "live_fill_audit": {
+    "date": "2026-12-17",
+    "n": 4,
+    "fill_vs_open_pct": {
+      "mean": 0.581,
+      "median": 0.663,
+      "p25": 0.479,
+      "p75": 0.766
+    },
+    "fill_recovery_of_gap": {
+      "mean": 0.742,
+      "median": 0.767,
+      "min": 0.442,
+      "max": 0.993
+    },
+    "note": "实盘 09:30 后连续撮合成交；fill_vs_open 为成交价高于当日开盘价的百分比；fill_recovery_of_gap=(fill-open)/(pre_close-open)",
+    "trades": [
+      {
+        "symbol": "SHSE.110084",
+        "t": "2026-12-17 09:30:40",
+        "pre_close": 118.996,
+        "open": 117.0,
+        "fill_px": 117.883,
+        "fill_vs_open_pct": 0.755,
+        "fill_recovery_of_gap": 0.442
+      },
+      {
+        "symbol": "SHSE.113066",
+        "t": "2026-12-17 09:30:40",
+        "pre_close": 126.99,
+        "open": 126.609,
+        "fill_px": 126.863,
+        "fill_vs_open_pct": 0.201,
+        "fill_recovery_of_gap": 0.667
+      },
+      {
+        "symbol": "SHSE.113652",
+        "t": "2026-12-17 09:30:40",
+        "pre_close": 117.74,
+        "open": 116.666,
+        "fill_px": 117.5974,
+        "fill_vs_open_pct": 0.798,
+        "fill_recovery_of_gap": 0.867
+      },
+      {
+        "symbol": "SZSE.123216",
+        "t": "2026-12-17 09:30:40",
+        "pre_close": 104.6,
+        "open": 104.001,
+        "fill_px": 104.596,
+        "fill_vs_open_pct": 0.572,
+        "fill_recovery_of_gap": 0.993
+      }
+    ]
+  },
+  "breakeven_anchor_fraction": 0.49
+}

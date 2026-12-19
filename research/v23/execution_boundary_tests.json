@@ -1,0 +1,621 @@
+{
+  "sample": {
+    "start": "2026-07-15",
+    "end": "2026-12-08",
+    "days": 99,
+    "trades": 476,
+    "cost_bp": 10.0,
+    "selection": "v21.5 RRST gamma=0.30,k=3,top5,w=min(90%/n,45%)",
+    "exit": "10:30 close",
+    "entry_base": "first bar open == call auction open"
+  },
+  "base_stats": {
+    "days": 99,
+    "mean_pct": 0.552,
+    "t": 3.74,
+    "win_rate_pct": 64.6,
+    "max_dd_pct": -3.61,
+    "cum_pct": 70.67
+  },
+  "wedge_grid_at_10bp": {
+    "0.00": {
+      "days": 99,
+      "mean_pct": 0.552,
+      "t": 3.74,
+      "win_rate_pct": 64.6,
+      "max_dd_pct": -3.61,
+      "cum_pct": 70.67
+    },
+    "0.10": {
+      "days": 99,
+      "mean_pct": 0.4633,
+      "t": 3.14,
+      "win_rate_pct": 64.6,
+      "max_dd_pct": -4.29,
+      "cum_pct": 56.39
+    },
+    "0.20": {
+      "days": 99,
+      "mean_pct": 0.3747,
+      "t": 2.54,
+      "win_rate_pct": 62.6,
+      "max_dd_pct": -5.31,
+      "cum_pct": 43.32
+    },
+    "0.30": {
+      "days": 99,
+      "mean_pct": 0.2864,
+      "t": 1.95,
+      "win_rate_pct": 57.6,
+      "max_dd_pct": -7.39,
+      "cum_pct": 31.35
+    },
+    "0.40": {
+      "days": 99,
+      "mean_pct": 0.1982,
+      "t": 1.35,
+      "win_rate_pct": 52.5,
+      "max_dd_pct": -9.68,
+      "cum_pct": 20.39
+    },
+    "0.50": {
+      "days": 99,
+      "mean_pct": 0.1101,
+      "t": 0.75,
+      "win_rate_pct": 47.5,
+      "max_dd_pct": -12.08,
+      "cum_pct": 10.36
+    },
+    "0.55": {
+      "days": 99,
+      "mean_pct": 0.0662,
+      "t": 0.45,
+      "win_rate_pct": 43.4,
+      "max_dd_pct": -13.25,
+      "cum_pct": 5.67
+    },
+    "0.60": {
+      "days": 99,
+      "mean_pct": 0.0223,
+      "t": 0.15,
+      "win_rate_pct": 41.4,
+      "max_dd_pct": -14.41,
+      "cum_pct": 1.17
+    },
+    "0.70": {
+      "days": 99,
+      "mean_pct": -0.0654,
+      "t": -0.45,
+      "win_rate_pct": 38.4,
+      "max_dd_pct": -16.98,
+      "cum_pct": -7.24
+    },
+    "0.75": {
+      "days": 99,
+      "mean_pct": -0.1092,
+      "t": -0.75,
+      "win_rate_pct": 37.4,
+      "max_dd_pct": -18.48,
+      "cum_pct": -11.18
+    },
+    "1.00": {
+      "days": 99,
+      "mean_pct": -0.3274,
+      "t": -2.24,
+      "win_rate_pct": 31.3,
+      "max_dd_pct": -29.16,
+      "cum_pct": -28.47
+    }
+  },
+  "breakeven_wedge_pct_by_cost": {
+    "0bp": 0.726,
+    "1bp": 0.716,
+    "2bp": 0.706,
+    "5bp": 0.676,
+    "10bp": 0.625,
+    "15bp": 0.575,
+    "20bp": 0.525
+  },
+  "anchor_fraction_by_cost": {
+    "0bp": {
+      "0.00": 0.6402,
+      "0.10": 0.5268,
+      "0.20": 0.4138,
+      "0.30": 0.3012,
+      "0.40": 0.1891,
+      "0.50": 0.0773,
+      "0.60": -0.0339,
+      "0.70": -0.1448,
+      "0.75": -0.2001,
+      "0.80": -0.2552,
+      "0.90": -0.3653,
+      "1.00": -0.4749
+    },
+    "1bp": {
+      "0.00": 0.6314,
+      "0.10": 0.5179,
+      "0.20": 0.4049,
+      "0.30": 0.2924,
+      "0.40": 0.1802,
+      "0.50": 0.0685,
+      "0.60": -0.0428,
+      "0.70": -0.1536,
+      "0.75": -0.2089,
+      "0.80": -0.2641,
+      "0.90": -0.3741,
+      "1.00": -0.4837
+    },
+    "2bp": {
+      "0.00": 0.6226,
+      "0.10": 0.5091,
+      "0.20": 0.3961,
+      "0.30": 0.2836,
+      "0.40": 0.1714,
+      "0.50": 0.0597,
+      "0.60": -0.0516,
+      "0.70": -0.1624,
+      "0.75": -0.2177,
+      "0.80": -0.2729,
+      "0.90": -0.3829,
+      "1.00": -0.4925
+    },
+    "5bp": {
+      "0.00": 0.5961,
+      "0.10": 0.4827,
+      "0.20": 0.3697,
+      "0.30": 0.2571,
+      "0.40": 0.145,
+      "0.50": 0.0333,
+      "0.60": -0.078,
+      "0.70": -0.1889,
+      "0.75": -0.2442,
+      "0.80": -0.2993,
+      "0.90": -0.4094,
+      "1.00": -0.519
+    },
+    "10bp": {
+      "0.00": 0.552,
+      "0.10": 0.4386,
+      "0.20": 0.3256,
+      "0.30": 0.213,
+      "0.40": 0.1009,
+      "0.50": -0.0108,
+      "0.60": -0.1221,
+      "0.70": -0.233,
+      "0.75": -0.2883,
+      "0.80": -0.3434,
+      "0.90": -0.4535,
+      "1.00": -0.5631
+    },
+    "15bp": {
+      "0.00": 0.5079,
+      "0.10": 0.3945,
+      "0.20": 0.2815,
+      "0.30": 0.1689,
+      "0.40": 0.0568,
+      "0.50": -0.0549,
+      "0.60": -0.1662,
+      "0.70": -0.2771,
+      "0.75": -0.3323,
+      "0.80": -0.3875,
+      "0.90": -0.4976,
+      "1.00": -0.6072
+    },
+    "20bp": {
+      "0.00": 0.4638,
+      "0.10": 0.3504,
+      "0.20": 0.2374,
+      "0.30": 0.1248,
+      "0.40": 0.0127,
+      "0.50": -0.099,
+      "0.60": -0.2103,
+      "0.70": -0.3212,
+      "0.75": -0.3764,
+      "0.80": -0.4316,
+      "0.90": -0.5416,
+      "1.00": -0.6513
+    }
+  },
+  "breakeven_f_by_cost": {
+    "0bp": 0.569,
+    "1bp": 0.562,
+    "2bp": 0.554,
+    "5bp": 0.53,
+    "10bp": 0.49,
+    "15bp": 0.451,
+    "20bp": 0.411
+  },
+  "cost_sensitivity": {
+    "0.0bp": {
+      "days": 99,
+      "mean_pct": 0.6402,
+      "t": 4.33,
+      "win_rate_pct": 66.7,
+      "max_dd_pct": -3.52,
+      "cum_pct": 86.15
+    },
+    "1.0bp": {
+      "days": 99,
+      "mean_pct": 0.6314,
+      "t": 4.27,
+      "win_rate_pct": 66.7,
+      "max_dd_pct": -3.53,
+      "cum_pct": 84.54
+    },
+    "2.0bp": {
+      "days": 99,
+      "mean_pct": 0.6226,
+      "t": 4.21,
+      "win_rate_pct": 66.7,
+      "max_dd_pct": -3.54,
+      "cum_pct": 82.95
+    },
+    "3.0bp": {
+      "days": 99,
+      "mean_pct": 0.6138,
+      "t": 4.15,
+      "win_rate_pct": 66.7,
+      "max_dd_pct": -3.54,
+      "cum_pct": 81.37
+    },
+    "5.0bp": {
+      "days": 99,
+      "mean_pct": 0.5961,
+      "t": 4.03,
+      "win_rate_pct": 66.7,
+      "max_dd_pct": -3.56,
+      "cum_pct": 78.25
+    },
+    "8.0bp": {
+      "days": 99,
+      "mean_pct": 0.5697,
+      "t": 3.85,
+      "win_rate_pct": 64.6,
+      "max_dd_pct": -3.59,
+      "cum_pct": 73.66
+    },
+    "10.0bp": {
+      "days": 99,
+      "mean_pct": 0.552,
+      "t": 3.74,
+      "win_rate_pct": 64.6,
+      "max_dd_pct": -3.61,
+      "cum_pct": 70.67
+    },
+    "15.0bp": {
+      "days": 99,
+      "mean_pct": 0.5079,
+      "t": 3.44,
+      "win_rate_pct": 64.6,
+      "max_dd_pct": -3.94,
+      "cum_pct": 63.42
+    },
+    "20.0bp": {
+      "days": 99,
+      "mean_pct": 0.4638,
+      "t": 3.14,
+      "win_rate_pct": 64.6,
+      "max_dd_pct": -4.29,
+      "cum_pct": 56.47
+    },
+    "30.0bp": {
+      "days": 99,
+      "mean_pct": 0.3757,
+      "t": 2.54,
+      "win_rate_pct": 62.6,
+      "max_dd_pct": -5.32,
+      "cum_pct": 43.44
+    }
+  },
+  "gap_quartiles": [
+    {
+      "quartile": "(-5.3020000000000005, -1.671]",
+      "n": 119,
+      "gap_mean_pct": -2.489,
+      "gross_open_1030_pct": 1.014,
+      "net_open_pct": 0.914,
+      "net_f0.30_pct": 0.145,
+      "net_f0.50_pct": -0.36,
+      "net_f0.74_pct": -0.96,
+      "net_c931_pct": 0.114
+    },
+    {
+      "quartile": "(-1.671, -1.089]",
+      "n": 119,
+      "gap_mean_pct": -1.344,
+      "gross_open_1030_pct": 0.754,
+      "net_open_pct": 0.654,
+      "net_f0.30_pct": 0.244,
+      "net_f0.50_pct": -0.028,
+      "net_f0.74_pct": -0.352,
+      "net_c931_pct": 0.025
+    },
+    {
+      "quartile": "(-1.089, -0.615]",
+      "n": 119,
+      "gap_mean_pct": -0.839,
+      "gross_open_1030_pct": 0.488,
+      "net_open_pct": 0.388,
+      "net_f0.30_pct": 0.133,
+      "net_f0.50_pct": -0.036,
+      "net_f0.74_pct": -0.238,
+      "net_c931_pct": -0.148
+    },
+    {
+      "quartile": "(-0.615, -0.2]",
+      "n": 119,
+      "gap_mean_pct": -0.404,
+      "gross_open_1030_pct": 0.649,
+      "net_open_pct": 0.549,
+      "net_f0.30_pct": 0.427,
+      "net_f0.50_pct": 0.346,
+      "net_f0.74_pct": 0.248,
+      "net_c931_pct": 0.276
+    }
+  ],
+  "monthly": [
+    {
+      "days": 13,
+      "mean_pct": 0.688,
+      "t": 1.74,
+      "win_rate_pct": 69.2,
+      "max_dd_pct": -1.57,
+      "cum_pct": 9.19,
+      "month": "2026-07"
+    },
+    {
+      "days": 21,
+      "mean_pct": 0.0615,
+      "t": 0.21,
+      "win_rate_pct": 57.1,
+      "max_dd_pct": -3.6,
+      "cum_pct": 1.12,
+      "month": "2026-08"
+    },
+    {
+      "days": 21,
+      "mean_pct": 0.6579,
+      "t": 2.43,
+      "win_rate_pct": 66.7,
+      "max_dd_pct": -1.56,
+      "cum_pct": 14.59,
+      "month": "2026-09"
+    },
+    {
+      "days": 17,
+      "mean_pct": 0.483,
+      "t": 1.2,
+      "win_rate_pct": 52.9,
+      "max_dd_pct": -2.46,
+      "cum_pct": 8.31,
+      "month": "2026-10"
+    },
+    {
+      "days": 21,
+      "mean_pct": 1.0447,
+      "t": 2.68,
+      "win_rate_pct": 76.2,
+      "max_dd_pct": -3.43,
+      "cum_pct": 24.0,
+      "month": "2026-11"
+    },
+    {
+      "days": 6,
+      "mean_pct": 0.0751,
+      "t": 0.43,
+      "win_rate_pct": 66.7,
+      "max_dd_pct": -0.93,
+      "cum_pct": 0.45,
+      "month": "2026-12"
+    }
+  ],
+  "drop_top_days": {
+    "drop5_mean_pct": 0.3574,
+    "drop10_mean_pct": 0.204
+  },
+  "bootstrap": {
+    "mean_pct": 0.552,
+    "ci95_low": 0.2623,
+    "ci95_high": 0.8502
+  },
+  "concentration": {
+    "top5_days_share_pct": 38.5,
+    "top10_days_share_pct": 66.8
+  },
+  "live_fill_audit_20261217": {
+    "date": "2026-12-17",
+    "n": 4,
+    "fill_vs_open_pct": {
+      "mean": 0.581,
+      "median": 0.663,
+      "p25": 0.479,
+      "p75": 0.766
+    },
+    "fill_recovery_of_gap": {
+      "mean": 0.742,
+      "median": 0.767,
+      "min": 0.442,
+      "max": 0.993
+    },
+    "note": "实盘 09:30 后连续撮合成交；fill_vs_open 为成交价高于当日开盘价的百分比；fill_recovery_of_gap=(fill-open)/(pre_close-open)",
+    "trades": [
+      {
+        "symbol": "SHSE.110084",
+        "t": "2026-12-17 09:30:40",
+        "pre_close": 118.996,
+        "open": 117.0,
+        "fill_px": 117.883,
+        "fill_vs_open_pct": 0.755,
+        "fill_recovery_of_gap": 0.442
+      },
+      {
+        "symbol": "SHSE.113066",
+        "t": "2026-12-17 09:30:40",
+        "pre_close": 126.99,
+        "open": 126.609,
+        "fill_px": 126.863,
+        "fill_vs_open_pct": 0.201,
+        "fill_recovery_of_gap": 0.667
+      },
+      {
+        "symbol": "SHSE.113652",
+        "t": "2026-12-17 09:30:40",
+        "pre_close": 117.74,
+        "open": 116.666,
+        "fill_px": 117.5974,
+        "fill_vs_open_pct": 0.798,
+        "fill_recovery_of_gap": 0.867
+      },
+      {
+        "symbol": "SZSE.123216",
+        "t": "2026-12-17 09:30:40",
+        "pre_close": 104.6,
+        "open": 104.001,
+        "fill_px": 104.596,
+        "fill_vs_open_pct": 0.572,
+        "fill_recovery_of_gap": 0.993
+      }
+    ]
+  },
+  "all_live_fills": [
+    {
+      "t": "2026-12-14 09:31:03",
+      "symbol": "SHSE.113703",
+      "open": 146.0,
+      "pre_close": 143.85,
+      "fill_px": 143.6957,
+      "wedge_vs_open_pct": -1.578,
+      "f": null
+    },
+    {
+      "t": "2026-12-14 09:31:03",
+      "symbol": "SHSE.118065",
+      "open": 135.8,
+      "pre_close": 135.419,
+      "fill_px": 135.2876,
+      "wedge_vs_open_pct": -0.377,
+      "f": null
+    },
+    {
+      "t": "2026-12-17 09:30:40",
+      "symbol": "SHSE.110084",
+      "open": 117.0,
+      "pre_close": 118.996,
+      "fill_px": 117.883,
+      "wedge_vs_open_pct": 0.755,
+      "f": 0.442
+    },
+    {
+      "t": "2026-12-17 09:30:40",
+      "symbol": "SHSE.113066",
+      "open": 126.609,
+      "pre_close": 126.99,
+      "fill_px": 126.863,
+      "wedge_vs_open_pct": 0.201,
+      "f": 0.667
+    },
+    {
+      "t": "2026-12-17 09:30:40",
+      "symbol": "SHSE.113652",
+      "open": 116.666,
+      "pre_close": 117.74,
+      "fill_px": 117.5974,
+      "wedge_vs_open_pct": 0.798,
+      "f": 0.867
+    },
+    {
+      "t": "2026-12-17 09:30:40",
+      "symbol": "SZSE.123216",
+      "open": 104.001,
+      "pre_close": 104.6,
+      "fill_px": 104.596,
+      "wedge_vs_open_pct": 0.572,
+      "f": 0.993
+    }
+  ],
+  "all_live_fills_summary": {
+    "n": 6,
+    "wedge_mean_pct": 0.062,
+    "wedge_median_pct": 0.386
+  },
+  "tick_execution": {
+    "overlap_days": [
+      "2026-12-04",
+      "2026-12-07",
+      "2026-12-08"
+    ],
+    "n_bonddays": 168,
+    "n_symbols": 56,
+    "gap_range_note": "tick与分钟数据重叠仅3个交易日、56只；gap<=-0.2 子样本 n=32",
+    "gap_subset": {
+      "n": 32,
+      "fill_rate_pct": 90.6,
+      "wedge_vs_open_pct": {
+        "mean": 0.175,
+        "median": 0.157
+      },
+      "f": {
+        "mean": 0.266,
+        "median": 0.294,
+        "p25": -0.049,
+        "p75": 0.599
+      }
+    },
+    "limit_frontier_3d": {
+      "prev_limit_current": {
+        "n": 32,
+        "fill_rate_pct": 90.6,
+        "wedge_vs_open_pct": 0.175,
+        "ret_candidate_pct": -0.064
+      },
+      "cap_open_0.2pct": {
+        "n": 32,
+        "fill_rate_pct": 62.5,
+        "wedge_vs_open_pct": -0.048,
+        "ret_candidate_pct": 0.037
+      },
+      "cap_open_0.3pct": {
+        "n": 32,
+        "fill_rate_pct": 68.8,
+        "wedge_vs_open_pct": -0.009,
+        "ret_candidate_pct": 0.014
+      },
+      "cap_open_0.5pct": {
+        "n": 32,
+        "fill_rate_pct": 81.2,
+        "wedge_vs_open_pct": 0.119,
+        "ret_candidate_pct": -0.152
+      },
+      "prev_minus_0.2pct": {
+        "n": 32,
+        "fill_rate_pct": 71.9,
+        "wedge_vs_open_pct": 0.125,
+        "ret_candidate_pct": -0.165
+      },
+      "f_cap_0.5": {
+        "n": 32,
+        "fill_rate_pct": 65.6,
+        "wedge_vs_open_pct": 0.055,
+        "ret_candidate_pct": -0.195
+      },
+      "f_cap_0.7": {
+        "n": 32,
+        "fill_rate_pct": 78.1,
+        "wedge_vs_open_pct": 0.129,
+        "ret_candidate_pct": -0.168
+      }
+    },
+    "note": "tick子样本小，只用于刻画执行机制与边界，不用于参数寻优；不据此改生产限价。"
+  },
+  "preopen_rank_coverage": {
+    "prepool_avg_names": 242.4,
+    "prepool_avg_gap_le0": 122.9,
+    "note": "pre-score = 0.6*z(mom5)+0.4*z(log amt20)，不含当日gap；coverage=top5中被pre-score前N覆盖的比例",
+    "coverage": {
+      "10": 0.378,
+      "20": 0.515,
+      "30": 0.598,
+      "50": 0.671
+    }
+  }
+}
