@@ -18,6 +18,7 @@ REQUIRED = [
     'theory/流动性角色与锚定价差理论_v1.0_20261220.md',
     'theory/流动性角色与锚定价差理论_v1.1_20261220.md',
     'theory/流动性角色与锚定价差理论_v1.2_20261220.md',
+    'theory/流动性角色与锚定价差理论_v1.2.1_附注_20261220.md',
     'theory/理论精要_v1.0_20261220.md',
     'theory/理论精要_v1.1_20261220.md',
     'theory/理论精要_v1.2_20261220.md',
@@ -28,9 +29,11 @@ REQUIRED = [
     'research/v24/live_auction_fills_sanitized.jsonl',
     'research/v25/comparative_statics.json',
     'research/v26/execution_frontier.json',
+    'research/v26/robustness.json',
     'research/v26/README.md',
     'research/v26/PREREGISTRATION.md',
     'desk/theory_v1_tests.py', 'desk/theory_v1_1_tests.py', 'desk/theory_v1_2_tests.py',
+    'desk/theory_v1_2_robustness.py',
 ]
 
 TEXT_EXT = {'.md', '.txt', '.json', '.jsonl', '.py', '.cff', '.yml', '.yaml', 'VERSION'}

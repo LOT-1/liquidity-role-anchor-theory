@@ -1,0 +1,265 @@
+{
+  "version": "v1.2.1-robustness",
+  "sample": {
+    "days": 99,
+    "trade_days": 97,
+    "trades": 476
+  },
+  "H9_confidence_intervals": {
+    "full": {
+      "slope": 0.1685,
+      "cluster_se": 0.2575,
+      "ci95_normal": [
+        -0.336,
+        0.673
+      ],
+      "n": 476,
+      "clusters": 97,
+      "note": "正态近似区间，仅用于说明 H9 的估计不确定性；不是预注册确认性检验。"
+    },
+    "first_half": {
+      "slope": -0.3375,
+      "cluster_se": 0.3842,
+      "ci95_normal": [
+        -1.091,
+        0.416
+      ],
+      "n": 235,
+      "clusters": 48,
+      "note": "正态近似区间，仅用于说明 H9 的估计不确定性；不是预注册确认性检验。"
+    },
+    "second_half": {
+      "slope": 0.5236,
+      "cluster_se": 0.2432,
+      "ci95_normal": [
+        0.047,
+        1.0
+      ],
+      "n": 241,
+      "clusters": 49,
+      "note": "正态近似区间，仅用于说明 H9 的估计不确定性；不是预注册确认性检验。"
+    }
+  },
+  "H11_selection_by_g_quartile_h_minus_0.1": [
+    {
+      "quartile": 1,
+      "n": 119,
+      "fill_rate_pct": 64.7,
+      "conditional_net_pct": 0.415,
+      "unconditional_hypothetical_net_pct": 0.65,
+      "selection_term_pct": -0.235
+    },
+    {
+      "quartile": 2,
+      "n": 119,
+      "fill_rate_pct": 67.2,
+      "conditional_net_pct": -0.12,
+      "unconditional_hypothetical_net_pct": 0.488,
+      "selection_term_pct": -0.608
+    },
+    {
+      "quartile": 3,
+      "n": 119,
+      "fill_rate_pct": 77.3,
+      "conditional_net_pct": 0.153,
+      "unconditional_hypothetical_net_pct": 0.755,
+      "selection_term_pct": -0.602
+    },
+    {
+      "quartile": 4,
+      "n": 119,
+      "fill_rate_pct": 81.5,
+      "conditional_net_pct": 0.552,
+      "unconditional_hypothetical_net_pct": 1.015,
+      "selection_term_pct": -0.463
+    }
+  ],
+  "H12_robustness": {
+    "baseline": {
+      "h_0_daily_mean_pct": 0.552,
+      "h_minus_0.1_daily_mean_pct": 0.169,
+      "h_minus_0.4_daily_mean_pct": 0.1962,
+      "h_minus_0.1_vs_0": {
+        "mean_diff_pct": -0.3831,
+        "win_days": 34,
+        "lose_days": 63,
+        "tie_days": 2,
+        "median_diff_pct": -0.1702,
+        "q10_pct": -0.9946,
+        "q90_pct": 0.0904
+      },
+      "h_minus_0.4_vs_0": {
+        "mean_diff_pct": -0.3559,
+        "win_days": 40,
+        "lose_days": 57,
+        "tie_days": 2,
+        "median_diff_pct": -0.1641,
+        "q10_pct": -1.2803,
+        "q90_pct": 0.3591
+      }
+    },
+    "fill_rule_variants": {
+      "round_tick": {
+        "h_-0.1": {
+          "daily_mean_pct": 0.1691,
+          "diff_vs_base": {
+            "mean_diff_pct": -0.3829,
+            "win_days": 34,
+            "lose_days": 63,
+            "tie_days": 2,
+            "median_diff_pct": -0.1701,
+            "q10_pct": -0.9945,
+            "q90_pct": 0.0908
+          }
+        },
+        "h_-0.4": {
+          "daily_mean_pct": 0.1963,
+          "diff_vs_base": {
+            "mean_diff_pct": -0.3558,
+            "win_days": 40,
+            "lose_days": 57,
+            "tie_days": 2,
+            "median_diff_pct": -0.164,
+            "q10_pct": -1.2802,
+            "q90_pct": 0.3592
+          }
+        }
+      },
+      "two_tick_buffer": {
+        "h_-0.1": {
+          "daily_mean_pct": 0.1699,
+          "diff_vs_base": {
+            "mean_diff_pct": -0.3821,
+            "win_days": 34,
+            "lose_days": 63,
+            "tie_days": 2,
+            "median_diff_pct": -0.1694,
+            "q10_pct": -0.9939,
+            "q90_pct": 0.0918
+          }
+        },
+        "h_-0.4": {
+          "daily_mean_pct": 0.1967,
+          "diff_vs_base": {
+            "mean_diff_pct": -0.3553,
+            "win_days": 40,
+            "lose_days": 57,
+            "tie_days": 2,
+            "median_diff_pct": -0.1631,
+            "q10_pct": -1.2796,
+            "q90_pct": 0.3604
+          }
+        }
+      },
+      "strict_close_through": {
+        "h_-0.1": {
+          "daily_mean_pct": -0.1987,
+          "diff_vs_base": {
+            "mean_diff_pct": -0.7507,
+            "win_days": 19,
+            "lose_days": 78,
+            "tie_days": 2,
+            "median_diff_pct": -0.3683,
+            "q10_pct": -2.3121,
+            "q90_pct": 0.089
+          }
+        },
+        "h_-0.4": {
+          "daily_mean_pct": -0.1434,
+          "diff_vs_base": {
+            "mean_diff_pct": -0.6954,
+            "win_days": 27,
+            "lose_days": 70,
+            "tie_days": 2,
+            "median_diff_pct": -0.4157,
+            "q10_pct": -2.2713,
+            "q90_pct": 0.2998
+          }
+        }
+      }
+    },
+    "cost_sensitivity": {
+      "5bp": {
+        "base_h0": 0.5961,
+        "h_-0.1": 0.2009,
+        "diff_-0.1": -0.3952,
+        "h_-0.4": 0.223,
+        "diff_-0.4": -0.3731
+      },
+      "10bp": {
+        "base_h0": 0.552,
+        "h_-0.1": 0.169,
+        "diff_-0.1": -0.3831,
+        "h_-0.4": 0.1962,
+        "diff_-0.4": -0.3559
+      },
+      "15bp": {
+        "base_h0": 0.5079,
+        "h_-0.1": 0.137,
+        "diff_-0.1": -0.3709,
+        "h_-0.4": 0.1693,
+        "diff_-0.4": -0.3387
+      }
+    },
+    "split_half": {
+      "split_day": "2026-09-22",
+      "first_half": {
+        "days": 48,
+        "trades": 235,
+        "base_h0": 0.4301,
+        "h_minus_0.1": 0.0164,
+        "h_minus_0.4": 0.0655,
+        "diff_h_minus_0.1": -0.4138,
+        "diff_h_minus_0.4": -0.3646
+      },
+      "second_half": {
+        "days": 49,
+        "trades": 241,
+        "base_h0": 0.694,
+        "h_minus_0.1": 0.3253,
+        "h_minus_0.4": 0.3321,
+        "diff_h_minus_0.1": -0.3686,
+        "diff_h_minus_0.4": -0.3619
+      }
+    },
+    "tail_sensitivity_h_minus_0.1": {
+      "exclude_5_worst_days_mean_diff_pct": -0.2609,
+      "exclude_5_best_days_mean_diff_pct": -0.4084,
+      "exclude_both_10_mean_diff_pct": -0.2808
+    }
+  },
+  "tick_prev_close_validation": [
+    {
+      "date": "2026-12-07",
+      "prior_date": "2026-12-04",
+      "n_symbols": 56,
+      "median_abs_error_bp": 0.0,
+      "mean_error_bp": -0.41,
+      "std_error_bp": 6.66,
+      "p95_abs_error_bp": 14.76
+    },
+    {
+      "date": "2026-12-08",
+      "prior_date": "2026-12-07",
+      "n_symbols": 56,
+      "median_abs_error_bp": 0.0,
+      "mean_error_bp": 2.57,
+      "std_error_bp": 8.16,
+      "p95_abs_error_bp": 16.71
+    },
+    {
+      "date": "2026-12-09",
+      "prior_date": "2026-12-08",
+      "n_symbols": 56,
+      "median_abs_error_bp": 0.0,
+      "mean_error_bp": 1.55,
+      "std_error_bp": 4.66,
+      "p95_abs_error_bp": 11.6
+    }
+  ],
+  "audit_checks": [
+    "复核 v1.2 JSON 中 H9、H10、H11、H12 与容量数字，未发现算术或单位错误。",
+    "新增 H9 聚类标准误正态区间、H11 分位数选择项、限价取整/严格穿价/两跳缓冲、成本 5/10/15bp 与前后半段稳定性。",
+    "v1.2 的原始脚本与 JSON 保持不改；本文件只增加稳健性层。"
+  ]
+}
