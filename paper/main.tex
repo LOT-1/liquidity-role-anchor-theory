@@ -1,0 +1,176 @@
+% !TeX program = xelatex
+% 流动性角色与锚定价差理论：学术版（LaTeX 排版）
+% 编译方式：xelatex 两至三次，或 latexmk -xelatex main.tex
+\documentclass[11pt,a4paper,UTF8,fontset=fandol]{ctexart}
+
+% ---------- 页面与字体 ----------
+\usepackage{geometry}
+\geometry{left=2.45cm,right=2.45cm,top=2.65cm,bottom=2.55cm,headheight=22pt,footskip=1.0cm}
+\setmainfont{TeX Gyre Termes}
+\setsansfont{TeX Gyre Heros}
+\setmonofont{TeX Gyre Cursor}[Scale=0.88]
+\linespread{1.18}
+\setlength{\parindent}{2em}
+\setlength{\parskip}{0.18em}
+\tolerance=1600
+\emergencystretch=3em
+\raggedbottom
+
+% ---------- 数学与表格 ----------
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array,tabularx,multirow,longtable,threeparttable}
+\usepackage{graphicx}
+\usepackage[section]{placeins}
+\usepackage{caption}
+\captionsetup{font=small,labelfont=bf,labelsep=quad,skip=4pt}
+\captionsetup[table]{position=top}
+\usepackage{enumitem}
+\setlist{nosep,leftmargin=2.2em}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepgfplotslibrary{groupplots}
+
+% ---------- 颜色、框与版式 ----------
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{1C1C1C}
+\definecolor{accent}{HTML}{17365D}
+\definecolor{accent2}{HTML}{2F5597}
+\definecolor{muted}{HTML}{5A5A5A}
+\definecolor{rulegray}{HTML}{B7C3D0}
+\definecolor{boxback}{HTML}{F5F7FA}
+\usepackage[most]{tcolorbox}
+\setlength{\fboxsep}{0pt}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{tocloft}
+\usepackage{hyperref}
+\hypersetup{
+  colorlinks=true,
+  linkcolor=accent,
+  citecolor=accent,
+  urlcolor=accent,
+  bookmarksnumbered=true,
+  pageanchor=false,
+  pdftitle={流动性角色与锚定价差理论：可执行边界、保本成交门槛与前沿分解},
+  pdfauthor={LOT-1},
+  pdfsubject={可转债开盘执行、流动性角色与执行前沿的量化研究},
+  pdfkeywords={流动性角色, 锚定价差, 执行楔子, 保本成交门槛, 可转债, 集合竞价}
+}
+\usepackage{microtype}
+
+% ---------- 章节样式 ----------
+\titleformat{\section}
+  {\color{accent}\Large\bfseries}{\thesection}{0.65em}{}
+  [{\vspace{2pt}\color{rulegray}\titlerule[0.55pt]}]
+\titlespacing*{\section}{0pt}{2.4ex plus 0.6ex minus 0.2ex}{1.2ex plus 0.2ex}
+\titleformat{\subsection}{\large\bfseries\color{accent!85!black}}{\thesubsection}{0.6em}{}
+\titlespacing*{\subsection}{0pt}{1.9ex plus 0.4ex minus 0.2ex}{0.8ex plus 0.2ex}
+\titleformat{\subsubsection}{\normalsize\bfseries}{\thesubsubsection}{0.55em}{}
+\titlespacing*{\subsubsection}{0pt}{1.5ex plus 0.3ex}{0.5ex}
+\renewcommand{\cftsecfont}{\bfseries}
+\renewcommand{\cftsecpagefont}{\bfseries}
+\renewcommand{\cftsecleader}{\cftdotfill{\cftdotsep}}
+\setcounter{tocdepth}{2}
+\setcounter{secnumdepth}{3}
+
+% ---------- 页眉页脚 ----------
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\color{muted} 流动性角色与锚定价差理论}
+\fancyhead[R]{\footnotesize\color{muted} 学术版 v1.4.1}
+\fancyfoot[C]{\footnotesize\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{rulegray}\leaders\hrule height \headrulewidth\hfill}}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\footnotesize\thepage}\renewcommand{\headrulewidth}{0pt}}
+
+% ---------- 定理环境 ----------
+\newtheoremstyle{cnthm}{8pt}{8pt}{\normalfont}{0pt}{\bfseries}{}{0.55em}{}
+\theoremstyle{cnthm}
+\newtheorem{proposition}{命题}
+\newtheorem{corollary}{推论}[proposition]
+\newtheorem{definition}{定义}[section]
+\newtheorem{hypothesis}{假设}[section]
+\renewcommand{\proofname}{\bfseries 证明}
+\renewcommand{\qedsymbol}{$\square$}
+
+% ---------- 计数与记号 ----------
+\counterwithin{table}{section}
+\counterwithin{figure}{section}
+\counterwithin{equation}{section}
+\renewcommand{\theequation}{\thesection.\arabic{equation}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Prob}{\mathbb{P}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\Rnet}{R_{\mathrm{net}}}
+\newcommand{\Ppc}{P_{\mathrm{pc}}}
+\newcommand{\Po}{P_o}
+\newcommand{\Pf}{P_f}
+\newcommand{\Px}{P_x}
+\newcommand{\ro}{r_o}
+\newcommand{\dO}{\delta_o}
+\newcommand{\dX}{\delta_x}
+\newcommand{\dOstar}{\delta_o^{*}}
+\newcommand{\dXmax}{\delta_x^{\max}}
+\newcommand{\wF}{w_F}
+\newcommand{\abst}[1]{\textbf{#1}}
+
+\pgfplotsset{
+  every axis/.style={
+    font=\footnotesize,
+    axis lines=left,
+    tick align=outside,
+    tick pos=left,
+    xtick pos=bottom,
+    ytick pos=left,
+    major grid style={draw=rulegray!55, line width=0.3pt},
+    grid=major,
+    label style={font=\footnotesize},
+    title style={font=\small\bfseries, color=accent},
+    legend style={font=\scriptsize, draw=none, fill=none, at={(0.5,1.03)}, anchor=south, legend columns=2},
+    every axis plot/.append style={line width=0.9pt}
+  }
+}
+
+% ---------- 论文信息 ----------
+\newcommand{\PaperTitle}{流动性角色与锚定价差理论}
+\newcommand{\PaperSubtitle}{可执行边界、保本成交门槛与前沿分解}
+\newcommand{\PaperVersion}{学术版 v1.4.1}
+\newcommand{\PaperDate}{2026 年 12 月 20 日}
+
+\begin{document}
+\pagenumbering{roman}
+
+\input{sections/frontmatter}
+
+\clearpage
+\pagenumbering{roman}
+\setcounter{page}{2}
+\tableofcontents
+\clearpage
+\listoftables
+\clearpage
+\listoffigures
+
+\clearpage
+\pagenumbering{arabic}
+
+\input{sections/01_introduction}
+\input{sections/02_background}
+\input{sections/03_theory}
+\input{sections/04_data}
+\input{sections/05_early_evidence}
+\input{sections/06_frontier_tests}
+\input{sections/07_threshold}
+\input{sections/08_discussion}
+\input{sections/09_conclusion}
+
+\clearpage
+\input{sections/references}
+
+\clearpage
+\appendix
+\input{sections/appendix}
+
+\end{document}

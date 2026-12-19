@@ -1,0 +1,80 @@
+% 封面、摘要与阅读说明
+\begin{titlepage}
+\thispagestyle{empty}
+\vspace*{1.1cm}
+
+{\footnotesize\sffamily\color{muted} LOT-1 RESEARCH MONOGRAPH \quad$\cdot$\quad QUANTITATIVE MARKET MICROSTRUCTURE\par}
+\vspace{0.35cm}
+\noindent{\color{rulegray}\rule{\linewidth}{0.7pt}\par}
+
+\vspace{2.4cm}
+
+{\Huge\bfseries\color{accent} 流动性角色与锚定价差理论\par}
+
+\vspace{0.65cm}
+
+{\LARGE\bfseries\color{accent2} 可执行边界、保本成交门槛与前沿分解\par}
+
+\vspace{1.1cm}
+
+{\large\color{muted} Liquidity Roles and Anchor-Spread Theory:\\[2pt]
+Executable Boundaries, Break-Even Fill Thresholds, and Frontier Decomposition\par}
+
+\vfill
+
+\begin{tcolorbox}[enhanced,width=0.93\linewidth,center,boxrule=0.5pt,colframe=rulegray,colback=boxback,arc=2pt,left=12pt,right=12pt,top=10pt,bottom=10pt]
+\small
+\begin{tabularx}{\linewidth}{@{}>{\bfseries\color{accent}}l@{\hspace{1.2em}}X@{}}
+文献版本 & 学术版 v1.4.1（理论内容对应 v1.4.0）\\
+日期 & 2026 年 12 月 20 日\\
+作者 & LOT-1\\
+许可 & 文档 CC BY 4.0；代码 MIT\\
+证据状态 & 代数恒等式（C 级）+ 同源样本探索性证据（B 级）；不构成收益承诺或投资建议\\
+\end{tabularx}
+\end{tcolorbox}
+
+\vspace{0.7cm}
+
+{\footnotesize\color{muted} 本版为 LaTeX 学术排版、完整数据表与复现附录；不新增真实市场样本，\\
+不改变任何生产参数，也不替代 H13/H14 的预注册确认性检验。\par}
+
+\end{titlepage}
+
+\thispagestyle{plain}
+\setcounter{page}{1}
+
+\begin{center}
+{\color{accent}\Large\bfseries 摘\quad 要}
+\end{center}
+\vspace{0.4em}
+
+本文把短线量化策略的核心问题从“价格是否可预测”推进为“在给定制度时点、流动性角色与订单规模下，哪一段价格差能够进入账户”。以 99 个交易日、476 笔可转债开盘策略回测，4 个可交易日的 3 秒 tick 样本（66 个低开候选），以及 6 笔脱敏实盘竞价成交为基础，本文整理并扩展了一套以账户级会计恒等式为起点、以执行楔子为状态变量的中层理论。理论部分由命题 1--16 构成：账户净收益恒等式、执行楔子的带符号分解 \(\dO=fg\)、盈亏平衡楔子与安全边际、深度脆弱性及其比较静态、成交选择协方差分解、双边执行与退出容量、流动性角色与信息时点约束、执行表面的次模性、执行前沿表示，以及执行前沿边界判据、保本成交门槛与跨样本前沿差异分解。
+
+在实证层面，基准口径（99 日、10bp 双边成本、开盘至 10:30）的日均净收益为 \(0.552\%\)（\(t=3.74\)），其中首分钟已贡献开盘至 10:30 毛收益的 \(76.7\%\)。H9 的深度--毛收益线性斜率在全样本为 \(0.1685\)（日聚类 \(t=0.65\)），前后半符号翻转，未获支持；H10 的交叉差 \(D(0,0.5)=-1.0709\) 个百分点，但该符号主要来自收益分母的代数结构，只能记为机械一致；H11 在 \(h=-0.1\%\) 时选择项为 \(-0.467\) 个百分点（95\% 区间 \([-0.648,-0.306]\)），属探索性支持；H12 的盘前协议最优解在 \(h=0\) 边界，4 日 tick 前沿最优同样在边界且整体为负。v1.4 在同一 99 日 top5 分钟面板上估计 11 档阈值曲线，发现全部 \(g(q)=\wF(q)-\mu/p(q)<0\)，最接近零的为 \(q=0.05\%\) 的 \(-0.5666\) 个百分点；2000 次日聚类 bootstrap 中，所有档位 \(g<0\) 与 \(q=0\) 最优的比例均为 \(100\%\)。前后半、四个跳空分位、top3/5/10 候选池与 5/10/15bp 成本下，最优解均为 \(q=0\)。事先登记的 H15 方向迁移在两个方向均命中 \(11/11\)，但测试集全负、恒负基线亦为 \(11/11\)，属于退化一致，不构成有效支持。
+
+本文的边际贡献在于把“策略失效”拆成锚定漂移、执行楔子、成交选择、退出容量与信息时点五个可测变量，并给出可复核、可证伪的边界条件。全部实证结果来自同源分钟触价代理，排队位置、逐笔成交顺序与制度变化未被覆盖，证据等级为 B/C 级探索性；文中的恒等式不是市场定律，合成实验不是收益证据。
+
+\vspace{0.6em}
+\noindent\textbf{关键词：} 流动性角色；锚定价差；执行楔子；保本成交门槛；前沿差异分解；可转债；集合竞价；执行容量
+
+\vspace{1.0em}
+\begin{tcolorbox}[enhanced,breakable,width=\linewidth,boxrule=0.45pt,colframe=rulegray,colback=boxback,arc=1.5pt,left=10pt,right=10pt,top=7pt,bottom=7pt]
+\small\textbf{阅读约定。} 表中百分比除特别注明外均为百分点数值（例如 \(0.552\) 表示 \(0.552\%\)）；收益均按目标名义本金计，10bp 为双边总成本；\(q=-h\ge 0\) 表示相对开盘价的限价折价。第 \ref{sec:data} 节交代口径，第 \ref{sec:theory} 节给出全部命题，第 \ref{sec:early}--\ref{sec:threshold} 节按证据链展开，附录给出推导、完整数据表与复现索引。
+\end{tcolorbox}
+
+\newpage
+\thispagestyle{plain}
+
+\begin{center}
+{\color{accent}\Large\bfseries Abstract}
+\end{center}
+\vspace{0.4em}
+
+This monograph reframes short-horizon quantitative trading from return predictability to account-level executability: given institutional timing, liquidity role, and order size, which part of a price gap can actually enter the account? Using a 99-trading-day convertible-bond opening sample with 476 trades, a four-day 3-second tick sample with 66 low-open candidates, and six sanitized live auction fills, we consolidate a mid-level theory built on an exact account-return identity and an execution wedge as the state variable. Propositions 1--16 cover the signed wedge decomposition \(\dO=fg\), the break-even wedge and margin of safety, depth fragility and its comparative statics, the selection covariance identity, bilateral execution and exit capacity, liquidity-role and information-timing constraints, submodularity of the execution surface, the execution frontier, its boundary criterion, the break-even fill threshold, and an exact cross-sample frontier decomposition.
+
+The baseline strategy earns a mean daily net return of \(0.552\%\) (\(t=3.74\)) at a 10bp total cost, with \(76.7\%\) of gross opening-to-10:30 return realized in the first minute. H9 is not supported: the depth--return slope is \(0.1685\) with a day-clustered \(t=0.65\), and its sign flips across halves. H10 is mechanically consistent, with a cross-difference of \(-1.0709\) percentage points, but the sign follows from the algebraic denominator. H11 is explorationally supported: the selection term at \(h=-0.1\%\) is \(-0.467\) percentage points with a 95\% interval of \([-0.648,-0.306]\). H12 is a boundary solution in the pre-open protocol (\(h=0\)) and also at the boundary of the four-day tick frontier, where all expected net returns are negative. Re-estimating eleven threshold curves on the same 99-day sample yields \(g(q)=\wF(q)-\mu/p(q)<0\) at every discount; the closest gap is \(-0.5666\) percentage points at \(q=0.05\%\). In 2,000 day-cluster bootstrap replications, every gap is negative and \(q=0\) is optimal in \(100\%\) of replications. Splits by half, gap quartile, top3/5/10 candidate pool, and 5/10/15bp costs all select \(q=0\). The pre-registered H15 sign-transfer test is \(11/11\) in both directions, but the test sets are uniformly negative and an always-negative baseline also scores \(11/11\); the result is degenerate and provides no discriminative support.
+
+All empirical results are B/C-grade exploratory evidence from minute-price touch proxies. They do not model queue position, trade-by-trade priority, or regime shifts, and they do not authorize changes to production parameters.
+
+\vspace{0.6em}
+\noindent\textbf{Keywords:} liquidity role; anchor spread; execution wedge; break-even fill threshold; frontier decomposition; convertible bonds; opening call auction; execution capacity

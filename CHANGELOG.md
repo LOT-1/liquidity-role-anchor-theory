@@ -2,6 +2,22 @@
 
 本仓库采用语义化版本：主版本用于理论结构变化，次版本用于新增命题或实证层，修订号用于勘误、校验与文档修正。旧版本文件不覆盖，只在新版本中说明差异。
 
+## v1.4.1 — 2026-12-20
+
+### 新增（学术排版版）
+
+- 新增 LaTeX 学术论文《流动性角色与锚定价差理论：可执行边界、保本成交门槛与前沿分解》，主文件 `paper/main.tex`，编译产物 `paper/liquidity_role_anchor_theory.pdf`；理论内容对应 v1.4.0，不新增市场样本、不改生产参数。
+- 新增 `paper/build_tables.py`：仅使用 Python 标准库，从 `research/` 下 10 个公开 JSON 确定性生成 26 张表、3 个绘图数据文件与 `paper/generated/manifest.json`（含输入、输出 SHA-256）。
+- 论文结构：封面、中英文摘要、阅读约定、导论、制度背景与文献坐标、命题 1–16 与推论 15.1 及证明、数据与实证设计、早期证据、H9–H12 执行前沿检验、保本门槛与 11 档阈值曲线、讨论与可证伪议程、结论、18 条参考文献、附录（公式推导、数值口径、术语表、完整复现索引）。
+- 论文含 3 幅 pgfplots 图（执行前沿、阈值曲线与置信区间、前后半阈值曲线）与 26 张表；所有表格数字均由公开 JSON 自动生成，`paper/generated/manifest.json` 记录逐文件哈希。
+- 新增 `paper/README.md` 与 `paper/.gitignore`；`scripts/validate_repo.py` 扩展为检查论文必需文件、LaTeX 输入/标签引用、PDF 与 manifest 哈希，并把 `.tex`/`.dat` 纳入敏感信息与文本校验。
+
+### 口径与核验
+
+- 论文正文只引用 `research/v22`–`v28` 的公开派生结果；原始分钟、tick 与完整审计日志不进入仓库。第 4.3 节与附录 A.5 明确区分分钟触价协议、4 日 tick 协议与实盘 6 笔样本，未将它们混用。
+- 未修改 `theory/` v1.0–v1.4 研究稿、`research/` JSON 或 `lab/` 实验台；`VERSION`、`CITATION.cff`、`ROADMAP.md`、根 `README.md` 的版本号统一为 `1.4.1`。
+- 编译环境：TeX Live 2026 + XeLaTeX + Fandol 中文字体；编译后无未定义引用、无未定义文献、无 overfull box；最终页数与文件哈希以论文仓库中的 PDF 与 `paper/generated/manifest.json` 为准。
+
 ## v1.4.0 — 2026-12-20
 
 ### 新增

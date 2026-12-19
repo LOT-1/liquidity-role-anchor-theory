@@ -2,11 +2,13 @@
 
 **Liquidity-Role and Anchor-Spread Theory**
 
-**版本：v1.4.0 公开版（2026-12-20）** · **状态：可证伪工作假说** · **许可：文档 CC BY 4.0 / 代码 MIT**
+**版本：v1.4.1 公开版（2026-12-20，学术排版版）** · **状态：可证伪工作假说** · **许可：文档 CC BY 4.0 / 代码 MIT**
 
 本仓库研究可转债等 T+0 品种在开盘集合竞价、连续竞价与 10:30 退出之间的可执行收益边界：给定制度时点、限价规则、成交方式与订单规模，哪一段价格差能够真正进入账户。
 
 理论定位为可检验的中层理论，不是永久性市场定律，不构成收益保证或投资建议。当前实证来自 99 日分钟样本（97 个交易日、476 笔）、4 日可推前收 tick（66 个低开候选）与 6 笔脱敏实盘成交；结论仍需预注册的样本外检验。
+
+**学术排版版（v1.4.1）：** 全部理论命题、实证表格、三幅执行前沿/阈值曲线图、参考文献与复现附录已整理为 LaTeX 论文，见 [`paper/liquidity_role_anchor_theory.pdf`](paper/liquidity_role_anchor_theory.pdf) 与 [`paper/README.md`](paper/README.md)。论文理论内容对应 v1.4.0，不新增市场样本、不改变生产参数。
 
 ## 核心命题
 
@@ -75,6 +77,7 @@ v1.4 回到同一份 99 日分钟面板估计 11 档阈值曲线并量化抽样�
 
 | 顺序 | 文件 | 用途 |
 |---|---|---|
+| 0 | [LaTeX 学术版 PDF](paper/liquidity_role_anchor_theory.pdf) · [论文源码与构建说明](paper/README.md) | 一册读完全部命题 1–16、26 张表、3 幅图、参考文献与复现附录（对应 v1.4.0 理论内容） |
 | 1 | [理论精要 v1.4](theory/理论精要_v1.4_20261220.md) | 一页纸掌握保本成交门槛、差异分解与实测结论 |
 | 2 | [理论 v1.4 研究稿](theory/流动性角色与锚定价差理论_v1.4_20261220.md) | 命题 15–16、阈值曲线、bootstrap、分半分解与 H15 |
 | 3 | [理论精要 v1.3](theory/理论精要_v1.3_20261220.md) | 命题 14、v1.2 核算与合成实验结论 |
@@ -103,6 +106,7 @@ v1.4 回到同一份 99 日分钟面板估计 11 档阈值曲线并量化抽样�
 ├── CITATION.cff
 ├── LICENSE.md              # 文档 CC BY 4.0；代码 MIT
 ├── theory/                 # 理论文本：公开精要、研究稿、专著
+├── paper/                  # LaTeX 学术版：源码、生成表格、PDF 与构建说明
 ├── docs/                   # 公开审阅指南与 v0.1 / v0.2 历史工作稿
 ├── lab/                    # 执行前沿实验台（合成 + 分钟阈值实测）
 ├── research/               # v22–v28 实证 JSON、脱敏样本与说明
@@ -125,8 +129,18 @@ python desk/theory_v1_2_tests.py      # 输出 research/v26/execution_frontier.j
 python desk/theory_v1_2_robustness.py # 输出 research/v26/robustness.json
 python lab/frontier_lab.py            # 输出 research/v27/simulation_lab.json（无需行情文件）
 python lab/threshold_curves.py        # 输出 research/v28/threshold_curves.json（需 CB_MIN_PATH）
-python scripts/validate_repo.py       # 校验文档、JSON、脱敏与链接
+python scripts/validate_repo.py       # 校验文档、JSON、论文、脱敏与链接
 ```
+
+学术版论文的表格与 PDF 可独立重建（不需要原始行情文件）：
+
+```bash
+cd paper
+python build_tables.py
+latexmk -xelatex -interaction=nonstopmode -halt-on-error main.tex
+```
+
+`build_tables.py` 仅使用 Python 标准库，读取 `research/` 下 10 个公开 JSON，生成 26 张表、3 个绘图数据文件与 `paper/generated/manifest.json`。需要 TeX Live 2026（含 `ctex`、`pgfplots`、`booktabs`、`tcolorbox`、`hyperref` 等宏包）与 XeLaTeX；详细说明见 `paper/README.md`。
 
 原始分钟、tick 面板与完整审计日志不随仓库公开；缺 `CB_AUDIT_PATH` 时 `theory_v1_tests.py` 自动回退到仓库自带的 6 笔脱敏成交样本 `research/v24/live_auction_fills_sanitized.jsonl`。脚本只读数据，不修改生产 `main.py`，不连接实盘账户。
 
@@ -142,6 +156,7 @@ python scripts/validate_repo.py       # 校验文档、JSON、脱敏与链接
 | v1.2.3 | 全面检查核验：四脚本复算哈希一致、历史隐私扫描通过；修正成本表头“单边”误写为“总成本” |
 | v1.3.0 | 命题 14 执行前沿边界判据、v1.2 数值会计重写、合成实验台（`lab/frontier_lab.py` 与 `research/v27`）；不新增真实市场样本 |
 | v1.4.0 | 命题 15 保本成交门槛、命题 16 前沿差异三项分解、99 日阈值曲线实测、日聚类 bootstrap、分半/分位/候选池/成本敏感性与 H15 退化检验（`lab/threshold_curves.py` 与 `research/v28`） |
+| v1.4.1 | 学术排版版：LaTeX 论文与可编译 PDF，整合命题 1–16、26 张自动生成表、3 幅图、18 条参考文献、完整复现附录；不新增实证结论（`paper/` 与 `build_tables.py`） |
 
 ## 迭代机制
 

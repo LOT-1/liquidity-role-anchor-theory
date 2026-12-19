@@ -1,0 +1,138 @@
+\section{公式推导、数值口径与复现索引}\label{app:a}
+
+本附录补足正文中为保证可读性而省略的代数细节、若干由公式直接算出的数值表，以及论文全部表格的生成路径。所有数值只依赖公开仓库内的派生 JSON；重新生成表格不需要访问原始行情数据。
+
+\subsection{成本边界与成本口径}
+
+由命题 3，在 \(F=1\) 时盈亏平衡楔子为
+\[
+\dOstar(c)=\frac{1+\ro}{1+c}-1.
+\]
+取基准毛收益 \(\ro=0.726\%\)，得到表 \ref{tab:app-cost}。成本从 0 升到 20bp 时，边界从 \(0.726\%\) 近似线性地降到 \(0.525\%\)；一阶导数在 10bp 处为 \(-0.998\)，所以“成本每升 1bp、边界紧 1bp”是很好的局部近似。若成本按成交额收取而非按目标本金收取，则令 \(c_f\) 为成交部分费率、\(c_0\) 为每次尝试的固定成本，在 \(F>0\) 时有效成本是 \(c_f+c_0/F\)；正文中统一使用 \(c\) 代表这一有效成本，读者在复现不同券商的佣金结构时应先完成这一步换算。
+
+\begin{table}[htbp]
+\centering
+\caption{不同总成本下的盈亏平衡楔子（\(\ro=0.726\%\)，\(F=1\)）}\label{tab:app-cost}
+\small
+\begin{tabular}{@{}rrrrrrrr@{}}
+\toprule
+总成本 \(c\)（bp） & 0 & 1 & 2 & 5 & 10 & 15 & 20 \\
+\midrule
+\(\dOstar\)（\%） & 0.726 & 0.716 & 0.706 & 0.676 & 0.625 & 0.575 & 0.525 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{保本成交门槛的数值对照}
+
+表 \ref{tab:app-g} 在正文表 \ref{tab:threshold} 的基础上补出保本成交门槛 \(\mu/p(q)\) 一列，便于逐档核对 \(g(q)=\wF(q)-\mu/p(q)\)。这里 \(\mu=0.6263\%\) 是基准每候选净收益均值；\(p(q)\) 与 \(\wF(q)\) 直接取自 \texttt{research/v28/threshold\_curves.json}。所有档位均有 \(\wF(q)<\mu/p(q)\)，且门槛随 \(q\) 从 \(0.8235\%\) 单调升至 \(1.5132\%\)，而 \(\wF(q)\) 在 \(0.26\%\)--\(0.39\%\) 之间波动。
+
+\begin{table}[htbp]
+\centering
+\caption{11 档折价的保本成交门槛核对（\%）}\label{tab:app-g}
+\footnotesize
+\setlength{\tabcolsep}{4.2pt}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+\(q\)（\%） & 成交率 \(p\)（\%） & 成交条件净收益 \(\wF\) & 保本门槛 \(\mu/p\) & 差距 \(g=\wF-\mu/p\) \\
+\midrule
+0.05 & 76.05 & 0.2569 & 0.8235 & \(-0.5666\) \\
+0.10 & 72.69 & 0.2600 & 0.8616 & \(-0.6015\) \\
+0.15 & 71.43 & 0.2740 & 0.8768 & \(-0.6028\) \\
+0.20 & 69.75 & 0.2748 & 0.8979 & \(-0.6231\) \\
+0.25 & 67.23 & 0.2962 & 0.9316 & \(-0.6354\) \\
+0.30 & 65.13 & 0.3227 & 0.9616 & \(-0.6389\) \\
+0.40 & 61.13 & 0.3556 & 1.0245 & \(-0.6688\) \\
+0.50 & 55.67 & 0.3477 & 1.1251 & \(-0.7772\) \\
+0.60 & 52.31 & 0.3205 & 1.1973 & \(-0.8767\) \\
+0.80 & 47.06 & 0.3885 & 1.3309 & \(-0.9424\) \\
+1.00 & 41.39 & 0.3238 & 1.5132 & \(-1.1894\) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{恒等式与三项分解的代数核对}
+
+命题 14 的关键是把期望收益写成“成交概率乘以成交条件收益”：
+\[
+U(q)=E[F(q)W^*(q)]=p(q)\wF(q).
+\]
+由 \(m(q)=E[W^*(q)]\)、\(s(q)=\wF(q)-m(q)\) 与 \(s^*(q)=\mu/p(q)-m(q)\)，直接相减得
+\[
+s(q)-s^*(q)=\wF(q)-\frac{\mu}{p(q)}=g(q),
+\qquad
+U(q)-U(0)=p(q)g(q).
+\]
+这一步没有使用任何分布假设，因此 \(g(q)\) 的符号与 \(U(q)-U(0)\) 的符号在 \(p(q)>0\) 时完全等价。文中的数值核对分两层：第一层用 \(s-s^*\) 与组合日均差比较，v27 的 11 档符号一致 \(11/11\)，最大误差 \(6.5\times10^{-6}\) 来自百分比四位小数舍入；第二层直接比较 \(p(q)g(q)\) 与 \(U(q)-U(0)\)，误差在浮点精度内。
+
+三项分解来自恒等变形：
+\[
+p_Bw_{F,B}-p_Aw_{F,A}
+=\frac{p_A+p_B}{2}(w_{F,B}-w_{F,A})
++\frac{w_{F,A}+w_{F,B}}{2}(p_B-p_A).
+\]
+两边减去 \(\mu_B-\mu_A\) 即得命题 16。表 \ref{tab:decomp} 中“三项和”与“分解误差”两列就是按此式逐档核算的结果；误差在 \(10^{-18}\) 量级，属于浮点表示误差，不是拟合残差。需要提醒，\(\bar p\Delta\wF\)、\(\bar w_F\Delta p\) 与 \(-\Delta\mu\) 三项的量级依赖于两半样本的基准均值差；表 \ref{tab:decomp} 中 \(-\Delta\mu=-0.2804\) 对所有 \(q\) 相同，是因为基准策略不依赖折价 \(q\)。
+
+\subsection{记号与术语表}
+
+\begin{table}[htbp]
+\centering
+\caption{主要记号、定义与出现位置}\label{tab:glossary}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{2.45cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{2.7cm}@{}}
+\toprule
+记号 & 定义与口径 & 主要出现 \\
+\midrule
+\(\Ppc,\Po,\Pf,\Px^0\) & 昨收、开盘价、成交价、10:30 基准退出价 & 式 \eqref{eq:defs-1} \\
+\(\ro\) & 基准毛收益 \(\Px^0/\Po-1\) & 命题 1、3、9 \\
+\(\dO\) & 入场楔子 \(\Pf/\Po-1\) & 命题 1--4 \\
+\(g\) & 跳空深度 \(\Ppc/\Po-1\)，低开为正 & 命题 2、4、9 \\
+\(f\) & 成交位置 \((\Pf-\Po)/(\Ppc-\Po)\)，可越出 \([0,1]\) & 命题 2、4 \\
+\(F\) & 成交比例或指示变量，\(F\in[0,1]\) & 命题 1、5、14 \\
+\(c\) & 按目标名义本金计的有效成本率 & 命题 1、3、15 \\
+\(\dX,\dXmax\) & 退出楔子、最大可容忍退出楔子 & 命题 6、7、13 \\
+\(\dOstar,f^*\) & 盈亏平衡楔子与盈亏平衡回收坐标 & 命题 3、4、9 \\
+\(q\) & 限价折价 \(-h\)（\%），\(q\ge0\) & 命题 14--16 \\
+\(p(q),\wF(q)\) & 成交概率、成交条件净收益 & 命题 14--16 \\
+\(m(q),s(q),s^*(q)\) & 全候选潜在均值、选择项、阈值项 & 命题 14、15 \\
+\(g(q)\) & 阈值差距 \(\wF(q)-\mu/p(q)\) & 命题 15、16 \\
+\(\mu,U(q)\) & 基准每候选均值、折价规则期望收益 & 命题 12、14--16 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{复现索引与构建命令}
+
+论文中的全部 26 张表由 \texttt{paper/build\_tables.py} 从 10 个公开 JSON 生成，生成器的输入、输出及 SHA-256 均记录在 \texttt{paper/generated/manifest.json}。生成器只使用 Python 标准库，不读取原始行情文件，也不写入仓库外的任何路径。标准构建流程如下（在仓库根目录执行）：
+
+\begin{verbatim}
+cd paper
+python build_tables.py
+latexmk -xelatex -interaction=nonstopmode -halt-on-error main.tex
+\end{verbatim}
+
+编译需要 TeX Live 2026（或同等版本）与 \texttt{ctex}、\texttt{pgfplots}、\texttt{booktabs}、\texttt{tabularx}、\texttt{longtable}、\texttt{tcolorbox}、\texttt{hyperref} 等宏包；论文使用 XeLaTeX 与 Fandol 中文字体。表 \ref{tab:repro} 列出研究脚本、输入与输出；其中需要原始行情的脚本只在设置 \texttt{CB\_MIN\_PATH}、\texttt{CB\_TICK\_PATH}、\texttt{CB\_AUDIT\_PATH} 后才能运行，公开仓库默认不附带这些文件。
+
+\begin{table}[htbp]
+\centering
+\caption{复现脚本、输入与输出索引}\label{tab:repro}
+\footnotesize
+\setlength{\tabcolsep}{3.2pt}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{5.15cm}>{\raggedright\arraybackslash}p{4.15cm}>{\raggedright\arraybackslash}X@{}}
+\toprule
+脚本或文件 & 输入 & 输出与说明 \\
+\midrule
+\texttt{paper/build\_tables.py} & \texttt{research/} 下 10 个公开 JSON & \texttt{paper/generated/} 的 26 张表、3 个 \texttt{.dat} 与 \texttt{manifest.json}；仅标准库 \\
+\texttt{lab/frontier\_lab.py} & 无行情文件（内部合成参数固定） & \texttt{research/v27/simulation\_lab.json}；四类机制各 20 万路径 \\
+\texttt{lab/threshold\_curves.py} & \texttt{CB\_MIN\_PATH} 分钟面板 & \texttt{research/v28/threshold\_curves.json}；阈值曲线、bootstrap、分半与分层 \\
+\texttt{desk/theory\_v1\_tests.py} & 分钟、tick 与审计路径（缺省回退脱敏样本） & \texttt{research/v24/theory\_extensions.json} \\
+\texttt{desk/theory\_v1\_1\_tests.py} & 分钟面板与 v25 配置 & \texttt{research/v25/comparative\_statics.json} \\
+\texttt{desk/theory\_v1\_2\_tests.py} & 分钟、tick 面板 & \texttt{research/v26/execution\_frontier.json} \\
+\texttt{desk/theory\_v1\_2\_robustness.py} & v26 结果 & \texttt{research/v26/robustness.json} \\
+\texttt{scripts/validate\_repo.py} & 整个仓库文本、JSON、哈希与脱敏规则 & 输出校验状态；检查必填文件、公式定界符、敏感字符串与 manifest \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+校验与版本信息：仓库根目录的 \texttt{VERSION} 为 \texttt{1.4.1}，对应理论版本 v1.4.0 的学术排版版；\texttt{paper/generated/manifest.json} 中的 \texttt{sources\_sha256} 与 \texttt{outputs\_sha256} 用于确认表格与源 JSON 未被手改。论文 PDF 不内嵌原始行情或可执行账户信息，所有实证数字均可在正文引用表与公开 JSON 之间逐项对应。

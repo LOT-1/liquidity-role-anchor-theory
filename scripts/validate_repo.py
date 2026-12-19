@@ -2,6 +2,7 @@
 """理论仓库推送前校验：结构、版本、JSON、LaTeX 定界符、相对链接与脱敏。"""
 from __future__ import print_function
 
+import hashlib
 import io
 import json
 import os
@@ -48,9 +49,19 @@ REQUIRED = [
     'lab/threshold_curves.py',
     'desk/theory_v1_tests.py', 'desk/theory_v1_1_tests.py', 'desk/theory_v1_2_tests.py',
     'desk/theory_v1_2_robustness.py',
+    'paper/README.md', 'paper/main.tex', 'paper/build_tables.py',
+    'paper/liquidity_role_anchor_theory.pdf', 'paper/generated/manifest.json',
+    'paper/sections/frontmatter.tex',
+    'paper/sections/01_introduction.tex', 'paper/sections/02_background.tex',
+    'paper/sections/03_theory.tex', 'paper/sections/04_data.tex',
+    'paper/sections/05_early_evidence.tex', 'paper/sections/06_frontier_tests.tex',
+    'paper/sections/07_threshold.tex', 'paper/sections/08_discussion.tex',
+    'paper/sections/09_conclusion.tex', 'paper/sections/references.tex',
+    'paper/sections/appendix.tex',
 ]
 
-TEXT_EXT = {'.md', '.txt', '.json', '.jsonl', '.py', '.cff', '.yml', '.yaml', 'VERSION'}
+TEXT_EXT = {'.md', '.txt', '.json', '.jsonl', '.py', '.cff', '.yml', '.yaml',
+            '.tex', '.dat', '.bib', 'VERSION'}
 SENSITIVE = [
     re.compile('279' + '39'),
     re.compile('Work' + 'Buddy'),
@@ -127,10 +138,106 @@ def check_python(rel, text, errors):
         errors.append('python syntax error in %s: %s' % (rel, exc))
 
 
+def sha256_file(path):
+    h = hashlib.sha256()
+    with open(path, 'rb') as f:
+        for chunk in iter(lambda: f.read(65536), b''):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def check_paper(errors):
+    """校验论文产物：manifest 哈希、生成文件清单、PDF 与 LaTeX 引用闭包。"""
+    paper_dir = os.path.join(ROOT, 'paper')
+    gen_dir = os.path.join(paper_dir, 'generated')
+    manifest_path = os.path.join(gen_dir, 'manifest.json')
+    if not os.path.isfile(manifest_path):
+        errors.append('missing paper manifest')
+        return
+    try:
+        manifest = json.loads(io.open(manifest_path, encoding='utf-8').read())
+    except Exception as exc:
+        errors.append('invalid paper manifest JSON: %s' % exc)
+        return
+    for section in ('sources_sha256', 'outputs_sha256'):
+        entries = manifest.get(section)
+        if not isinstance(entries, dict) or not entries:
+            errors.append('paper manifest missing section ' + section)
+            continue
+        for rel, expected in sorted(entries.items()):
+            path = os.path.join(ROOT, rel.replace('/', os.sep))
+            if not os.path.isfile(path):
+                errors.append('paper manifest missing input/output: ' + rel)
+            elif sha256_file(path) != expected:
+                errors.append('paper manifest hash mismatch: ' + rel)
+    outputs = manifest.get('outputs_sha256', {})
+    if os.path.isdir(gen_dir):
+        actual = sorted('paper/generated/' + f for f in os.listdir(gen_dir)
+                        if f != 'manifest.json' and not f.startswith('.'))
+        if sorted(outputs.keys()) != actual:
+            errors.append('paper generated file list differs from manifest')
+    pdf = os.path.join(paper_dir, 'liquidity_role_anchor_theory.pdf')
+    if os.path.isfile(pdf):
+        if os.path.getsize(pdf) < 50000:
+            errors.append('paper PDF is unexpectedly small')
+        with open(pdf, 'rb') as f:
+            if f.read(5) != b'%PDF-':
+                errors.append('paper PDF has invalid header')
+    # 收集 LaTeX 标签、引用、文献与输入文件
+    labels = set()
+    refs = []
+    cites = set()
+    bibitems = set()
+    tex_files = []
+    for base, dirs, files in os.walk(paper_dir):
+        dirs[:] = [d for d in dirs if d not in ('.git', '__pycache__')]
+        for fn in files:
+            if fn.endswith('.tex'):
+                tex_files.append(os.path.join(base, fn))
+    for path in sorted(tex_files):
+        rel = os.path.relpath(path, ROOT).replace(os.sep, '/')
+        text = io.open(path, encoding='utf-8').read()
+        for m in re.finditer(r'\\label\{([^}]+)\}', text):
+            lab = m.group(1)
+            if lab in labels:
+                errors.append('duplicate LaTeX label %s in %s' % (lab, rel))
+            labels.add(lab)
+        refs.extend((m.group(1), rel) for m in
+                    re.finditer(r'\\(?:ref|eqref|pageref|autoref)\{([^}]+)\}', text))
+        for m in re.finditer(r'\\cite\{([^}]+)\}', text):
+            for key in m.group(1).split(','):
+                if key.strip():
+                    cites.add(key.strip())
+        for m in re.finditer(r'\\bibitem\{([^}]+)\}', text):
+            bibitems.add(m.group(1))
+        for m in re.finditer(r'\\input\{([^}]+)\}', text):
+            target = m.group(1).strip()
+            base = target if os.path.splitext(target)[1] else target + '.tex'
+            candidates = [
+                os.path.join(os.path.dirname(path), base),
+                os.path.join(paper_dir, base),
+            ]
+            if not any(os.path.isfile(c) for c in candidates):
+                errors.append('missing LaTeX input %s in %s' % (target, rel))
+    for ref, rel in refs:
+        if ref not in labels:
+            errors.append('undefined LaTeX reference %s in %s' % (ref, rel))
+    for key in sorted(cites):
+        if key not in bibitems:
+            errors.append('missing bibliography item for cite key: ' + key)
+    main_tex = os.path.join(paper_dir, 'main.tex')
+    if os.path.isfile(main_tex):
+        mt = io.open(main_tex, encoding='utf-8').read()
+        for token in ('\\begin{document}', '\\end{document}'):
+            if token not in mt:
+                errors.append('paper/main.tex missing ' + token)
+
+
 def main():
     errors = []
     check_required(errors)
     check_version(errors)
+    check_paper(errors)
     files = sorted(walk_files())
     checked = 0
     for rel in files:

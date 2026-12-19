@@ -1,0 +1,442 @@
+\section{理论框架：从账户恒等式到执行前沿}\label{sec:theory}
+
+本节按逻辑顺序给出命题 1--16。为避免把定义、恒等式与机制假说混写，每个命题都标明其性质；代数命题给出证明或证明要点，经验含义留到第 \ref{sec:data} 节之后讨论。
+
+\subsection{时间线、记号与交易阶段}
+
+考察单笔交易。设前一交易日收盘价为 \(\Ppc\)，当日 09:25 集合匹配产生的开盘价为 \(\Po\)；策略按成交价 \(\Pf\) 买入，按退出价 \(\Px\) 卖出。10:30 基准价 \(\Px^0\) 定义为开盘到退出窗口结束时的参考价格，本文取首根分钟 bar 开盘到 10:30 收盘。若退出价等于基准价，则 \(\Px=\Px^0\)。所有价格均为正。
+
+定义以下无量纲变量：
+\begin{align}
+\ro &= \frac{\Px^0}{\Po}-1, &
+\dO &= \frac{\Pf}{\Po}-1, &
+g &= \frac{\Ppc}{\Po}-1, \label{eq:defs-1}\\
+f &= \frac{\Pf-\Po}{\Ppc-\Po}, &
+F &\in \{0,1\}, &
+c &\ge 0. \label{eq:defs-2}
+\end{align}
+其中 \(F\) 为成交指示变量；\(c\) 为按目标名义本金计的总成本率（含费用与滑点），10bp 即 \(c=0.001\)。\(g>0\) 对应低开（昨收高于开盘），\(g<0\) 对应高开。\(f\) 是成交价在“开盘价到昨收”线段上的带符号坐标：\(f=0\) 表示成交价等于开盘价，\(f=1\) 表示成交价等于昨收，\(1<f\) 或 \(f<0\) 分别表示越过昨收或低于开盘价。\(f\) 不是概率，也不受 \([0,1]\) 限制。
+
+若退出价相对 10:30 基准价存在折价，定义退出楔子
+\begin{equation}
+\dX = 1-\frac{\Px}{\Px^0}, \label{eq:dx}
+\end{equation}
+即 \(\dX>0\) 表示退出价低于基准价。于是 \(\Px=\Po(1+\ro)(1-\dX)\)。当 \(\dX=0\) 时，退出无摩擦；当 \(\dX\) 上升时，退出端的冲击、滑点与延迟成本都进入同一账户收益预算。
+
+\subsection{账户级可执行收益恒等式}
+
+\begin{proposition}[账户级可执行收益恒等式]\label{prop:1}
+设成交比例为 \(F\in[0,1]\)，成交价 \(\Pf=\Po(1+\dO)\)，退出价 \(\Px=\Po(1+\ro)\)，成本 \(c\) 按目标名义本金计，则账户净收益率为
+\begin{equation}
+\Rnet = F\left(\frac{1+\ro}{1+\dO}-1\right)-c
+      = F\,\frac{\ro-\dO}{1+\dO}-c. \label{eq:prop1}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+已成交部分按 \(\Pf\) 买入、按 \(\Px\) 卖出，价格收益率为 \(\Px/\Pf-1\)；未成交部分不产生价格收益。按目标名义本金加权并扣除成本 \(c\)，得到
+\[
+\Rnet = F\left(\frac{\Px}{\Pf}-1\right)-c.
+\]
+代入 \(\Px=\Po(1+\ro)\)、\(\Pf=\Po(1+\dO)\) 即得式 \eqref{eq:prop1}；通分即得第二个等号。
+\end{proof}
+
+命题 1 不依赖任何市场效率假设。它的意义在于把“策略赚钱”拆成四个同时成立的条件：\(\ro\) 足够大、\(\dO\) 足够小、\(F\) 足够高、\(c\) 不超过剩余边缘。若成本只按已成交名义本金收取为 \(c_f\)，另有每次尝试的固定成本 \(c_0\)，则账户收益率为
+\[
+\Rnet = F\left(\frac{1+\ro}{1+\dO}-1-c_f\right)-c_0;
+\]
+当 \(F>0\) 时令 \(c_{\mathrm{eff}}=c_f+c_0/F\)，即可化为式 \eqref{eq:prop1} 的形式。本文在比较静态中统一使用“按目标名义本金计”的口径，这样低成交率会通过 \(c/F\) 放大单位成本，符合“每次发单都占用通道并承担机会成本”的限价规则。
+
+还需注意一个容易被忽略的精确修正：当 \(\ro\) 与 \(\dO\) 同时出现时，净收益不是 \(\ro-\dO-c\)，而是 \((\ro-\dO)/(1+\dO)-c\)。两者之差约为 \(-(\ro-\dO)\dO\)。在楔子 \(0.6\%\)、毛收益 \(0.7\%\) 的量级上，这一项是几个 bp，不能省略。
+
+\subsection{执行楔子的带符号分解}
+
+\begin{proposition}[执行楔子分解]\label{prop:2}
+当 \(\Ppc\ne\Po\) 时，恒有
+\begin{equation}
+\dO=fg,\qquad
+g=\frac{\Ppc}{\Po}-1,\qquad
+f=\frac{\Pf-\Po}{\Ppc-\Po}. \label{eq:prop2}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+\[
+\dO=\frac{\Pf-\Po}{\Po}
+=\frac{\Pf-\Po}{\Ppc-\Po}\cdot\frac{\Ppc-\Po}{\Po}=fg.
+\]
+\end{proof}
+
+式 \eqref{eq:prop2} 对 \(g>0\)、\(g<0\)、\(f<0\)、\(f>1\) 全部成立。其含义是：同样的“成交位置” \(f\) 在更深的跳空上被放大成更大的楔子；反过来，同一个楔子可以由“深跳空、成交位置靠近开盘”或“浅跳空、成交位置靠近昨收”产生。把不同跳空方向的成交直接平均，会得到一个没有结构含义的“平均楔子”。例如 2026-12-14 两笔高开成交的楔子为负，12-17 四笔低开成交的楔子为正，六笔合计的平均楔子虽接近零，却不能说明执行成本低或高。正确的做法是按跳空方向分别估计，并把成交视为条件事件。
+
+\subsection{盈亏平衡楔子与安全边际}
+
+\begin{proposition}[执行边界]\label{prop:3}
+给定成交比例 \(F>0\)，账户净收益为正的条件是
+\begin{equation}
+\dO < \dOstar(F):=\frac{1+\ro}{1+c/F}-1.
+\end{equation}
+定义安全边际
+\begin{equation}
+M=\dOstar(F)-\dO. \label{eq:margin}
+\end{equation}
+当 \(F=1\) 时，\(M>0\) 等价于 \(\Rnet>0\)；当 \(F<1\) 时，把 \(c/F\) 视为有效成本即可。\(F=0\) 时交易未发生，\(M\) 无定义。
+\end{proposition}
+
+\begin{proof}
+由式 \eqref{eq:prop1}，\(\Rnet>0\) 等价于 \(F[(1+\ro)/(1+\dO)-1]>c\)。两边除以 \(F\) 并整理：
+\[
+\frac{1+\ro}{1+\dO}>1+\frac{c}{F}
+\iff 1+\dO<\frac{1+\ro}{1+c/F}
+\iff \dO<\frac{1+\ro}{1+c/F}-1.
+\]
+\end{proof}
+
+当 \(F=1\) 时，记 \(\dOstar=(1+\ro)/(1+c)-1\)。边界对成本的一阶导数为
+\begin{equation}
+\frac{\partial \dOstar}{\partial c}
+=-\frac{1+\ro}{(1+c)^2}
+=-\frac{1+\dOstar}{1+c}\approx -1. \label{eq:dbdc}
+\end{equation}
+在基准参数 \(\ro=0.726\%\)、\(c=10\)bp 下，\(\partial\dOstar/\partial c=-0.998\)：成本每上升 1bp，边界约收紧 1bp。佣金、买卖价差、退出滑点与执行楔子不是可以分开看的项目，它们共同瓜分同一块毛收益。把基准数据代入，\(\dOstar=(1.00726)/(1.001)-1\approx 0.625\%\)。不同成本下的精确数值为：0bp 为 \(0.726\%\)，5bp 为 \(0.676\%\)，10bp 为 \(0.625\%\)，15bp 为 \(0.575\%\)，20bp 为 \(0.525\%\)。这些数值由二分法求解并与解析式核对，用于后文的边界校准。
+
+\subsection{深度脆弱性与盈亏平衡回收坐标}
+
+\begin{proposition}[深度脆弱性]\label{prop:4}
+对低开交易 \(g>0\)，定义盈亏平衡回收坐标
+\begin{equation}
+f^*=\frac{\dOstar(F)}{g}
+=\frac{1}{g}\left(\frac{1+\ro}{1+c/F}-1\right). \label{eq:fstar}
+\end{equation}
+当 \(F=1\) 时，交易盈利等价于 \(f<f^*\)。净收益对成交位置的偏导为
+\begin{equation}
+\frac{\partial \Rnet}{\partial f}
+=-F\,\frac{(1+\ro)g}{(1+fg)^2}. \label{eq:dRdf}
+\end{equation}
+对 \(g>0\) 有 \(\partial\Rnet/\partial f<0\)；在 \(fg<1\) 的通常区间内，偏导绝对值随 \(g\) 上升。因而深跳空把同样的执行误差放大为更大的收益损失。对高开交易 \(g<0\)，盈利条件等价于 \(f>f^*\)，方向相反：此时 \(f\) 越大意味着成交价越低。
+\end{proposition}
+
+\begin{proof}
+把 \(\dO=fg\) 代入式 \eqref{eq:prop1}，有
+\[
+\Rnet=F\left(\frac{1+\ro}{1+fg}-1\right)-c.
+\]
+对 \(f\) 求偏导即得式 \eqref{eq:dRdf}。盈利条件 \(F[(1+\ro)/(1+fg)-1]>c\) 在 \(F=1\) 时等价于 \(fg<\dOstar\)；当 \(g>0\) 时为 \(f<f^*\)，当 \(g<0\) 时不等式反向。偏导绝对值为 \(F(1+\ro)g/(1+fg)^2\)，对 \(g\) 求导得 \(F(1+\ro)(1-fg)/(1+fg)^3\)，在 \(fg<1\) 时为正。
+\end{proof}
+
+式 \eqref{eq:fstar} 给出一个可操作的事前坐标：给定毛收益与成本，\(f^*\) 随 \(g\) 近似反比下降。深跳空把同样的“成交位置”翻译成更大的楔子，因此它是执行质量的杠杆。如果能在集合竞价以 \(f=0\) 成交，深跳空当然更好；但如果实际入场方式把 \(f\) 推到 \(0.5\) 至 \(0.8\)，深跳空的更高纸面收益会被更高的执行敏感性抵消，甚至转为更差。需要强调，这一命题是有条件的：第 3.9 节的命题 9 将说明，如果毛收益随深度上升得足够快，\(f^*\) 可以随深度上升，深度脆弱性反转。
+
+\subsection{成交选择、条件期望与逆向选择}
+
+前面的边界隐含地把成交视为按潜在交易独立发生。现实中，限价单往往在价格不利时成交，成交事件与成交后的收益相关。把成交写成指示变量 \(F\)，则条件期望与无条件期望之间存在精确的选择项。
+
+\begin{proposition}[成交选择分解]\label{prop:5}
+设 \(F\in[0,1]\) 为成交比例，\(\ro,\dO\) 为成交后的价格变量，\(\bar F=E[F]\)。则
+\begin{equation}
+\begin{aligned}
+E[\Rnet]={}&\bar F\left(E[\ro]-E[\dO]\right)
++\Cov(F,\ro-\dO)\\
+&-E\left[F\frac{(\ro-\dO)\dO}{1+\dO}\right]-c.
+\end{aligned}\label{eq:prop5}
+\end{equation}
+其中第二项 \(\Cov(F,\ro-\dO)\) 为成交选择项，最后一项为二阶凸性修正。
+\end{proposition}
+
+\begin{proof}
+由式 \eqref{eq:prop1} 与恒等式
+\[
+\frac{\ro-\dO}{1+\dO}=(\ro-\dO)-\frac{(\ro-\dO)\dO}{1+\dO},
+\]
+得
+\[
+\Rnet=F(\ro-\dO)-F\frac{(\ro-\dO)\dO}{1+\dO}-c.
+\]
+取期望并利用 \(E[FX]=E[F]E[X]+\Cov(F,X)\)，即得式 \eqref{eq:prop5}。
+\end{proof}
+
+式 \eqref{eq:prop5} 是精确的，不依赖分布假设。真正重要的是选择项 \(\Cov(F,\ro-\dO)\)：若成交更少发生在 \(\ro\) 高、\(\dO\) 低的交易上，协方差为负，实际期望收益低于“成交率乘以平均收益”的朴素估计；若成交更多发生在有利交易上，协方差为正。对于挂在昨收的限价买单，成交发生在卖方愿意以昨收或更低价格卖出的时刻，成交条件期望 \(E[\ro\mid F=1]\) 可能低于无条件期望，而成交条件楔子 \(E[\dO\mid F=1]\) 也可能高于无条件值。这就是逆向选择的账户级表达。
+
+式 \eqref{eq:prop5} 给出三个可检验含义。第一，不能只看成交率；同样的 \(\bar F\) 如果伴随负的成交选择协方差，期望收益可能显著更低。第二，不能只用成交样本的平均楔子去推断限价规则；未成交样本虽然没有实现收益，但它们的选择信息已经进入协方差项。第三，评估限价前沿时，必须同时记录成交率、成交条件收益、未成交订单的反事实前向收益，以及成交与收益的相关方向。第 \ref{sec:early} 节关于盘前覆盖率与虚拟价误差的证据，本质上是在估计“提前成交”所需承担的成交选择代价。
+
+\subsection{双边执行楔子与退出容量}
+
+\begin{proposition}[双边执行恒等式]\label{prop:6}
+若退出价 \(\Px=\Po(1+\ro)(1-\dX)\)，则完整平仓下的账户净收益率为
+\begin{equation}
+\Rnet=F\left[\frac{(1+\ro)(1-\dX)}{1+\dO}-1\right]-c. \label{eq:bilateral}
+\end{equation}
+盈利条件为 \(\dX<\dXmax\)，其中
+\begin{equation}
+\dXmax(F)=1-\frac{(1+c/F)(1+\dO)}{1+\ro}. \label{eq:dxmax}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+把 \(\Px/\Pf=[\Po(1+\ro)(1-\dX)]/[\Po(1+\dO)]\) 代入 \(F(\Px/\Pf-1)-c\)，得式 \eqref{eq:bilateral}。令 \(\Rnet>0\) 解出 \(\dX\)，得式 \eqref{eq:dxmax}。
+\end{proof}
+
+式 \eqref{eq:dxmax} 表明，退出端与入场端共享同一块收益预算：入场楔子越大、成本越高、成交比例越低，可容忍的退出楔子越小。容量因此不只是“资金规模”问题，而是退出端瞬时深度能否把 \(\dX\) 控制在 \(\dXmax\) 以内的执行问题。
+
+\begin{proposition}[容量边界]\label{prop:7}
+设退出端的执行函数为
+\begin{equation}
+\dX=\phi\left(\frac{Q}{D},\sigma,\tau\right),
+\end{equation}
+其中 \(Q\) 为单笔卖出名义金额，\(D\) 为盘口深度，\(\sigma\) 为波动率，\(\tau\) 为可拆分时间。若 \(\phi\) 对 \(Q/D\) 单调递增，则容量上限 \(Q_{\max}\) 由
+\begin{equation}
+\phi\left(\frac{Q_{\max}}{D},\sigma,\tau\right)=\dXmax(F) \label{eq:capacity}
+\end{equation}
+定义；当 \(\phi(0,\sigma,\tau)\ge\dXmax\) 时，任何正规模都无法在成本内退出，容量为零。
+\end{proposition}
+
+\begin{proof}
+函数 \(x\mapsto\phi(x,\sigma,\tau)\) 单调递增，方程 \(\phi(x)=\dXmax\) 至多有一个解；存在解且解为正时，只有 \(Q/D\le x^*\) 才满足盈利条件，故 \(Q_{\max}=Dx^*\)。
+\end{proof}
+
+静态五档深度只是容量下界，实际退出可以拆分等待并改变 \(\tau\)；但式 \eqref{eq:capacity} 已足以说明，单笔规模相对盘口深度越高，退出楔子越容易越过边界。
+
+\subsection{流动性角色与信息时点约束}
+
+\begin{proposition}[流动性角色与信息时点约束]\label{prop:8}
+设集合竞价在 \(t_0=09:25\) 结束并公开开盘价 \(\Po\)，连续竞价在 \(t_1=09:30\) 开始。若策略的选券规则依赖 \(\Po\) 或其他 \(t_0\) 之后才公开的信息，则其最早成交时点不早于 \(t_1\)，成交身份是连续竞价的流动性需求方；若策略要在 \(t_0\) 的集合竞价中以统一价成交，其选券只能使用 \(t_0\) 之前可得的信息，并承担未成交与逆向选择。
+\end{proposition}
+
+命题 8 是制度性时序事实，不是收益预测。它有三个可检验推论。第一，盘前分数对盘后 top5 的覆盖率越低，提前做 maker 的机会成本越高；第 \ref{sec:early} 节测得前 10 至 50 名覆盖率只有 \(37.8\%\) 至 \(67.1\%\)。第二，盘前虚拟价误差越大，用虚拟价替代开盘价的选券噪声越大；第 \ref{sec:early} 节测得 09:24:58 误差标准差 \(32.4\)bp，左尾明显。第三，集合竞价 maker 的成交概率小于 1，且成交订单的条件收益若低于未成交订单，说明负楔子只是逆向选择的补偿；这对应 H5 与 H7。
+
+需要强调，命题 8 不主张“盘前 maker 一定不赚钱”。若某个策略在 09:25 前拥有独立的高质量信号，盘前虚拟价误差足够小，且能承受未成交与逆向选择，集合竞价 maker 仍可能是一种可行角色。现有证据只说明：用现行盘后 top5 排序、靠 09:24:58 虚拟价提前发单，现行覆盖率与误差水平不支持把它当作现成的免费替代。
+
+\subsection{比较静态与执行表面的几何}
+
+\begin{proposition}[盈亏平衡回收坐标的比较静态]\label{prop:9}
+设 \(\ro(g)\) 在相关区间可微，成本 \(c\) 与 \(g\) 无关，并取 \(F=1\)。由式 \eqref{eq:fstar}，
+\begin{equation}
+\frac{df^*(g)}{dg}
+=\frac{\ro'(g)/(1+c)-f^*(g)}{g}. \label{eq:prop9}
+\end{equation}
+等价地，定义深度弹性
+\begin{equation}
+\eta_f(g):=-\frac{d\ln f^*}{d\ln g}
+=1-\frac{\ro'(g)}{(1+c)f^*(g)}. \label{eq:elasticity}
+\end{equation}
+因此深度脆弱性成立当且仅当 \(\ro'(g)/(1+c)<f^*(g)\)；若毛收益随深度上升足够快，\(f^*\) 随深度上升，深度脆弱性反转。
+\end{proposition}
+
+\begin{proof}
+记 \(A(g)=(1+\ro(g))/(1+c)-1\)，则 \(f^*=A(g)/g\)。求导：
+\[
+\frac{df^*}{dg}=\frac{A'(g)g-A(g)}{g^2}
+=\frac{\ro'(g)/(1+c)-f^*(g)}{g}.
+\]
+又 \(-d\ln f^*/d\ln g=-g f^{*\prime}/f^*=1-\ro'(g)/[(1+c)f^*]\)，即得式 \eqref{eq:elasticity}。
+\end{proof}
+
+取一阶近似 \(\ro(g)=a+bg\)，其中 \(a\) 是零深度外推的毛收益，\(b\) 是毛收益对深度的斜率。代入式 \eqref{eq:fstar} 得
+\begin{equation}
+f^*(g)=\frac{A}{g}+B,\qquad
+A=\frac{a-c}{1+c},\qquad
+B=\frac{b}{1+c}. \label{eq:affine-fstar}
+\end{equation}
+若 \(b=0\)，\(f^*=A/g\)，深度弹性恒为 1；若 \(a>c\) 且 \(b>0\)，则 \(A>0\)、\(f^*\) 递减且凸，并趋近正常数 \(B\)，深度脆弱性在浅跳空区最强、在极深区被更高的毛收益部分抵消。若 \(a<c\)，则 \(A<0\)，边界递增，深度越大反而越安全。由此可见，“深跳空更脆弱”不是无条件规律，它依赖零深度收益能否覆盖成本。
+
+\begin{proposition}[执行表面的次模性]\label{prop:10}
+在 \(\ro\) 固定、退出楔子为零且 \(F=1\) 时，账户净收益函数为
+\begin{equation}
+R(f,g)=\frac{1+\ro}{1+fg}-1-c. \label{eq:surface}
+\end{equation}
+其一阶偏导与交叉偏导为
+\begin{align}
+\frac{\partial R}{\partial f}
+&=-\frac{(1+\ro)g}{(1+fg)^2}<0, &
+\frac{\partial R}{\partial g}
+&=-\frac{(1+\ro)f}{(1+fg)^2}\le 0, \label{eq:partials}\\
+\frac{\partial^2 R}{\partial f\,\partial g}
+&=-\frac{(1+\ro)(1-fg)}{(1+fg)^3}<0
+\quad (fg<1). \label{eq:crosspartial}
+\end{align}
+\end{proposition}
+
+\begin{proof}
+对式 \eqref{eq:surface} 直接求导即可；交叉偏导分子为 \(1-fg\)，正常交易中 \(fg=\dO\ll 1\)，故为负。
+\end{proof}
+
+式 \eqref{eq:crosspartial} 表明 \(R\) 在 \((f,g)\) 上次模：执行误差的边际代价随跳空深度上升，深度的边际代价随执行误差上升；两者同时上升时，损失超过各自线性相加。式 \eqref{eq:partials} 还给出一个容易忽略的事实：\(\partial R/\partial g\) 在 \(f=0\) 时为零。若能在集合竞价中以开盘价无摩擦成交，深度本身不进入账户收益，深度只通过 \(\ro(g)\) 影响收益。深度成为风险，是因为 \(f>0\) 把 \(g\) 乘进了楔子；换言之，深度脆弱性是执行方式与价格路径的交互项，不是跳空深度的单独属性。
+
+\subsection{选择楔子与执行前沿}
+
+\begin{proposition}[观测楔子的选择分解]\label{prop:11}
+给定限价规则 \(h\)，若潜在成交楔子 \(W^*(h)\) 对每个订单都有定义，则
+\begin{equation}
+E[W\mid F=1,g]
+=E[W^*(h)\mid g]
++\frac{\Cov(F,W^*(h)\mid g)}{P(F=1\mid g)}. \label{eq:prop11}
+\end{equation}
+同理，对成交后的毛收益，
+\begin{equation}
+E[\ro\mid F=1,g]
+=E[\ro^*(h)\mid g]
++\frac{\Cov(F,\ro^*(h)\mid g)}{P(F=1\mid g)}. \label{eq:prop11b}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+由 \(P(F=1)\{E[W^*\mid F=1]-E[W^*]\}=E[FW^*]-E[F]E[W^*]=\Cov(F,W^*)\)，两边除以 \(P(F=1)\) 即得式 \eqref{eq:prop11}；收益式同理。
+\end{proof}
+
+式 \eqref{eq:prop11} 与 \eqref{eq:prop11b} 表明，成交条件楔子与成交条件收益都带有选择项：若订单恰好在价格变差时更容易成交，\(\Cov(F,W^*\mid g)>0\)，观测楔子高于潜在楔子；若成交时的未来收益更低，\(\Cov(F,\ro^*\mid g)<0\)，观测收益低于潜在收益。两项可以同时出现，这解释了为什么“成交后的平均楔子”与“成交后的平均收益”都不是结构参数。观测到的 \(f\) 是楔子与深度之比，选择偏误经过除法后不再有简单线性形式；用成交样本估计 \(f^*(g)\) 时，分子与分母都受成交选择影响。
+
+\begin{proposition}[执行前沿表示]\label{prop:12}
+设 \(\mathcal H\) 为允许的限价规则集合。对每个 \(h\in\mathcal H\)，定义成交概率 \(p(h)=P(F(h)=1)\)，成交条件净收益
+\begin{equation}
+R(h)=E\left[\frac{1+\ro(h)}{1+w(h)}-1-c\;\middle|\;F(h)=1\right], \label{eq:Rh}
+\end{equation}
+其中 \(w(h)\) 为该规则下的成交楔子；并设每次尝试的固定成本为 \(c_0(h)\)（无则取零）。则限价规则的期望账户净收益为
+\begin{equation}
+U(h)=p(h)R(h)-c_0(h),\qquad
+h^*=\arg\max_{h\in\mathcal H}U(h). \label{eq:prop12}
+\end{equation}
+集合 \(\mathcal E=\{(p(h),R(h)):h\in\mathcal H\}\) 称为执行前沿。楔子最小点、成交率最高点与期望净收益最大点一般不是同一个点。
+\end{proposition}
+
+\begin{proof}
+以概率 \(p(h)\) 成交并获得条件净收益 \(R(h)\)，以概率 \(1-p(h)\) 未成交；扣除每次尝试的固定成本 \(c_0(h)\)，即得期望净收益。最大化 \(U(h)\) 即得最优规则。
+\end{proof}
+
+命题 12 说明为什么“成交率 \(90\%\)”或“平均楔子 \(0.175\%\)”单独都不能评价规则。一个规则可能成交率高但成交条件净收益为负，也可能成交率低但条件净收益足以覆盖固定成本。只有把 \(p(h)\)、\(R(h)\)、\(c_0(h)\) 放在同一个目标函数里，才能比较规则。
+
+\begin{proposition}[线性冲击下的容量边界]\label{prop:13}
+若局部冲击函数取线性形式
+\begin{equation}
+\dX(\rho)=\delta_{x0}+\lambda\rho,\qquad \rho=\frac{Q}{D},\quad \lambda>0,
+\end{equation}
+则容量参与率与容量金额为
+\begin{equation}
+\rho^*=\max\left\{0,\frac{\dXmax-\delta_{x0}}{\lambda}\right\},\qquad
+Q^*=D\rho^*. \label{eq:prop13}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+由 \(\delta_{x0}+\lambda\rho\le\dXmax\) 解出 \(\rho\le(\dXmax-\delta_{x0})/\lambda\)，再与 \(\rho\ge 0\) 取交集，乘以 \(D\) 即得。
+\end{proof}
+
+当 \(\dXmax\le\delta_{x0}\) 时，即使无限拆分也无法在成本内退出，容量为零；当 \(\dXmax>\delta_{x0}\) 时，容量与深度 \(D\) 成正比、与冲击斜率 \(\lambda\) 成反比。在 20 万元级别、10:30 五档深度中位数 6.28 万元的情况下，\(\rho=Q/D\) 已接近或超过 1，线性近似只能作为低参与率区间的局部下界；更一般的容量边界应把线性函数替换为单调递增的 \(\phi(Q/D)\) 后数值求根。
+
+\subsection{执行前沿的边界判据、保本门槛与差异分解}
+
+\begin{proposition}[执行前沿的边界判据]\label{prop:14}
+对折价 \(q=-h\ge 0\)，设 \(p(q)=P(F(q)=1)\)，\(W^*(q)\) 为按该限价成交可实现的潜在净收益，定义
+\begin{equation}
+m(q)=E[W^*(q)],\qquad
+\wF(q)=E[W^*(q)\mid F(q)=1],\qquad
+s(q)=\wF(q)-m(q). \label{eq:ms}
+\end{equation}
+令 \(\mu=E[W^*(0)]\) 为按开盘价成交的基准均值，\(U(q)=E[F(q)W^*(q)]\)。则
+\begin{equation}
+U(q)-U(0)=p(q)\left[s(q)-s^*(q)\right],\qquad
+s^*(q)=\frac{\mu}{p(q)}-m(q). \label{eq:prop14}
+\end{equation}
+特别地，若以目标本金计的成本为常数且按开盘价成交的成交概率为一，则
+\begin{equation}
+m(q)=\frac{\mu+(1+c)q}{1-q},\qquad
+s^*(q)=\frac{\mu}{p(q)}-\frac{\mu+(1+c)q}{1-q}. \label{eq:prop14cor}
+\end{equation}
+于是 \(q>0\) 优于 \(q=0\) 当且仅当 \(s(q)>s^*(q)\)。
+\end{proposition}
+
+\begin{proof}
+由 \(U(q)=p(q)\wF(q)\)、\(U(0)=\mu\)，有
+\[
+U(q)-U(0)=p(q)\wF(q)-\mu
+=p(q)\left[\wF(q)-\frac{\mu}{p(q)}\right]
+=p(q)\left[s(q)-s^*(q)\right].
+\]
+若在限价 \(P_o(1-q)\) 成交的潜在净收益为 \(W^*(q)=(1+\ro)/(1-q)-1-c\)，则对任意 \(\ro\) 有 \(1+W^*(q)=[1+W^*(0)+c]/(1-q)\)；取无条件期望并整理得 \(m(q)=[\mu+(1+c)q]/(1-q)\)，代入 \(s^*=\mu/p-m\) 即得式 \eqref{eq:prop14cor}。
+\end{proof}
+
+命题 14 把“边界解还是内点解”统一到同一阈值曲线。它不预测任何样本一定出现内点解；它只说明：若成交者的条件收益不足以超过阈值，折价严格劣于按开盘价成交。后文 v1.4 的实测将表明，本文样本中所有折价档都落在阈值下方。
+
+\begin{proposition}[保本成交门槛]\label{prop:15}
+沿用命题 14 的记号，定义阈值差距
+\begin{equation}
+g(q):=s(q)-s^*(q)=\wF(q)-\frac{\mu}{p(q)}. \label{eq:prop15}
+\end{equation}
+对 \(q>0\) 且 \(p(q)>0\)，
+\begin{equation}
+U(q)>U(0)\iff \wF(q)>\frac{\mu}{p(q)}. \label{eq:prop15iff}
+\end{equation}
+其中 \(\mu/p(q)\) 称为保本成交门槛。
+\end{proposition}
+
+\begin{proof}
+由式 \eqref{eq:prop14}，\(U(q)-U(0)=p(q)[s(q)-s^*(q)]\)。又 \(s-s^*=(\wF-m)-(\mu/p-m)=\wF-\mu/p\)，因 \(p>0\)，符号等价于 \(\wF>\mu/p\)。
+\end{proof}
+
+\(\mu/p(q)\) 可称为\emph{保本成交门槛}：基准策略在全部候选上赚取 \(\mu\)，折价策略只在比例 \(p(q)\) 的候选上成交，因此每一笔成交必须至少赚到 \(\mu/p(q)\)，才能弥补未成交部分并追平基准。它把“选择项是否足够”翻译成一个更直观的问题：成交的那部分到底有没有达到保本线。
+
+\begin{corollary}[成本传导的非对称]\label{cor:15.1}
+设所有成交与基准的单位成本同增 \(\Delta c\)，其他不变。则 \(\wF(q)\) 下降 \(\Delta c\)，\(\mu/p(q)\) 下降 \(\Delta c/p(q)\)，故
+\begin{equation}
+\Delta g(q)=\Delta c\left(\frac{1}{p(q)}-1\right)\ge 0. \label{eq:cor151}
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+成本同增后 \(\wF\) 与 \(\mu\) 各减 \(\Delta c\)，故 \(g=\wF-\mu/p\) 的增量为 \(-\Delta c+\Delta c/p=\Delta c(1/p-1)\)。由 \(0<p\le 1\) 知该式非负。
+\end{proof}
+
+成本上升时，基准在每个候选上都付成本，折价只在成交的 \(p\) 部分付成本，因此折价相对于基准的差距反而略微收窄。这是会计比较，不是鼓励提高成本；它同时提醒，比较不同成本制度下的阈值曲线时，不能把差距变化全部归因于市场微结构。
+
+\begin{proposition}[跨样本前沿差异分解]\label{prop:16}
+设 \(A,B\) 为两个样本或两段时期，使用同一折价 \(q\) 与成本，记 \(D_i(q)=U_i(q)-U_i(0)=p_iw_{F,i}-\mu_i\)。则
+\begin{equation}
+D_B(q)-D_A(q)
+=\bar p\left(w_{F,B}-w_{F,A}\right)
++\bar w_F\left(p_B-p_A\right)
+-\left(\mu_B-\mu_A\right), \label{eq:prop16}
+\end{equation}
+其中 \(\bar p=(p_A+p_B)/2\)，\(\bar w_F=(w_{F,A}+w_{F,B})/2\)。
+\end{proposition}
+
+\begin{proof}
+\(p_Bw_{F,B}-p_Aw_{F,A}=\bar p\,\Delta\wF+\bar w_F\,\Delta p\)，再减去 \(\Delta\mu\)，即得。
+\end{proof}
+
+三项依次是条件收益效应（成交者赚得更多或更少）、成交率效应（折价被触发的比例变化）与基准均值效应（不挂折价时的整体收益变化）。前两项让折价相对占优，第三项让基准相对占优。后文第 \ref{sec:threshold} 节将看到，样本后半的条件收益明显改善，但基准均值同时上移，三项几乎抵消。
+
+\subsection{命题总表与证据状态}
+
+表 \ref{tab:props} 汇总全部命题。恒等式部分由代数保证；边界与容量命题由数据校准；深度脆弱性、选择项与阈值曲线属于可证伪的机制假说。这样的分层可以避免把工作假说写成市场定律。
+
+{\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{longtable}{@{}p{1.35cm}p{6.25cm}p{2.0cm}p{4.65cm}@{}}
+\caption{理论命题、类型与证据状态}\label{tab:props}\\
+\toprule
+编号 & 核心陈述 & 类型 & 当前证据与状态 \\
+\midrule
+\endfirsthead
+\toprule
+编号 & 核心陈述 & 类型 & 当前证据与状态 \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+命题 1 & \(\Rnet=F[(1+\ro)/(1+\dO)-1]-c\) & 会计恒等式 & 代数成立（按目标本金计成本） \\
+命题 2 & \(\dO=fg\) & 代数恒等式 & 对任意 \(\Ppc\ne\Po\) 成立 \\
+命题 3 & \(\dOstar(F)=(1+\ro)/(1+c/F)-1\)，\(M=\dOstar-\dO\) & 边界定义 & 成立；依赖成本口径 \\
+命题 4 & \(f^*=\dOstar/g\)，\(|\partial\Rnet/\partial f|\) 随 \(g\) 上升 & 比较静态 & 方向初步支持；样本小，需外部效度 \\
+命题 5 & 成交选择分解含 \(\Cov(F,\ro-\dO)\) & 精确分解 & 恒等式成立；H11 探索性支持 \\
+命题 6 & 双边恒等式与 \(\dXmax\) & 会计恒等式 + 边界 & 恒等式成立；容量待校准 \\
+命题 7 & \(\phi(Q_{\max}/D,\sigma,\tau)=\dXmax\) & 机制命题 & 深度量级证据；缺动态冲击数据 \\
+命题 8 & 流动性角色与信息时点约束 & 制度性机制命题 & 覆盖率与虚拟价误差方向支持 \\
+命题 9 & \(df^*/dg=[\ro'/(1+c)-f^*]/g\)，\(\eta_f=1-\ro'/[(1+c)f^*]\) & 比较静态 & 恒等式；H9 未获支持（斜率不稳定） \\
+命题 10 & \(\partial^2R/(\partial f\partial g)<0\)（\(fg<1\)） & 代数性质 & H10 机械成立，非独立行为证据 \\
+命题 11 & 条件期望分解含选择项 & 精确分解 & 恒等式；识别依赖反事实数据 \\
+命题 12 & \(U(h)=p(h)R(h)-c_0(h)\)，\(h^*=\arg\max U\) & 目标函数表示 & 定义性；H12 为边界解 \\
+命题 13 & \(\rho^*=\max\{0,(\dXmax-\delta_{x0})/\lambda\}\)，\(Q^*=D\rho^*\) & 局部近似 & 容量代理支持量级；线性近似有限 \\
+命题 14 & \(U(q)-U(0)=p(q)[s(q)-s^*(q)]\) & 代数恒等式 & 成立；11 档会计重写符号 11/11 一致 \\
+命题 15 & \(g(q)=\wF(q)-\mu/p(q)\)；折价优于基准当且仅当 \(\wF>\mu/p\) & 代数恒等式 & 成立；11 档 \(g<0\)，bootstrap 100\% 为负 \\
+推论 15.1 & \(\Delta g=\Delta c(1/p-1)\ge 0\) & 比较静态 & 成立；5--15bp 方向一致 \\
+命题 16 & \(D_B-D_A=\bar p\Delta\wF+\bar w_F\Delta p-\Delta\mu\) & 代数恒等式 & 成立；分半分解误差 \(10^{-18}\) 量级 \\
+\end{longtable}
+}
