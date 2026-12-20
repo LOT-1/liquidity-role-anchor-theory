@@ -60,4 +60,17 @@ python lab/pressure_state_v31.py
 python lab/state_dependence_v32.py
 ```
 
-全部脚本的合成/实测参数边界见各自输出 JSON 与 `research/v27`、`research/v28`、`research/v29`、`research/v30`、`research/v31`、`research/v32` 说明；均不构成投资建议，也不修改生产参数。
+## `fundamental_split_v33.py`
+
+- 读取 `CB_DAILY_DIR`（可转债日线）、`CB_STOCK_DIR`（按六位股票代码命名的正股日线）与 `CB_STOCK_MAP`（默认 `research/v33/cb_stock_map.csv`）。
+- 用正股开盘跳空 \(u\) 代理隔夜基本面修正，检验 H25：控制 \(u\) 前后低开深度 \(A\) 的 Fama–MacBeth 系数变化、\(A\times u\) 交互项，以及按 \(u\) 五等分后的组内 top5 毛收益、同组候选带等权与相对超额。
+- 写出 `research/v33/fundamental_split_v33.json`；依赖 Python 3.9+、NumPy、pandas。公开仓库不含原始行情。
+
+```bash
+export CB_DAILY_DIR=/path/to/data_cb2
+export CB_STOCK_DIR=/path/to/stocks
+export CB_STOCK_MAP=/path/to/cb_stock_map.csv
+python lab/fundamental_split_v33.py
+```
+
+全部脚本的合成/实测参数边界见各自输出 JSON 与 `research/v27`、`research/v28`、`research/v29`、`research/v30`、`research/v31`、`research/v32`、`research/v33` 说明；均不构成投资建议，也不修改生产参数。

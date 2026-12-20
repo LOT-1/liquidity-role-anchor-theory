@@ -26,6 +26,7 @@ REQUIRED = [
     'theory/流动性角色与锚定价差理论_v1.6_20261220.md',
     'theory/流动性角色与锚定价差理论_v2.0_20261220.md',
     'theory/流动性角色与锚定价差理论_v2.1_20261220.md',
+    'theory/流动性角色与锚定价差理论_v2.2_20261220.md',
     'theory/理论精要_v1.0_20261220.md',
     'theory/理论精要_v1.1_20261220.md',
     'theory/理论精要_v1.2_20261220.md',
@@ -36,6 +37,7 @@ REQUIRED = [
     'theory/理论精要_v1.6_20261220.md',
     'theory/理论精要_v2.0_20261220.md',
     'theory/理论精要_v2.1_20261220.md',
+    'theory/理论精要_v2.2_20261220.md',
     'docs/公开审阅与复现指南.md',
     'docs/全面检查核验记录_v1.2.2.md',
     'research/v22/anchor_theory_tests.json',
@@ -64,6 +66,9 @@ REQUIRED = [
     'research/v31/pressure_state_v31.json',
     'research/v32/README.md',
     'research/v32/state_dependence_v32.json',
+    'research/v33/README.md',
+    'research/v33/fundamental_split_v33.json',
+    'research/v33/cb_stock_map.csv',
     'lab/README.md',
     'lab/frontier_lab.py',
     'lab/threshold_curves.py',
@@ -73,6 +78,7 @@ REQUIRED = [
     'lab/exit_geometry_v30.py',
     'lab/pressure_state_v31.py',
     'lab/state_dependence_v32.py',
+    'lab/fundamental_split_v33.py',
     'desk/theory_v1_tests.py', 'desk/theory_v1_1_tests.py', 'desk/theory_v1_2_tests.py',
     'desk/theory_v1_2_robustness.py',
     'paper/README.md', 'paper/main.tex', 'paper/build_tables.py',
@@ -100,7 +106,7 @@ REQUIRED = [
 ]
 
 TEXT_EXT = {'.md', '.txt', '.json', '.jsonl', '.py', '.cff', '.yml', '.yaml',
-            '.tex', '.dat', '.bib', 'VERSION'}
+            '.tex', '.dat', '.bib', '.csv', 'VERSION'}
 SENSITIVE = [
     re.compile('279' + '39'),
     re.compile('Work' + 'Buddy'),
@@ -327,12 +333,72 @@ def check_submission(errors):
     check_latex_tree('submission', errors)
 
 
+def check_v33(errors):
+    """校验 v33 H25 代理检验 JSON 的关键统计量与文档引用一致。"""
+    path = os.path.join(ROOT, 'research', 'v33', 'fundamental_split_v33.json')
+    if not os.path.isfile(path):
+        return
+    try:
+        obj = json.loads(io.open(path, encoding='utf-8').read())
+    except Exception as exc:
+        errors.append('invalid v33 JSON: %s' % exc)
+        return
+    if obj.get('version') != 'v33.0':
+        errors.append('v33 JSON version mismatch')
+    sp = obj.get('sample_profile', {})
+    expected_sample = {'cb_daily_rows': 423983, 'cb_bonds': 558, 'mapped_stocks': 529,
+                       'band_rows': 50065, 'band_days': 1873, 'fm_rows': 48013, 'fm_days': 1428}
+    for key, val in expected_sample.items():
+        if sp.get(key) != val:
+            errors.append('v33 sample %s=%r expected %r' % (key, sp.get(key), val))
+    if abs(sp.get('corr_A_u', 0.0) - (-0.3928)) > 1e-4:
+        errors.append('v33 corr_A_u mismatch')
+    fm = obj.get('fm_models', {})
+    try:
+        raw_a = fm['M1_raw']['A']['mean']
+        controlled_a = fm['M2_control_u']['A']['mean']
+        u_coef = fm['M2_control_u']['u']['mean']
+        shift = obj['h25_beta_shift']
+        if abs(raw_a - 0.130879) > 1e-5:
+            errors.append('v33 raw A coefficient mismatch')
+        if abs(controlled_a - 0.299621) > 1e-5:
+            errors.append('v33 controlled A coefficient mismatch')
+        if abs(u_coef - 0.160345) > 1e-5:
+            errors.append('v33 u coefficient mismatch')
+        if abs(shift['change_controlled_minus_raw'] - (controlled_a - raw_a)) > 1e-5:
+            errors.append('v33 beta shift identity mismatch')
+        if abs(shift['nw_t'] - 5.12) > 1e-6:
+            errors.append('v33 beta shift NW t mismatch')
+        q = obj['quintile_differences']['Q0_minus_Q4']
+        if abs(q['top5_gross_diff_pct'] - (-0.2779)) > 1e-6 or abs(q['excess_diff_pct'] - 0.0237) > 1e-6:
+            errors.append('v33 quintile difference mismatch')
+    except (KeyError, TypeError) as exc:
+        errors.append('v33 JSON missing field: %s' % exc)
+    docs = ['README.md', 'research/v33/README.md',
+            'theory/流动性角色与锚定价差理论_v2.2_20261220.md',
+            'theory/理论精要_v2.2_20261220.md']
+    for rel in docs:
+        p = os.path.join(ROOT, rel.replace('/', os.sep))
+        if not os.path.isfile(p):
+            continue
+        text = io.open(p, encoding='utf-8').read()
+        for token in ('0.2996', '-0.2779'):
+            if token not in text:
+                errors.append('%s missing v33 key figure %s' % (rel, token))
+    map_path = os.path.join(ROOT, 'research', 'v33', 'cb_stock_map.csv')
+    if os.path.isfile(map_path):
+        rows = [ln for ln in io.open(map_path, encoding='utf-8').read().splitlines() if ln.strip()]
+        if len(rows) != 559:
+            errors.append('v33 cb_stock_map.csv rows=%d expected 559' % len(rows))
+
+
 def main():
     errors = []
     check_required(errors)
     check_version(errors)
     check_paper(errors)
     check_submission(errors)
+    check_v33(errors)
     files = sorted(walk_files())
     checked = 0
     for rel in files:

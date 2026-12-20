@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 title: "流动性角色与锚定价差理论（Liquidity-Role and Anchor-Spread Theory）"
-version: "2.1.0"
+version: "2.2.0"
 date-released: "2026-12-20"
 authors:
   - name: "LOT-1"
@@ -30,4 +30,7 @@ keywords:
   - 深度补偿弹性
   - 压力状态
   - 公共会计锚
+  - 基本面修正
+  - 遗漏变量偏误
+  - 水平斜率分离
 repository-code: "https://github.com/LOT-1/liquidity-role-anchor-theory"
