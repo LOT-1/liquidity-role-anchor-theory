@@ -1,6 +1,6 @@
 # 学术排版版：流动性角色与锚定价差理论
 
-本目录是 `maoding-jiache-lilun` 公开仓库的 LaTeX 学术论文版本，文献版本为 **学术版 v2.1.0**，理论内容对应 **v2.1.0**。论文把 v1.0–v2.1 的全部命题、数据表、实验与复现说明按学术论文结构统一编排，新增第 11 节“压力状态、深度补偿弹性与 v31–v32 实证”、命题 23 与 H29；**不改变任何生产参数**。
+本目录是 `liquidity-role-anchor-theory` 公开仓库的 LaTeX 学术论文版本，文献版本为 **学术版 v2.1.0**，理论内容对应 **v2.1.0**。论文把 v1.0–v2.1 的全部命题、数据表、实验与复现说明按学术论文结构统一编排，新增第 11 节“压力状态、深度补偿弹性与 v31–v32 实证”、命题 23 与 H29；**不改变任何生产参数**。
 
 - 最终 PDF：[`liquidity_role_anchor_theory.pdf`](liquidity_role_anchor_theory.pdf)（A4，70 页，969,893 字节；SHA-256 `9f3fd2ff977172fdf614a8278ca0444f5a4a5d21a7775fe726654cbb4468685d`）
 - 主源文件：[`main.tex`](main.tex)（XeLaTeX，`ctexart`，Fandol 中文字体）
