@@ -27,6 +27,7 @@ REQUIRED = [
     'theory/流动性角色与锚定价差理论_v2.0_20261220.md',
     'theory/流动性角色与锚定价差理论_v2.1_20261220.md',
     'theory/流动性角色与锚定价差理论_v2.2_20261220.md',
+    'theory/流动性角色与锚定价差理论_v2.3_20261220.md',
     'theory/理论精要_v1.0_20261220.md',
     'theory/理论精要_v1.1_20261220.md',
     'theory/理论精要_v1.2_20261220.md',
@@ -38,6 +39,7 @@ REQUIRED = [
     'theory/理论精要_v2.0_20261220.md',
     'theory/理论精要_v2.1_20261220.md',
     'theory/理论精要_v2.2_20261220.md',
+    'theory/理论精要_v2.3_20261220.md',
     'docs/公开审阅与复现指南.md',
     'docs/全面检查核验记录_v1.2.2.md',
     'research/v22/anchor_theory_tests.json',
@@ -69,6 +71,9 @@ REQUIRED = [
     'research/v33/README.md',
     'research/v33/fundamental_split_v33.json',
     'research/v33/cb_stock_map.csv',
+    'research/v34/README.md',
+    'research/v34/fundamental_split_v34.json',
+    'research/v34/cb_stock_map.csv',
     'lab/README.md',
     'lab/frontier_lab.py',
     'lab/threshold_curves.py',
@@ -79,6 +84,7 @@ REQUIRED = [
     'lab/pressure_state_v31.py',
     'lab/state_dependence_v32.py',
     'lab/fundamental_split_v33.py',
+    'lab/fundamental_split_v34.py',
     'desk/theory_v1_tests.py', 'desk/theory_v1_1_tests.py', 'desk/theory_v1_2_tests.py',
     'desk/theory_v1_2_robustness.py',
     'paper/README.md', 'paper/main.tex', 'paper/build_tables.py',
@@ -392,6 +398,77 @@ def check_v33(errors):
             errors.append('v33 cb_stock_map.csv rows=%d expected 559' % len(rows))
 
 
+def check_v34(errors):
+    """校验 v34 全样本复核 JSON 的关键统计量与 v2.3 文档引用一致。"""
+    path = os.path.join(ROOT, 'research', 'v34', 'fundamental_split_v34.json')
+    if not os.path.isfile(path):
+        return
+    try:
+        obj = json.loads(io.open(path, encoding='utf-8').read())
+    except Exception as exc:
+        errors.append('invalid v34 JSON: %s' % exc)
+        return
+    if obj.get('version') != 'v34.0':
+        errors.append('v34 JSON version mismatch')
+    if obj.get('generated_for') != 'theory v2.3.0':
+        errors.append('v34 JSON generated_for mismatch')
+    sp = obj.get('sample_profile', {})
+    expected_sample = {'cb_daily_rows': 746436, 'cb_bonds': 985, 'mapped_stocks': 900,
+                       'band_rows': 88635, 'band_days': 1920, 'fm_rows': 87406, 'fm_days': 1696}
+    for key, val in expected_sample.items():
+        if sp.get(key) != val:
+            errors.append('v34 sample %s=%r expected %r' % (key, sp.get(key), val))
+    if abs(sp.get('corr_A_u', 0.0) - (-0.3856)) > 1e-4:
+        errors.append('v34 corr_A_u mismatch')
+    fm = obj.get('fm_models', {})
+    try:
+        raw_a = fm['M1_raw']['A']['mean']
+        controlled_a = fm['M2_control_u']['A']['mean']
+        u_coef = fm['M2_control_u']['u']['mean']
+        shift = obj['h25_beta_shift']
+        if abs(raw_a - 0.041837) > 1e-5:
+            errors.append('v34 raw A coefficient mismatch')
+        if abs(controlled_a - 0.206762) > 1e-5:
+            errors.append('v34 controlled A coefficient mismatch')
+        if abs(u_coef - 0.151739) > 1e-5:
+            errors.append('v34 u coefficient mismatch')
+        if abs(shift['change_controlled_minus_raw'] - 0.164925) > 1e-5:
+            errors.append('v34 beta shift mismatch')
+        if abs(shift['nw_t'] - 9.21) > 1e-6:
+            errors.append('v34 beta shift NW t mismatch')
+        if shift.get('years_controlled_gt_raw') != '8/8':
+            errors.append('v34 years_controlled_gt_raw mismatch')
+        d = obj['quintile_differences']
+        if abs(d['Q0_minus_Q4']['top5_gross_diff_pct'] - (-0.2931)) > 1e-6:
+            errors.append('v34 Q0-Q4 gross diff mismatch')
+        if abs(d['Q0_minus_Q4']['excess_diff_pct'] - 0.0434) > 1e-6:
+            errors.append('v34 Q0-Q4 excess diff mismatch')
+        if abs(d['Q0_minus_Q2']['excess_diff_pct'] - (-0.0379)) > 1e-6:
+            errors.append('v34 Q0-Q2 excess diff mismatch')
+        if abs(d['Q2_minus_Q4']['excess_diff_pct'] - 0.0813) > 1e-6:
+            errors.append('v34 Q2-Q4 excess diff mismatch')
+    except (KeyError, TypeError) as exc:
+        errors.append('v34 JSON missing field: %s' % exc)
+    docs = ['README.md', 'research/v34/README.md',
+            'theory/流动性角色与锚定价差理论_v2.3_20261220.md',
+            'theory/理论精要_v2.3_20261220.md']
+    for rel in docs:
+        p = os.path.join(ROOT, rel.replace('/', os.sep))
+        if not os.path.isfile(p):
+            continue
+        text = io.open(p, encoding='utf-8').read().replace(u'\u2212', '-').replace(u'\uff0d', '-')
+        for token in ('0.2068', '-0.2931', '8/8'):
+            if token not in text:
+                errors.append('%s missing v34 key figure %s' % (rel, token))
+    map_path = os.path.join(ROOT, 'research', 'v34', 'cb_stock_map.csv')
+    if os.path.isfile(map_path):
+        rows = [ln for ln in io.open(map_path, encoding='utf-8').read().splitlines() if ln.strip()]
+        if len(rows) != 986:
+            errors.append('v34 cb_stock_map.csv rows=%d expected 986' % len(rows))
+        if len(set(r.split(',')[0] for r in rows[1:])) != 985:
+            errors.append('v34 cb_stock_map.csv unique cb codes mismatch')
+
+
 def main():
     errors = []
     check_required(errors)
@@ -399,6 +476,7 @@ def main():
     check_paper(errors)
     check_submission(errors)
     check_v33(errors)
+    check_v34(errors)
     files = sorted(walk_files())
     checked = 0
     for rel in files:

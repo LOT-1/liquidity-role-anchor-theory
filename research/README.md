@@ -15,6 +15,8 @@
 | `v30/` | v1.6 | 生产昨收口径八年复算、2,000 次安慰剂、权重 × RRST 交互、99 日退出几何与 40 日预注册 | B（探索性；预注册自 2026-12-21 起） |
 | `v31/` | v2.1 | 99 日分钟压力实验：首分钟/前 5 分钟卖压与 09:31 后修复、延迟 5 分钟买入、压力状态交互与首分钟收益分组 | B（97 日单一半年探索性） |
 | `v32/` | v2.1 | 八年日线压力状态检验：压力指数、五分位、Newey–West 斜率、中位高低组、分项纯深度超额与年度稳健性 | B（1,808 交易日探索性，收盘代理） |
+| `v33/` | v2.2 | 基本面修正与流动性折价分割：558 只转债、529 只正股、423,983 券日、1,428 个 Fama–MacBeth 交易日；命题 24 的小样本先行检验 | B（探索性，收盘代理） |
+| `v34/` | v2.3 | 全样本复核与生存者偏差校正：补齐 427 只转债与 371 只正股至 985 只转债、900 只正股；746,436 券日、87,406 个 Fama–MacBeth 券日、1,696 个交易日；H25 主检验 | B（探索性，收盘代理） |
 
 ## 证据等级
 
@@ -37,6 +39,8 @@ python lab/large_sample_v30.py
 python lab/exit_geometry_v30.py
 python lab/pressure_state_v31.py
 python lab/state_dependence_v32.py
+python lab/fundamental_split_v33.py
+python lab/fundamental_split_v34.py
 ```
 
 `v24/live_auction_fills_sanitized.jsonl` 只保留 `t`、`symbol`、`fill_px`、`fill_vol` 四个字段，供缺少本机日志时回退。v22/v23 的脚本与 JSON 保留了原策略库口径；其中依赖本机路径的脚本已改为环境变量。若缺少原始数据，脚本会报错而不是伪造输出。

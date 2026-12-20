@@ -73,4 +73,16 @@ export CB_STOCK_MAP=/path/to/cb_stock_map.csv
 python lab/fundamental_split_v33.py
 ```
 
-全部脚本的合成/实测参数边界见各自输出 JSON 与 `research/v27`、`research/v28`、`research/v29`、`research/v30`、`research/v31`、`research/v32`、`research/v33` 说明；均不构成投资建议，也不修改生产参数。
+## `fundamental_split_v34.py`
+
+- 与 v33 同构，但读取全样本：985 只转债、900 只正股（补齐 427 只被本地缓存漏掉的转债与 371 只正股）与 `research/v34/cb_stock_map.csv`（985 行）。补齐部分来自新浪日线，转债成交额用 `volume × (high + low) / 2` 近似；样本期 2019-01-02 至 2026-12-18，Fama–MacBeth 1,696 个交易日。
+- 写出 `research/v34/fundamental_split_v34.json`；公开仓库不含原始行情。
+
+```bash
+export CB_DAILY_DIR=/path/to/cb_full
+export CB_STOCK_DIR=/path/to/stocks_full
+export CB_STOCK_MAP=/path/to/research/v34/cb_stock_map.csv
+python lab/fundamental_split_v34.py
+```
+
+全部脚本的合成/实测参数边界见各自输出 JSON 与 `research/v27`、`research/v28`、`research/v29`、`research/v30`、`research/v31`、`research/v32`、`research/v33`、`research/v34` 说明；均不构成投资建议，也不修改生产参数。

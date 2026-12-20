@@ -44,6 +44,8 @@ import large_sample_v30 as L
 SEED = 20261220
 U_LIMIT = 0.11
 MIN_DAY_N = 10
+STUDY_START = '2019-01-01'
+STUDY_END = '2026-12-18'
 
 
 def pct(x):
@@ -160,6 +162,7 @@ def main():
                (merged.pre_close <= 250) & merged.prev_mom5.notna()].copy()
     band_all = u[(u.gap >= -0.06) & (u.gap <= -0.002)].copy()
     band = band_all[band_all.sgap.abs() <= U_LIMIT].copy()
+    band = band[(band.date >= STUDY_START) & (band.date <= STUDY_END)].copy()
     band['A'] = -band['gap']
     band['u'] = band['sgap']
     band['log_amt'] = np.log(band['prev_amt20'])
