@@ -18,7 +18,7 @@
 
 **学术排版版（v2.1.0）：** 全部理论命题、实证表格、执行前沿/阈值曲线/大样本图、经济学文献坐标、参考文献与复现附录已整理为 LaTeX 论文，见 [`paper/liquidity_role_anchor_theory.pdf`](paper/liquidity_role_anchor_theory.pdf) 与 [`paper/README.md`](paper/README.md)。论文 70 页、969,893 字节、SHA-256 `9f3fd2ff977172fdf614a8278ca0444f5a4a5d21a7775fe726654cbb4468685d`，含第 2 节“经济学基础、理论定位与新命题”与第 11 节“压力状态、深度补偿弹性与 v31–v32 实证”；第 11 节全部表格与图形数据由 `paper/build_tables.py` 从公开 JSON 自动生成。
 
-**投稿版论文（2026-12-20）：** 在上述长稿之外，另成一版可独立投稿的 24 页论文《流动性角色、库存补偿与开盘锚定价差：中国可转债集合竞价的可执行边界》，见 [`submission/liquidity_role_anchor_theory_article.pdf`](submission/liquidity_role_anchor_theory_article.pdf) 与 [`submission/README.md`](submission/README.md)。该稿不是长稿压缩，而是按“核心问题—文献定位—制度事实—理论模型—可检验含义—证据—边界”重写：只保留 6 个相互咬合的命题（可执行收益恒等式、锚定价差分解、保本成交门槛、信息时点约束、库存补偿、状态依赖深度弹性），42 条已核实参考文献，5 张表与 1 幅图；将价格路径收益与实盘执行楔子明确分开，四笔实盘低开订单平均 0.581% 的不利楔子与 99 日笔均 0.6263% 的路径净收益并置。PDF 24 页、544,384 字节、SHA-256 `DC0F1DC79F5842DDE5107867C987EE7B4BA8EB09AC4A7D23AD6E08DDE2D39882`。
+**投稿版论文（2026-12-20）：** 在上述长稿之外，另成一版可独立投稿的 24 页论文《流动性角色、库存补偿与开盘锚定价差：中国可转债集合竞价的可执行边界》，见 [`submission/liquidity_role_anchor_theory_article.pdf`](submission/liquidity_role_anchor_theory_article.pdf) 与 [`submission/README.md`](submission/README.md)。该稿不是长稿压缩，而是按“核心问题—文献定位—制度事实—理论模型—可检验含义—证据—边界”重写：只保留 6 个相互咬合的命题（可执行收益恒等式、锚定价差分解、保本成交门槛、信息时点约束、库存补偿、状态依赖深度弹性），42 条已核实参考文献，5 张表与 1 幅图；将价格路径收益与实盘执行楔子明确分开，四笔实盘低开订单平均 0.581% 的不利楔子与 99 日笔均 0.6263% 的路径净收益并置。PDF 24 页、544,358 字节、SHA-256 `25AFB7F031F1EF60025230B957F6BCFAED7B7439808DCCB161DED0B1C02DA4EC`。
 
 ## 核心命题
 
