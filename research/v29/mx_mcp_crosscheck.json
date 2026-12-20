@@ -1,0 +1,46 @@
+{
+  "version": "v29.1",
+  "data_date": "2026-12-18",
+  "generated_on": "2026-12-20",
+  "purpose": "Auxiliary cross-check of the long-sample daily panel against a fresh Eastmoney Miaoxiang MCP market snapshot. The MCP snapshot is not used in backtest selection or in any return calculation.",
+  "mcp_source": {
+    "provider": "Eastmoney Miaoxiang MCP (mx-ds-mcp)",
+    "tools": [
+      "mx_stocks_screener: all convertible bonds snapshot (code, name, price, pct, amount, turnover, conversion premium, pure-bond premium, remaining size)",
+      "mx_ashare_finance_data: A-share breadth",
+      "mx_fund_finance_data: 510300 close and moving average",
+      "mx_finance_search_news: market recap headlines"
+    ],
+    "cb_regime": "cold",
+    "cb_stats": {
+      "n": 306,
+      "median_price": 122.58,
+      "up_ratio": 0.239,
+      "high_price_ge_150_n": 39,
+      "high_price_avg_pct": -1.48,
+      "total_amount_yi": 592.6
+    },
+    "market_context": {
+      "a_share_up_ratio": 0.304,
+      "a_share_amount_yi": 13600.0,
+      "hs300_etf_510300_close": 4.08,
+      "hs300_etf_510300_ma20": 4.079,
+      "hs300_etf_above_ma20_pct": 0.02
+    }
+  },
+  "local_daily_panel_same_date": {
+    "n": 302,
+    "median_close": 122.57,
+    "up_ratio": 0.245,
+    "high_price_ge_150_n": 38,
+    "high_price_avg_pct": -1.52,
+    "total_amount_yi": 591.6
+  },
+  "differences": {
+    "n_diff": -4,
+    "median_price_diff": -0.01,
+    "up_ratio_diff": 0.006,
+    "total_amount_yi_diff": -1.0
+  },
+  "conclusion": "Local 2019-2026 panel agrees closely with the independent MCP snapshot on count, price level, breadth direction, and aggregate turnover; small differences are consistent with snapshot timing and instrument inclusion. Raw MCP credentials and full payloads are intentionally not stored."
+}

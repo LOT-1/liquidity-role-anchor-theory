@@ -1,0 +1,170 @@
+{
+  "source": "cb_min_all.parquet 1-minute bars; first bar open equals 09:25 daily open (max abs diff < 1e-4 verified)",
+  "period_start": "2026-07-01",
+  "period_end": "2026-12-08",
+  "days": 107,
+  "candidate_bond_days": 4655,
+  "selected_trades": 525,
+  "composite_top5": {
+    "gross_1030_pct": 0.6816,
+    "net_1030_pct": 0.5816,
+    "gross_close_pct": 0.1816,
+    "net_close_pct": 0.0816,
+    "window_bias_pct_points": 0.5001,
+    "window_bias_ci95_pct_points": [
+      0.1327,
+      0.8633
+    ],
+    "t_stat_1030": 4.108,
+    "win_rate_1030": 0.645,
+    "max_drawdown_net_pct": -5.65
+  },
+  "time_profile": {
+    "first_c": {
+      "mean_pct": 0.5529,
+      "median_pct": 0.5341,
+      "win_rate": 0.718
+    },
+    "p935": {
+      "mean_pct": 0.5547,
+      "median_pct": 0.5153,
+      "win_rate": 0.65
+    },
+    "p940": {
+      "mean_pct": 0.5972,
+      "median_pct": 0.4453,
+      "win_rate": 0.63
+    },
+    "p945": {
+      "mean_pct": 0.5618,
+      "median_pct": 0.4783,
+      "win_rate": 0.64
+    },
+    "p1000": {
+      "mean_pct": 0.6391,
+      "median_pct": 0.4736,
+      "win_rate": 0.638
+    },
+    "p1015": {
+      "mean_pct": 0.6841,
+      "median_pct": 0.4438,
+      "win_rate": 0.63
+    },
+    "p1030": {
+      "mean_pct": 0.6872,
+      "median_pct": 0.3533,
+      "win_rate": 0.617
+    },
+    "p1100": {
+      "mean_pct": 0.59,
+      "median_pct": 0.4367,
+      "win_rate": 0.571
+    },
+    "p1130": {
+      "mean_pct": 0.5846,
+      "median_pct": 0.3361,
+      "win_rate": 0.575
+    },
+    "p1400": {
+      "mean_pct": 0.3952,
+      "median_pct": 0.1375,
+      "win_rate": 0.53
+    },
+    "p1430": {
+      "mean_pct": 0.3237,
+      "median_pct": 0.164,
+      "win_rate": 0.531
+    },
+    "p1500": {
+      "mean_pct": 0.1962,
+      "median_pct": 0.1458,
+      "win_rate": 0.533
+    }
+  },
+  "selection_variants": {
+    "composite_top3": {
+      "trades": 320,
+      "gross_1030_pct": 0.7108,
+      "net_1030_pct": 0.6108,
+      "gross_close_pct": 0.0628,
+      "t_stat_1030": 3.385
+    },
+    "composite_top5": {
+      "trades": 525,
+      "gross_1030_pct": 0.6816,
+      "net_1030_pct": 0.5816,
+      "gross_close_pct": 0.1816,
+      "t_stat_1030": 4.108
+    },
+    "composite_top8": {
+      "trades": 815,
+      "gross_1030_pct": 0.5863,
+      "net_1030_pct": 0.4863,
+      "gross_close_pct": 0.2085,
+      "t_stat_1030": 4.239
+    },
+    "composite_top10": {
+      "trades": 1005,
+      "gross_1030_pct": 0.531,
+      "net_1030_pct": 0.431,
+      "gross_close_pct": 0.1589,
+      "t_stat_1030": 3.965
+    },
+    "composite_top15": {
+      "trades": 1440,
+      "gross_1030_pct": 0.4449,
+      "net_1030_pct": 0.3449,
+      "gross_close_pct": 0.1164,
+      "t_stat_1030": 3.871
+    },
+    "composite_top20": {
+      "trades": 1827,
+      "gross_1030_pct": 0.4048,
+      "net_1030_pct": 0.3048,
+      "gross_close_pct": 0.1152,
+      "t_stat_1030": 3.903
+    },
+    "pure_gap_top3": {
+      "trades": 320,
+      "gross_1030_pct": 0.6784,
+      "net_1030_pct": 0.5784,
+      "gross_close_pct": 0.1023,
+      "t_stat_1030": 3.418
+    },
+    "pure_gap_top5": {
+      "trades": 525,
+      "gross_1030_pct": 0.6477,
+      "net_1030_pct": 0.5477,
+      "gross_close_pct": 0.1567,
+      "t_stat_1030": 4.068
+    },
+    "pure_gap_top8": {
+      "trades": 815,
+      "gross_1030_pct": 0.5431,
+      "net_1030_pct": 0.4431,
+      "gross_close_pct": 0.1706,
+      "t_stat_1030": 3.934
+    },
+    "pure_gap_top10": {
+      "trades": 1005,
+      "gross_1030_pct": 0.4634,
+      "net_1030_pct": 0.3634,
+      "gross_close_pct": 0.1113,
+      "t_stat_1030": 3.62
+    },
+    "pure_gap_top15": {
+      "trades": 1440,
+      "gross_1030_pct": 0.462,
+      "net_1030_pct": 0.362,
+      "gross_close_pct": 0.1701,
+      "t_stat_1030": 4.015
+    },
+    "pure_gap_top20": {
+      "trades": 1827,
+      "gross_1030_pct": 0.4227,
+      "net_1030_pct": 0.3228,
+      "gross_close_pct": 0.129,
+      "t_stat_1030": 3.996
+    }
+  }
+}

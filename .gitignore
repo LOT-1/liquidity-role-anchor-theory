@@ -16,3 +16,14 @@ venv/
 .idea/
 .vscode/
 *.swp
+
+# LaTeX build artifacts
+*.aux
+*.fdb_latexmk
+*.fls
+*.lof
+*.lot
+*.out
+*.toc
+*.xdv
+paper/main.pdf

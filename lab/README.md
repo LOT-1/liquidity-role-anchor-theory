@@ -23,4 +23,17 @@ export CB_MIN_PATH=/path/to/cb_min_all.parquet
 python lab/threshold_curves.py
 ```
 
-两个脚本的合成/实测参数边界见各自输出 JSON 与 `research/v27`、`research/v28` 说明；均不构成投资建议，也不修改生产参数。
+## `large_sample_v29.py`
+
+- 读取 `CB_DAILY_DIR` 指向的 2019–2026 可转债日线 CSV 目录，并在设置 `CB_MIN_PATH` 时叠加 107 日分钟重叠样本。
+- 严格滞后构造跳空、5 日动量、20 日均额、昨日涨跌与振幅特征；输出日聚类 bootstrap、复合分 top5 年度/子期/成本/阈值敏感、分位与 Fama–MacBeth、topN、被否决的事前流动性闸门，以及分钟 10:30–收盘窗口偏差与时间路径。
+- 写出 `research/v29/large_sample_daily.json` 与 `research/v29/minute_bridge.json`；依赖 Python 3.9+、NumPy、pandas、pyarrow。
+- 公开仓库不含原始行情；日线代理只覆盖开盘到收盘，不能替代 10:30 执行窗口。
+
+```bash
+export CB_DAILY_DIR=/path/to/data_cb2
+export CB_MIN_PATH=/path/to/cb_min_all.parquet
+python lab/large_sample_v29.py
+```
+
+三个脚本的合成/实测参数边界见各自输出 JSON 与 `research/v27`、`research/v28`、`research/v29` 说明；均不构成投资建议，也不修改生产参数。

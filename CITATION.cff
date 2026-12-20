@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 title: "流动性角色与锚定价差理论（Liquidity-Role and Anchor-Spread Theory）"
-version: "1.4.1"
+version: "1.5.0"
 date-released: "2026-12-20"
 authors:
   - name: "LOT-1"
@@ -17,4 +17,6 @@ keywords:
   - 保本成交门槛
   - 合成实验
   - 块状 bootstrap
+  - 大样本检验
+  - 窗口归属
 repository-code: "https://github.com/LOT-1/liquidity-role-anchor-theory"

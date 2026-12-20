@@ -27,6 +27,8 @@ SOURCES = [
     'v26/robustness.json',
     'v27/simulation_lab.json',
     'v28/threshold_curves.json',
+    'v29/large_sample_daily.json',
+    'v29/minute_bridge.json',
 ]
 
 
@@ -92,6 +94,8 @@ def main():
     v26r = load('v26/robustness.json')
     v27 = load('v27/simulation_lab.json')
     v28 = load('v28/threshold_curves.json')
+    v29d = load('v29/large_sample_daily.json')
+    v29m = load('v29/minute_bridge.json')
 
     # 1. timing sensitivity
     labels = [
@@ -502,6 +506,134 @@ def main():
             num(r['correlations']['spearman_gap_vs_test_U_diff'], 4)))
     end_table(L, '数据来源：\\texttt{research/v28/threshold\\_curves.json}。测试集 11 档全为负，任何恒预测为负的规则都得到 11/11；因此符号准确率不构成有效支持。')
     write('tab_h15.tex', L)
+
+    # ================= v1.5 v29 large-sample tables =================
+    # 27. annual top5
+    L = begin_table('2019--2026 日线大样本：基础复合分 top5 年度表现（\\%）', 'tab:v29year',
+                    'small', 'lrrrrrrrrr',
+                    '年 & 交易日 & 笔数 & 毛收益 & 净10bp & 中位净 & $t$ & 胜率 & 市场 & Alpha(pp)')
+    for r in v29d['strategy_top5_by_year']:
+        L.append('%d & %d & %d & %s & %s & %s & %s & %s & %s & %s \\\\' % (
+            r['year'], r['days'], r['trades'], num(r['gross_pct'], 2), num(r['net10_pct'], 2),
+            num(r['median_net10_pct'], 2), num(r['t_stat'], 2), num(r['win_rate'], 3),
+            num(r['mkt_oc_pct'], 3), num(r['alpha_vs_mkt_pct'], 2)))
+    ov = v29d['strategy_top5_overall']
+    L.append('\\midrule')
+    L.append('全样本 & %d & %d & %s & %s & %s & %s & %s & -- & %s \\\\' % (
+        ov['days'], ov['trades'], num(ov['gross_pct'], 2), num(ov['net_pct'], 2),
+        num(ov['median_net_pct'], 2), num(ov['t_stat'], 2), num(ov['win_rate'], 3),
+        num(ov['alpha_vs_mkt_pct'], 2)))
+    end_table(L, '数据来源：\\texttt{research/v29/large\\_sample\\_daily.json}。558 只可转债、2019-01-02 至 2026-12-18、423,983 个券日；候选带 $g\\in[-6\\%,-0.2\\%]$，每日 top5，开盘到收盘代理，扣 10bp。毛收益 8/8 年为正，净收益 6/8 年为正；2022--2024 年净均值为 $-$0.016\\%/日。')
+    write('tab_v29_year.tex', L)
+
+    # 28. gap response fine
+    bin_tex = {
+        '<=-8': '$\\le -8$', '-8~-6': '$-8\\sim -6$', '-6~-5': '$-6\\sim -5$',
+        '-5~-4': '$-5\\sim -4$', '-4~-3': '$-4\\sim -3$', '-3~-2': '$-3\\sim -2$',
+        '-2~-1': '$-2\\sim -1$', '-1~-0.2': '$-1\\sim -0.2$', '-0.2~0.2': '$-0.2\\sim 0.2$',
+        '0.2~1': '$0.2\\sim 1$', '1~2': '$1\\sim 2$', '2~4': '$2\\sim 4$',
+        '4~6': '$4\\sim 6$', '>6': '$>6$',
+    }
+    L = begin_table('候选跳空分箱的收盘响应（2019--2026，\\%）', 'tab:v29gap',
+                    'footnotesize', 'lrrrrrrrr',
+                    '跳空区间(\\%) & $n$ & 交易日 & 均值跳空 & 均值收盘 & CI 下界 & CI 上界 & 中位 & 胜率')
+    L[5] = '\\setlength{\\tabcolsep}{3.0pt}'
+    for r in v29d['gap_response_fine']:
+        L.append('%s & %d & %d & %s & %s & %s & %s & %s & %s \\\\' % (
+            bin_tex.get(r['bin'], r['bin']), r['n'], r['days'], num(r['mean_gap_pct'], 2),
+            num(r['mean_oc_pct'], 2), num(r['ci95_low_pct'], 2), num(r['ci95_high_pct'], 2),
+            num(r['median_oc_pct'], 2), num(r['win_rate'], 3)))
+    end_table(L, '数据来源：\\texttt{research/v29/large\\_sample\\_daily.json}。候选带内按跳空分箱；95\\% 区间为按交易日聚类的 bootstrap。$\\le -6\\%$ 尾部 $n=199$、均值 $-$1.21\\%（CI $[-2.83,0.34]$），方向支持 H16 但尾部显著性不足；正跳空整体为负。')
+    write('tab_v29_gap.tex', L)
+
+    # 29. rank IC, Fama-MacBeth and quintile spread
+    L = begin_table('候选带内排序结构：rank IC、Fama--MacBeth 斜率与分位差', 'tab:v29sort',
+                    'footnotesize', 'lrrrr',
+                    '变量 & 日数 & 估计 & $t$ & 正日占比(\\%)')
+    ic = v29d['rank_ic']
+    fm = v29d['fama_macbeth']
+    for key, lab in [('deep_gap', 'rank IC：深度低开'), ('mom5', 'rank IC：5 日动量'),
+                     ('amt20', 'rank IC：20 日均额'), ('score', 'rank IC：基础复合分')]:
+        r = ic[key]
+        L.append('%s & %d & %s & %s & %s \\\\' % (
+            lab, r['days'], num(r['mean_ic'], 4), num(r['t_stat'], 2), num(r['positive_day_rate'] * 100, 1)))
+    L.append('\\midrule')
+    for key, lab in [('const', 'FM：常数'), ('z_gap', 'FM：$z$ 深度低开'),
+                     ('z_mom', 'FM：$z$ 5 日动量'), ('z_amt', 'FM：$z$ 20 日均额')]:
+        r = fm[key]
+        L.append('%s & -- & %s & %s & %s \\\\' % (
+            lab, num(r['mean_pct_per_day'], 4), num(r['t_stat'], 2), num(r['positive_day_rate'] * 100, 1)))
+    L.append('\\midrule')
+    sp = v29d['score_top_minus_bottom_quintile']
+    L.append('复合分 Q5$-$Q1 日均差 & %d & %s & %s & %s \\\\' % (
+        sp['days'], num(sp['mean_spread_pct'], 4), num(sp['t_stat'], 2), num(sp['win_rate'] * 100, 1)))
+    end_table(L, '数据来源：\\texttt{research/v29/large\\_sample\\_daily.json}。rank IC 为候选带内日度 Spearman 相关；FM 斜率为每日横截面回归斜率的均值，单位 \\%/日/1 标准差。5 日动量与 20 日均额的长样本 IC 为负，复合分 IC 近零；但 top5 仍为正，说明收益来自极端尾部而非线性多因子溢价。')
+    write('tab_v29_sort.tex', L)
+
+    # 30. sensitivity surface
+    L = begin_table('阈值、持仓数与成本敏感性（日线收盘代理）', 'tab:v29sens',
+                    'footnotesize', 'lrrrrr',
+                    '设定 & 毛收益(\\%) & 净10bp(\\%) & $t$ & 回撤(\\%) & 年化(\\%)')
+    L[5] = '\\setlength{\\tabcolsep}{4.0pt}'
+    def _v29_row(lab, r):
+        return '%s & %s & %s & %s & %s & %s \\\\' % (
+            lab, num(r['gross_pct'], 2), num(r['net_pct'], 2), num(r['t_stat'], 2),
+            num(r['max_drawdown_pct'], 1), num(r.get('annualized_simple_pct'), 1))
+    def _grid_lab(raw, raw_prefix, prefix):
+        s = raw.replace(raw_prefix, '')
+        return prefix + s.replace('%', '\\%').replace('-', '$-$')
+    L.append('\\multicolumn{6}{l}{\\textit{下界} $GAP\\_LO$（上沿 $-0.2\\%$）} \\\\')
+    for r in v29d['gap_floor_grid']:
+        if r['label'] in ('floor_-8.0%', 'floor_-6.0%', 'floor_-4.0%', 'floor_-2.5%', 'floor_-2.0%'):
+            L.append(_v29_row(_grid_lab(r['label'], 'floor_', '下界 '), r))
+    L.append('\\midrule')
+    L.append('\\multicolumn{6}{l}{\\textit{上界} $GAP\\_HI$（下界 $-6\\%$）} \\\\')
+    for r in v29d['gap_ceiling_grid']:
+        if r['label'] in ('ceil_-0.2%', 'ceil_-0.4%', 'ceil_-0.6%', 'ceil_-1.0%', 'ceil_-1.5%'):
+            L.append(_v29_row(_grid_lab(r['label'], 'ceil_', '上界 '), r))
+    L.append('\\midrule')
+    L.append('\\multicolumn{6}{l}{\\textit{每日持仓数} topN（基础复合分）} \\\\')
+    for r in v29d['topn_grid']:
+        if r['label'] in ('top3', 'top5', 'top10', 'top15', 'top20'):
+            L.append(_v29_row(r['label'], r))
+    L.append('\\midrule')
+    L.append('\\multicolumn{6}{l}{\\textit{单边成本}（毛收益恒为 0.2613\\%）} \\\\')
+    for r in v29d['cost_grid']:
+        L.append(_v29_row('成本 ' + r['label'], r))
+    end_table(L, '数据来源：\\texttt{research/v29/large\\_sample\\_daily.json}。$GAP\\_LO=-6\\%$ 位于净收益 0.161\\%--0.177\\% 的平坦区间，无唯一最优；topN 扩容降低回撤但牺牲 10:30 窗口收益（见下表）；成本每升 5bp，净收益降 0.050\\%/日。')
+    write('tab_v29_sens.tex', L)
+
+    # 31. minute bridge
+    L = begin_table('107 日分钟桥接：10:30 与收盘的窗口归属（\\%）', 'tab:v29bridge',
+                    'small', 'lrrrrr',
+                    '组合 & 笔数 & 10:30 毛 & 10:30 净10bp & 收盘毛 & $t_{10:30}$')
+    sv = v29m['selection_variants']
+    for key, lab in [('composite_top3', '复合 top3'), ('composite_top5', '复合 top5'),
+                     ('composite_top8', '复合 top8'), ('composite_top10', '复合 top10'),
+                     ('composite_top15', '复合 top15'), ('composite_top20', '复合 top20'),
+                     ('pure_gap_top5', '纯深度低开 top5')]:
+        r = sv[key]
+        L.append('%s & %d & %s & %s & %s & %s \\\\' % (
+            lab, r['trades'], num(r['gross_1030_pct'], 3), num(r['net_1030_pct'], 3),
+            num(r['gross_close_pct'], 3), num(r['t_stat_1030'], 2)))
+    ct = v29m['composite_top5']
+    L.append('\\midrule')
+    L.append('窗口归属项 $B_{10{:}30}$ & -- & %s & -- & -- & -- \\\\' % (
+        num(ct['window_bias_pct_points'], 3)))
+    end_table(L, '数据来源：\\texttt{research/v29/minute\\_bridge.json}。2026-07-01 至 2026-12-08 共 107 个交易日、4,655 个候选券日；10:30 毛收益减同笔收盘毛收益为窗口归属项 $B_{10{:}30}$，top5 为 0.5001 个百分点（95\\% bootstrap $[0.133,0.863]$）；10:15--10:30 见顶，随后回吐。topN 扩容在 10:30 窗口稀释收益，维持 top5。')
+    write('tab_v29_bridge.tex', L)
+
+    # Plot data: v29 intraday mean path
+    tp = v29m['time_profile']
+    order = [('09:31', 'first_c', 1), ('09:35', 'p935', 5), ('09:40', 'p940', 10),
+             ('09:45', 'p945', 15), ('10:00', 'p1000', 30), ('10:15', 'p1015', 45),
+             ('10:30', 'p1030', 60), ('11:00', 'p1100', 90), ('11:30', 'p1130', 120),
+             ('14:00', 'p1400', 270), ('14:30', 'p1430', 300), ('15:00', 'p1500', 330)]
+    with io.open(os.path.join(OUT, 'v29_time_path.dat'), 'w', encoding='utf-8', newline='\n') as f:
+        f.write('minute mean median win\n')
+        for _, key, minute in order:
+            r = tp[key]
+            f.write('%d %.4f %.4f %.4f\n' % (minute, r['mean_pct'], r['median_pct'], r['win_rate']))
 
     # Plot data: threshold curve
     path = os.path.join(OUT, 'threshold_curve.dat')

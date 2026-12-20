@@ -28,9 +28,15 @@
     "paper/generated/tab_tickq.tex": "00f09a864051ad831e5e72169b786837b593181c103ee98ab9b7eb36fb69dda2",
     "paper/generated/tab_timing.tex": "7adfc04968567295d8d3518e1ac178d3558218a7ce9482f0ec00434457339248",
     "paper/generated/tab_v27acct.tex": "8f25504012b276efd8c8f32c9c673a950c018c8726b3f2a272cbb188c3bf5bee",
+    "paper/generated/tab_v29_bridge.tex": "65a01d2f019e9b0cec6a358f0b49554344ed62edccbb094b9b02f44be0db6998",
+    "paper/generated/tab_v29_gap.tex": "55984f79ec5712ff89b189f9a3fae09e90bfccc0973baca5946b9a436e75bb78",
+    "paper/generated/tab_v29_sens.tex": "95711c517d12c0350ea308c19cbff75a2b1c5e0f01f90f09911245650b40f200",
+    "paper/generated/tab_v29_sort.tex": "62aa43702bc290712f1f08d4daa88b3eea191452b1c2ab49f21685d6f95b3bfe",
+    "paper/generated/tab_v29_year.tex": "7ab6ddaa02ad2a70e4c30120a8c3c441f3d8f6f8e485fe4023def755474c7b87",
     "paper/generated/tab_virtual.tex": "ae45f95e99043b99b7e11e3228a1d8588e2228f83cad4e9f264e16ab4b3e1a0a",
     "paper/generated/tab_windows.tex": "39b44a8d7b4df9337d5442a1dff2725db1d3e87a61ae60708941d6dbf69be420",
-    "paper/generated/threshold_curve.dat": "1e1007e6eed7b28636bd1616ffe475afdaaa8ac10982203488c9dd999c820a5c"
+    "paper/generated/threshold_curve.dat": "1e1007e6eed7b28636bd1616ffe475afdaaa8ac10982203488c9dd999c820a5c",
+    "paper/generated/v29_time_path.dat": "48cee6355d7c6e413df0e2fac199058dd5c0a31e3ebf2c06102ab6de928b5969"
   },
   "sources_sha256": {
     "research/v22/anchor_theory_tests.json": "9b4189337834ff8f43c8172aba141ad73c3a793521967a7c930126be870e8e34",
@@ -42,6 +48,8 @@
     "research/v26/execution_frontier.json": "3f5562630031808bceee60ffd02aa459e4e3b70c00ad73096947773c272e7f1e",
     "research/v26/robustness.json": "c32edf1a61caa379c023b4f8f230c940cc60e36c103f2b833727449155df1574",
     "research/v27/simulation_lab.json": "df008e679c1387a803eecbe0a972a733a270e2e59303e8c2c7f72f998dba2a48",
-    "research/v28/threshold_curves.json": "3e04a498f7a5baddefd81aa606e902a5478f56a3dac5136426feafb4ac218f41"
+    "research/v28/threshold_curves.json": "3e04a498f7a5baddefd81aa606e902a5478f56a3dac5136426feafb4ac218f41",
+    "research/v29/large_sample_daily.json": "21f19e75c44b15e971085511f1d933d1e8bf9b6d88fb417260f883684bcc398d",
+    "research/v29/minute_bridge.json": "5d973c32e100f1087f38e94e5eb7d89dde77d744e62fafd94749e12991898f26"
   }
 }
