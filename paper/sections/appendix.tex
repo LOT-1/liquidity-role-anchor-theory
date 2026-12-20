@@ -104,7 +104,7 @@ p_Bw_{F,B}-p_Aw_{F,A}
 
 \subsection{复现索引与构建命令}
 
-论文中的自动表格由 \texttt{paper/build\_tables.py} 从 14 个公开 JSON 生成，生成器的输入、输出及 SHA-256 均记录在 \texttt{paper/generated/manifest.json}（37 个 \texttt{.tex} 表文件、4 个 \texttt{.dat} 绘图数据文件）；第 \ref{sec:statedep} 节的表 \ref{tab:v32-state} 直接取自 \texttt{research/v32/state\_dependence\_v32.json}。生成器只使用 Python 标准库，不读取原始行情文件，也不写入仓库外的任何路径。标准构建流程如下（在仓库根目录执行）：
+论文中的自动表格与图形数据由 \texttt{paper/build\_tables.py} 从 16 个公开 JSON 生成，生成器的输入、输出及 SHA-256 均记录在 \texttt{paper/generated/manifest.json}（39 个 \texttt{.tex} 表文件、5 个 \texttt{.dat} 绘图数据文件）；第 \ref{sec:statedep} 节的表 \ref{tab:v32-state}、表 \ref{tab:v31-pressure} 与图 \ref{fig:v32-state} 均由同一生成器从 \texttt{research/v31} 与 \texttt{research/v32} 的派生 JSON 生成。生成器只使用 Python 标准库，不读取原始行情文件，也不写入仓库外的任何路径。标准构建流程如下（在仓库根目录执行）：
 
 \begin{verbatim}
 cd paper
@@ -123,9 +123,9 @@ latexmk -xelatex -interaction=nonstopmode -halt-on-error main.tex
 \toprule
 脚本或文件 & 输入 & 输出与说明 \\
 \midrule
-\texttt{paper/build\_tables.py} & \texttt{research/} 下 14 个公开 JSON & \texttt{paper/generated/} 的 37 个 \texttt{.tex} 表、4 个 \texttt{.dat} 与 \texttt{manifest.json}；仅标准库 \\
+\texttt{paper/build\_tables.py} & \texttt{research/} 下 16 个公开 JSON & \texttt{paper/generated/} 的 39 个 \texttt{.tex} 表、5 个 \texttt{.dat} 与 \texttt{manifest.json}；仅标准库 \\
 \texttt{lab/pressure\_state\_v31.py} & \texttt{CB\_MIN\_PATH} 分钟面板 & \texttt{research/v31/pressure\_state\_v31.json}；99 日卖压、后续修复与压力状态 \\
-\texttt{lab/state\_dependence\_v32.py} & \texttt{CB\_DAILY\_DIR} 日线目录 & \texttt{research/v32/state\_dependence\_v32.json}；八年压力状态与深度折价弹性 \\
+\texttt{lab/state\_dependence\_v32.py} & \texttt{CB\_DAILY\_DIR} 日线目录 & \texttt{research/v32} 的 JSON；八年压力状态与深度折价弹性 \\
 \texttt{lab/frontier\_lab.py} & 无行情文件（内部合成参数固定） & \texttt{research/v27/simulation\_lab.json}；四类机制各 20 万路径 \\
 \texttt{lab/threshold\_curves.py} & \texttt{CB\_MIN\_PATH} 分钟面板 & \texttt{research/v28/threshold\_curves.json}；阈值曲线、bootstrap、分半与分层 \\
 \texttt{desk/theory\_v1\_tests.py} & 分钟、tick 与审计路径（缺省回退脱敏样本） & \texttt{research/v24/theory\_extensions.json} \\

@@ -39,10 +39,13 @@
     "paper/generated/tab_v30_path.tex": "3fd816dca9cac8d174bc97b44129777c6364adc5baea52fc374fb77c7d254887",
     "paper/generated/tab_v30_weights.tex": "cec8009bdf222f30790390624fc56092ee24b7f31570f209c9be856c03a9d915",
     "paper/generated/tab_v30_year.tex": "339e02084ba53d50579c2223e160888935726ffca9f12baceffdd9ce8edfc78e",
+    "paper/generated/tab_v31_pressure.tex": "61878834143ca09475b96869ee43c2a33685654520f8cf10791d9ef8f74a4591",
+    "paper/generated/tab_v32_state.tex": "3513d5821cda525798b7402722c6c0aae3176ecfc1a2d80cf26084a2b2c8f948",
     "paper/generated/tab_virtual.tex": "ae45f95e99043b99b7e11e3228a1d8588e2228f83cad4e9f264e16ab4b3e1a0a",
     "paper/generated/tab_windows.tex": "39b44a8d7b4df9337d5442a1dff2725db1d3e87a61ae60708941d6dbf69be420",
     "paper/generated/threshold_curve.dat": "1e1007e6eed7b28636bd1616ffe475afdaaa8ac10982203488c9dd999c820a5c",
-    "paper/generated/v29_time_path.dat": "48cee6355d7c6e413df0e2fac199058dd5c0a31e3ebf2c06102ab6de928b5969"
+    "paper/generated/v29_time_path.dat": "48cee6355d7c6e413df0e2fac199058dd5c0a31e3ebf2c06102ab6de928b5969",
+    "paper/generated/v32_quintiles.dat": "ee72b2748b091af98882f9da3de609efadf9a914288193bced66ae31be601077"
   },
   "sources_sha256": {
     "research/v22/anchor_theory_tests.json": "9b4189337834ff8f43c8172aba141ad73c3a793521967a7c930126be870e8e34",
@@ -58,6 +61,8 @@
     "research/v29/large_sample_daily.json": "21f19e75c44b15e971085511f1d933d1e8bf9b6d88fb417260f883684bcc398d",
     "research/v29/minute_bridge.json": "5d973c32e100f1087f38e94e5eb7d89dde77d744e62fafd94749e12991898f26",
     "research/v30/exit_geometry_v30.json": "4b3617b349c8f3618e42bac1301a61c6c99622d98fa05b5247e98bf168444081",
-    "research/v30/large_sample_v30.json": "4717bfa21e0307cd8351c4bde4f05aa186900f0d4f73ce237ece9030c4b6aefa"
+    "research/v30/large_sample_v30.json": "4717bfa21e0307cd8351c4bde4f05aa186900f0d4f73ce237ece9030c4b6aefa",
+    "research/v31/pressure_state_v31.json": "fd4cd94b4e72d1dc33963e83d4cea676e6541f292849e8074b9af3b130ce7595",
+    "research/v32/state_dependence_v32.json": "27d2328408d0cee9c0f1cdbfba7435e944350ad2fe97230614bdcb3990761bbe"
   }
 }

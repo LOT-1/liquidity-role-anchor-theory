@@ -16,7 +16,7 @@
 
 **v1.5 新增（保留）：** 命题 17（执行窗口归属恒等式）、命题 18（尾部选择与单调排序的分离）、H16–H20 大样本检验；[`theory/流动性角色与锚定价差理论_v1.5_20261220.md`](theory/流动性角色与锚定价差理论_v1.5_20261220.md)、[`theory/理论精要_v1.5_20261220.md`](theory/理论精要_v1.5_20261220.md) 与 [`research/v29/`](research/v29/README.md)。
 
-**学术排版版（v2.1.0）：** 全部理论命题、实证表格、执行前沿/阈值曲线/大样本图、经济学文献坐标、参考文献与复现附录已整理为 LaTeX 论文，见 [`paper/liquidity_role_anchor_theory.pdf`](paper/liquidity_role_anchor_theory.pdf) 与 [`paper/README.md`](paper/README.md)。论文 72 页、972,344 字节、SHA-256 `70e5d6d0027fcdadc6c734c366d529c1e89b6cf9ebd622adc19775d71271be47`，含第 2 节“经济学基础、理论定位与新命题”与第 12 节“压力状态、深度补偿弹性与 v31–v32 实证”。
+**学术排版版（v2.1.0）：** 全部理论命题、实证表格、执行前沿/阈值曲线/大样本图、经济学文献坐标、参考文献与复现附录已整理为 LaTeX 论文，见 [`paper/liquidity_role_anchor_theory.pdf`](paper/liquidity_role_anchor_theory.pdf) 与 [`paper/README.md`](paper/README.md)。论文 70 页、969,893 字节、SHA-256 `9f3fd2ff977172fdf614a8278ca0444f5a4a5d21a7775fe726654cbb4468685d`，含第 2 节“经济学基础、理论定位与新命题”与第 11 节“压力状态、深度补偿弹性与 v31–v32 实证”；第 11 节全部表格与图形数据由 `paper/build_tables.py` 从公开 JSON 自动生成。
 
 ## 核心命题
 
@@ -113,7 +113,7 @@ v1.5 把样本扩到 2019–2026 日线面板与 107 日分钟桥接。8 年收�
 
 | 顺序 | 文件 | 用途 |
 |---|---|---|
-| 0 | [LaTeX 学术版 PDF](paper/liquidity_role_anchor_theory.pdf) · [论文源码与构建说明](paper/README.md) | 一册读完命题 1–23、经济学文献坐标、压力状态与 v31–v32 实证、46 条参考文献与复现附录（72 页，对应 v2.1.0 理论内容） |
+| 0 | [LaTeX 学术版 PDF](paper/liquidity_role_anchor_theory.pdf) · [论文源码与构建说明](paper/README.md) | 一册读完命题 1–23、经济学文献坐标、压力状态与 v31–v32 实证、46 条参考文献与复现附录（70 页，对应 v2.1.0 理论内容；第 11 节表图由公开 JSON 自动生成） |
 | 1 | [理论精要 v2.1](theory/理论精要_v2.1_20261220.md) · [理论 v2.1 主稿](theory/流动性角色与锚定价差理论_v2.1_20261220.md) | 一页纸与完整主稿：命题 23、H29、v31/v32 压力状态证据，以及 v2.0/v1.6 全部内容 |
 | 2 | [v31 分钟压力实验](research/v31/README.md) · [v32 八年状态检验](research/v32/README.md) | 首分钟/前 5 分钟卖压与后续修复、延迟买入成本；市场压力对深度折价相对超额的放大 |
 | 3 | [理论精要 v2.0](theory/理论精要_v2.0_20261220.md) · [理论 v2.0 主稿](theory/流动性角色与锚定价差理论_v2.0_20261220.md) | 经济学文献坐标、三层结构、命题 21–22、H25–H28（历史版本） |
@@ -190,7 +190,7 @@ python build_tables.py
 latexmk -xelatex -interaction=nonstopmode -halt-on-error main.tex
 ```
 
-`build_tables.py` 仅使用 Python 标准库，读取 `research/` 下 14 个公开 JSON，生成 37 张表、4 个绘图数据文件与 `paper/generated/manifest.json`。需要 TeX Live 2026（含 `ctex`、`pgfplots`、`booktabs`、`tcolorbox`、`hyperref` 等宏包）与 XeLaTeX；详细说明见 `paper/README.md`。
+`build_tables.py` 仅使用 Python 标准库，读取 `research/` 下 16 个公开 JSON，生成 39 张表、5 个绘图数据文件与 `paper/generated/manifest.json`。需要 TeX Live 2026（含 `ctex`、`pgfplots`、`booktabs`、`tcolorbox`、`hyperref` 等宏包）与 XeLaTeX；详细说明见 `paper/README.md`。
 
 原始分钟、tick 面板与完整审计日志不随仓库公开；缺 `CB_AUDIT_PATH` 时 `theory_v1_tests.py` 自动回退到仓库自带的 6 笔脱敏成交样本 `research/v24/live_auction_fills_sanitized.jsonl`。脚本只读数据，不修改生产 `main.py`，不连接实盘账户。
 
@@ -209,7 +209,7 @@ latexmk -xelatex -interaction=nonstopmode -halt-on-error main.tex
 | v1.4.1 | 学术排版版：LaTeX 论文与可编译 PDF，整合命题 1–16、26 张自动生成表、3 幅图、18 条参考文献、完整复现附录；不新增实证结论（`paper/` 与 `build_tables.py`） |
 | v1.5.0 | 大样本扩展版：2019–2026 日线面板（558 只、423,983 券日、1,932 交易日）与 107 日分钟桥接；命题 17–18、H16–H20；`research/v29`、`lab/large_sample_v29.py`；论文新增第 8 节、5 张表与 1 幅图；不修改生产参数 |
 | v1.6.0 | 生产口径复算与退出几何版：昨收 90–250 元过滤八年复算（`research/v30`）、权重 × RRST 交互、99 日退出几何与首分钟弱势影子规则；命题 19–20、H21–H24；论文新增生产口径复算与退出几何章节（v1.6 时为 65 页）；不修改生产参数 |
-| v2.1.0 | 压力状态与深度补偿弹性版：命题 23（\(R_\tau=\theta(S)A\)，资本稀缺与深度补偿弹性）、H29；v31 99 日分钟卖压实验（首分钟卖压无效、延迟买入配对差 \(-0.4651\) 个百分点，\(t=-5.24\)）与 v32 八年日线状态检验（压力每升 1 SD，纯深度与基础相对超额分别增加 \(0.2086\)、\(0.2163\) 个百分点，\(t=3.73\)、\(3.42\)）；论文第 12 节，72 页 / 972,344 字节 / SHA-256 `70e5d6d0027fcdadc6c734c366d529c1e89b6cf9ebd622adc19775d71271be47`；探索性证据，不修改生产参数 |
+| v2.1.0 | 压力状态与深度补偿弹性版：命题 23（\(R_\tau=\theta(S)A\)，资本稀缺与深度补偿弹性）、H29；v31 99 日分钟卖压实验（首分钟卖压无效、延迟买入配对差 \(-0.4651\) 个百分点，\(t=-5.24\)）与 v32 八年日线状态检验（压力每升 1 SD，纯深度与基础相对超额分别增加 \(0.2086\)、\(0.2163\) 个百分点，\(t=3.73\)、\(3.42\)）；论文第 11 节、表 11.1–11.2 与图 11.1 自动生成，70 页 / 969,893 字节 / SHA-256 `9f3fd2ff977172fdf614a8278ca0444f5a4a5d21a7775fe726654cbb4468685d`；探索性证据，不修改生产参数 |
 | v2.0.0 | 经济学基础与价格压力版：文献坐标、三层结构、命题 21（锚定价差信息—流动性分解）、命题 22（开盘价格压力库存补偿模型）、H25–H28；论文第 2 节、27 条新增参考文献，69 页 / 942,663 字节 / SHA-256 `f60c341964c55f2326318d6a0ac4fe94c09a4d080665ba147f143933fcdc084e`；不新增确认性实证，不修改生产参数 |
 
 ## 迭代机制

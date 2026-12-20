@@ -1,11 +1,11 @@
 # 学术排版版：流动性角色与锚定价差理论
 
-本目录是 `liquidity-role-anchor-theory` 公开仓库的 LaTeX 学术论文版本，文献版本为 **学术版 v2.1.0**，理论内容对应 **v2.1.0**。论文把 v1.0–v2.1 的全部命题、数据表、实验与复现说明按学术论文结构统一编排，新增第 12 节“压力状态、深度补偿弹性与 v31–v32 实证”、命题 23 与 H29；**不改变任何生产参数**。
+本目录是 `liquidity-role-anchor-theory` 公开仓库的 LaTeX 学术论文版本，文献版本为 **学术版 v2.1.0**，理论内容对应 **v2.1.0**。论文把 v1.0–v2.1 的全部命题、数据表、实验与复现说明按学术论文结构统一编排，新增第 11 节“压力状态、深度补偿弹性与 v31–v32 实证”、命题 23 与 H29；**不改变任何生产参数**。
 
-- 最终 PDF：[`liquidity_role_anchor_theory.pdf`](liquidity_role_anchor_theory.pdf)（A4，72 页，972,344 字节；SHA-256 `70e5d6d0027fcdadc6c734c366d529c1e89b6cf9ebd622adc19775d71271be47`）
+- 最终 PDF：[`liquidity_role_anchor_theory.pdf`](liquidity_role_anchor_theory.pdf)（A4，70 页，969,893 字节；SHA-256 `9f3fd2ff977172fdf614a8278ca0444f5a4a5d21a7775fe726654cbb4468685d`）
 - 主源文件：[`main.tex`](main.tex)（XeLaTeX，`ctexart`，Fandol 中文字体）
 - 表格生成器：[`build_tables.py`](build_tables.py)（仅 Python 标准库）
-- 自动生成目录：[`generated/`](generated/)（37 张表、4 个绘图数据文件与 `manifest.json`）
+- 自动生成目录：[`generated/`](generated/)（39 张表、5 个绘图数据文件与 `manifest.json`）
 - 章节源文件：[`sections/`](sections/)
 
 ## 论文结构
@@ -43,14 +43,14 @@ latexmk -xelatex -interaction=nonstopmode -halt-on-error main.tex
 
 说明：
 
-1. `python build_tables.py` 读取 `../research` 下的 14 个公开 JSON，确定性输出 `generated/` 中的 37 张 `.tex` 表、4 个 `.dat` 绘图文件与 `manifest.json`（输出 41 个数据/表格对象 + manifest；仅使用相对路径，不写入仓库外文件）。
+1. `python build_tables.py` 读取 `../research` 下的 16 个公开 JSON，确定性输出 `generated/` 中的 39 张 `.tex` 表、5 个 `.dat` 绘图文件与 `manifest.json`（输出 44 个数据/表格对象 + manifest；仅使用相对路径，不写入仓库外文件）。
 2. `latexmk -xelatex` 会编译 `main.tex` 并生成 `main.pdf`。仓库交付的最终 PDF 为复制后的 `liquidity_role_anchor_theory.pdf`；不要把 `.aux`、`.log`、`.xdv` 等中间文件提交到仓库（见 `.gitignore`）。
 3. 只重建表格与校验哈希时，不需要原始分钟/tick 行情；只有重跑 `lab/threshold_curves.py`、`lab/pressure_state_v31.py`、`lab/state_dependence_v32.py`、`lab/large_sample_v29.py`、`lab/large_sample_v30.py`、`lab/exit_geometry_v30.py` 或 `desk/theory_v1_*.py` 才需要设置 `CB_DAILY_DIR`、`CB_MIN_PATH`、`CB_TICK_PATH`、`CB_AUDIT_PATH`。原始数据不随仓库公开。
 4. `scripts/validate_repo.py` 会检查本目录必需文件、`manifest.json` 的输入/输出 SHA-256、PDF 存在性与 LaTeX 引用闭包。
 
 ## 数据与证据口径
 
-论文的实证数字全部来自 `research/v22`–`v32` 公开 JSON；`build_tables.py` 读取 `research` 下 14 个公开派生文件，第 12 节的表 12.1 直接取自 `research/v32/state_dependence_v32.json`；不访问原始行情，不读取本机路径或账户信息。主要口径在论文第 5.3 节、第 9.1 节与第 10.1 节区分：
+论文的实证数字全部来自 `research/v22`–`v32` 公开 JSON；`build_tables.py` 读取 `research` 下 16 个公开派生文件，第 11 节的表 11.1、表 11.2 与图 11.1 由同一生成器从 `research/v31/pressure_state_v31.json` 与 `research/v32/state_dependence_v32.json` 生成；不访问原始行情，不读取本机路径或账户信息。主要口径在论文第 5.3 节、第 9.1 节与第 10.1 节区分：
 
 - 99 日分钟样本：2026-07-15 至 2026-12-08，99 个交易日（97 个有成交交易日）、476 笔；分钟触价是回测代理。
 - 4 日 tick 样本：2026-12-07 至 2026-12-10，66 个低开候选；3 秒快照，忽略排队与部分成交。
@@ -65,7 +65,7 @@ latexmk -xelatex -interaction=nonstopmode -halt-on-error main.tex
 
 ## 可复现哈希
 
-`generated/manifest.json` 记录生成器、14 个输入 JSON 的 `sources_sha256` 与 41 个输出文件的 `outputs_sha256`。核验方式：
+`generated/manifest.json` 记录生成器、16 个输入 JSON 的 `sources_sha256` 与 44 个输出文件的 `outputs_sha256`。核验方式：
 
 ```bash
 cd paper
