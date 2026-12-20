@@ -1,0 +1,76 @@
+\section{库存补偿与状态依赖}
+
+\subsection{开盘价格压力的库存补偿模型}
+
+命题 \ref{prop:anchor} 说明低开不等于低估，但没有解释为什么开盘折价会存在，也没有说明修复收益归谁所有。本节把开盘集合竞价视作中介吸收净卖压的库存出清过程。该建模方式延续格罗斯曼和米勒、施莱弗和维什尼、达菲以及亨德肖特和门克维尔德的价格压力与慢速资本传统\citep{grossmanmiller1988,shleifer1997,duffie2010,hendershott2014}，但把分析限定在开盘至退出的局部窗口内，不试图刻画跨日均衡。
+
+考虑一个代表性风险厌恶中介。开盘时，她面对净卖出压力 \(Q>0\)，并以价格 \(\Po\) 吸收库存；单位库存补偿系数为 \(\lambda>0\)。到退出时点 \(\tau\)，随着订单流消化、资本到达或接续买盘出现，单位补偿系数降为 \(\lambda_\tau\in[0,\lambda]\)。为简化，设价格为线性库存出清形式：
+\begin{equation}
+\Po=V-\lambda Q,\qquad
+\Pt=V-\lambda_\tau Q,\qquad \Po>0. \label{eq:inventory}
+\end{equation}
+
+\begin{proposition}[开盘折价的库存补偿]\label{prop:inventory}
+在式 \eqref{eq:inventory} 下，开盘至退出的价格收益为
+\begin{equation}
+\Rtau=\frac{\Pt}{\Po}-1
+=\frac{(\lambda-\lambda_\tau)Q}{V-\lambda Q}. \label{eq:inventory-return}
+\end{equation}
+只要 \(\Po>0\)，比较静态为
+\begin{equation}
+\frac{\partial \Rtau}{\partial Q}
+=\frac{(\lambda-\lambda_\tau)V}{(V-\lambda Q)^2}\ge0,\qquad
+\frac{\partial \Rtau}{\partial \lambda}
+=\frac{Q(V-\lambda_\tau Q)}{(V-\lambda Q)^2}\ge0,\qquad
+\frac{\partial \Rtau}{\partial \lambda_\tau}
+=-\frac{Q}{V-\lambda Q}\le0. \label{eq:inventory-cs}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+将式 \eqref{eq:inventory} 代入 \((\Pt-\Po)/\Po\)，得 \((\lambda-\lambda_\tau)Q/\Po\)，即式 \eqref{eq:inventory-return}。对 \(Q,\lambda,\lambda_\tau\) 分别求导并利用 \(0\le\lambda_\tau\le\lambda\) 与 \(\Po>0\)，即得式 \eqref{eq:inventory-cs}。
+\end{proof}
+
+命题 \ref{prop:inventory} 给出三个直观但容易被混同的结论。第一，修复收益来自补偿楔子的收窄 \(\lambda-\lambda_\tau\)，而不是来自开盘价低于某个绝对水平；若 \(\lambda_\tau=\lambda\)，无论低开多深，预期修复都为零。第二，修复随净卖压 \(Q\) 上升，但这一比较静态以中介仍能吸收全部卖压、价格保持线性为前提；当 \(Q\) 超过中介的库存或资本上限时，价格可能跌入非线性的流动性螺旋，而不是按线性关系修复。第三，开盘端补偿 \(\lambda\) 越高的状态，修复空间越大；退出端补偿 \(\lambda_\tau\) 上升得越快，收益被竞争耗散得越快。
+
+把命题 \ref{prop:inventory} 与锚定价差分解并置，还可以看清基本面修正的作用。若隔夜基本面价值下修 \(u<0\)，则即使 \(\lambda>\lambda_\tau\)，价格路径收益 \(\Rtau\) 仍可能为负：库存补偿的修复项被基本面下修抵消。此时原始低开 \(A\) 可能很大，但 \(d=A+(1+A)u\) 未必为正。库存模型解释的是“流动性折价为何存在、为何修复”，而不是“任何低开都会修复”。
+
+\subsection{资本稀缺与深度补偿弹性}
+
+命题 \ref{prop:inventory} 的比较静态仍把状态 \(S\) 隐藏在参数中。为了得到可检验的截面含义，令 \(S\) 表示中介资本稀缺程度或市场压力状态，并令 \(\lambda=\lambda(S)\)、\(\lambda_\tau=\lambda_\tau(S)\)。在局部令 \(\Ppc=V\)，即昨收尚未反映当日的流动性冲击，于是锚定价差 \(A=\Ppc/\Po-1=V/\Po-1=\lambda(S)Q/(V-\lambda(S)Q)\)。定义深度补偿弹性
+\begin{equation}
+\theta(S):=1-\frac{\lambda_\tau(S)}{\lambda(S)}\in[0,1]. \label{eq:theta}
+\end{equation}
+
+\begin{proposition}[状态依赖的深度补偿弹性]\label{prop:state}
+在 \(\Ppc=V\) 的局部，\(\Rtau=\theta(S)A\)，从而
+\begin{equation}
+\frac{\partial \Rtau}{\partial A}=\theta(S),\qquad
+\frac{\partial^2 \Rtau}{\partial A\,\partial S}=\theta'(S). \label{eq:state}
+\end{equation}
+设 \(T\) 为深度折价组，\(B\) 为候选带；若 \(\bar A_T(S)>\bar A_B(S)\)，则深度组相对候选带的收益差为
+\begin{equation}
+\mathbb{E}[\Rtau\mid A\in T,S]-\mathbb{E}[\Rtau\mid A\in B,S]
+=\theta(S)\left[\bar A_T(S)-\bar A_B(S)\right]. \label{eq:spread}
+\end{equation}
+当且仅当 \(\theta'(S)>0\) 时，压力上升放大深度组的相对选择溢价。候选带自身的平均收益为 \(\theta(S)\bar A_B(S)\)，其随 \(S\) 的变化等于 \(\theta'(S)\bar A_B(S)+\theta(S)\bar A_B'(S)\)，符号不确定。
+\end{proposition}
+
+\begin{proof}
+由 \(A=\lambda Q/(V-\lambda Q)\) 与式 \eqref{eq:inventory-return}，得 \(\Rtau=(\lambda-\lambda_\tau)Q/(V-\lambda Q)=\theta A\)。对 \(A\) 求偏导得 \(\theta\)，再对 \(S\) 求混合偏导得 \(\theta'(S)\)。式 \eqref{eq:spread} 由条件期望的线性性得到；候选带平均收益对 \(S\) 求全导数即得最后结论。
+\end{proof}
+
+命题 \ref{prop:state} 的关键不是 \(\theta'(S)\) 的符号本身，而是它背后的经济条件。由 \(\theta=1-\lambda_\tau/\lambda\) 可得
+\begin{equation}
+\theta'(S)=\frac{\lambda_\tau\lambda'-\lambda\lambda_\tau'}{\lambda^2}
+=\frac{\lambda_\tau}{\lambda}\left(\frac{\lambda'}{\lambda}-\frac{\lambda_\tau'}{\lambda_\tau}\right). \label{eq:theta-prime}
+\end{equation}
+若退出端补偿对资本稀缺的敏感度低于开盘端（\(\lambda_\tau'/\lambda_\tau<\lambda'/\lambda\)），则 \(\theta'(S)>0\)：压力越紧，开盘端要求的补偿上升得越快，而退出端补偿因资本到达或买盘接续而下降得较慢，深度折价的相对选择溢价被放大。若两端同比例变化（\(\lambda_\tau'/\lambda_\tau=\lambda'/\lambda\)），则 \(\theta\) 不随压力变化，压力只改变水平而不改变斜率。若退出端补偿对压力更敏感，则 \(\theta'(S)<0\)，相对溢价反而收窄。
+
+这一区分具有直接的实证含义。注意力或情绪解释通常预测压力状态下整个低开券池的平均收益上升；库存补偿模型则允许一种更弱、也更符合套利限制的预测：压力上升扩大深度折价 top5 相对候选带等权的超额收益（斜率），但不必然提高候选带自身的平均收益（水平）。候选带平均收益可以同时受开盘端补偿上升与基准折价分布变化的影响，其净效应可正可负。后文表 \ref{tab:stress} 将显示，本样本中斜率显著上升，而候选带平均水平略降。这一“斜率上升、水平不升”的组合，正是命题 \ref{prop:state} 区别于简单情绪解释的地方。
+
+命题 \ref{prop:state} 还包含一个统计含义。若库存补偿主要出现在深度低开的尾部（例如中介库存约束在高 \(Q\) 处才绑定），则 \(\Rtau\) 对 \(A\) 的关系在候选带内部可能接近平坦，只在极端分位变陡。此时全样本线性秩相关可以很小，甚至不显著，但 top-k 条件均值仍可为正。把“秩相关不显著”直接解释为“经济上没有补偿”，会忽略尾部选择；反之，把“top-k 收益为正”直接解释为“全截面存在可预测性”，也会高估策略的宽度。正确的问题不是“平均 IC 是否显著”，而是“补偿集中在分布的哪一段、谁能成交、成交后是否越过执行门槛”。后文对尾部选择与线性排序分离的讨论，正是建立在这一统计含义上。
+
+\subsection{可检验含义}
+
+把上述命题合并，可以得到五条可检验含义。P1（锚定价差分解）：在控制隔夜基本面修正 \(u\) 后，锚定价差 \(A\) 应对退出收益有正向贡献；原始低开幅度本身不应在缺少 \(u\) 与 \(\eta\) 的代理时被直接解释为错价。受限于 \(V\) 不可观测，本文只能间接讨论 P1，不能给出结构估计。P2（可执行前沿）：若折价限价单的成交条件收益未超过 \(\mu/p(q)\)，则折价限价单劣于按开盘价成交；这可直接用阈值曲线检验。P3（库存补偿）：净卖压 \(Q\) 与开盘端补偿 \(\lambda\) 越高，修复收益越大；本文用首分钟卖压与成交额作为公开行情代理，检验其解释力，但代理质量有限。P4（状态依赖）：压力指数上升应放大深度折价相对候选带的超额收益（斜率），而不必然抬升候选带平均收益（水平）。P5（流动性角色与窗口）：开盘价公布后再入场会损失窗口收益并承担执行楔子；修复应集中在开盘后的短窗口，延迟入场和延后退出应降低收益。后文将依次报告与 P2、P4、P5 直接相关的证据，并说明 P1、P3 的检验边界。

@@ -18,6 +18,8 @@
 
 **学术排版版（v2.1.0）：** 全部理论命题、实证表格、执行前沿/阈值曲线/大样本图、经济学文献坐标、参考文献与复现附录已整理为 LaTeX 论文，见 [`paper/liquidity_role_anchor_theory.pdf`](paper/liquidity_role_anchor_theory.pdf) 与 [`paper/README.md`](paper/README.md)。论文 70 页、969,893 字节、SHA-256 `9f3fd2ff977172fdf614a8278ca0444f5a4a5d21a7775fe726654cbb4468685d`，含第 2 节“经济学基础、理论定位与新命题”与第 11 节“压力状态、深度补偿弹性与 v31–v32 实证”；第 11 节全部表格与图形数据由 `paper/build_tables.py` 从公开 JSON 自动生成。
 
+**投稿版论文（2026-12-20）：** 在上述长稿之外，另成一版可独立投稿的 24 页论文《流动性角色、库存补偿与开盘锚定价差：中国可转债集合竞价的可执行边界》，见 [`submission/liquidity_role_anchor_theory_article.pdf`](submission/liquidity_role_anchor_theory_article.pdf) 与 [`submission/README.md`](submission/README.md)。该稿不是长稿压缩，而是按“核心问题—文献定位—制度事实—理论模型—可检验含义—证据—边界”重写：只保留 6 个相互咬合的命题（可执行收益恒等式、锚定价差分解、保本成交门槛、信息时点约束、库存补偿、状态依赖深度弹性），42 条已核实参考文献，5 张表与 1 幅图；将价格路径收益与实盘执行楔子明确分开，四笔实盘低开订单平均 0.581% 的不利楔子与 99 日笔均 0.6263% 的路径净收益并置。PDF 24 页、544,384 字节、SHA-256 `DC0F1DC79F5842DDE5107867C987EE7B4BA8EB09AC4A7D23AD6E08DDE2D39882`。
+
 ## 核心命题
 
 账户净收益恒等式：
@@ -113,7 +115,8 @@ v1.5 把样本扩到 2019–2026 日线面板与 107 日分钟桥接。8 年收�
 
 | 顺序 | 文件 | 用途 |
 |---|---|---|
-| 0 | [LaTeX 学术版 PDF](paper/liquidity_role_anchor_theory.pdf) · [论文源码与构建说明](paper/README.md) | 一册读完命题 1–23、经济学文献坐标、压力状态与 v31–v32 实证、46 条参考文献与复现附录（70 页，对应 v2.1.0 理论内容；第 11 节表图由公开 JSON 自动生成） |
+| 0 | [投稿版论文 PDF](submission/liquidity_role_anchor_theory_article.pdf) · [投稿版说明](submission/README.md) | 独立投稿稿（24 页）：6 个命题、42 条文献、5 表 1 图；聚焦可执行边界、库存补偿与“斜率上升、水平不升” |
+| 1 | [LaTeX 学术版 PDF](paper/liquidity_role_anchor_theory.pdf) · [论文源码与构建说明](paper/README.md) | 一册读完命题 1–23、经济学文献坐标、压力状态与 v31–v32 实证、46 条参考文献与复现附录（70 页，对应 v2.1.0 理论内容；第 11 节表图由公开 JSON 自动生成） |
 | 1 | [理论精要 v2.1](theory/理论精要_v2.1_20261220.md) · [理论 v2.1 主稿](theory/流动性角色与锚定价差理论_v2.1_20261220.md) | 一页纸与完整主稿：命题 23、H29、v31/v32 压力状态证据，以及 v2.0/v1.6 全部内容 |
 | 2 | [v31 分钟压力实验](research/v31/README.md) · [v32 八年状态检验](research/v32/README.md) | 首分钟/前 5 分钟卖压与后续修复、延迟买入成本；市场压力对深度折价相对超额的放大 |
 | 3 | [理论精要 v2.0](theory/理论精要_v2.0_20261220.md) · [理论 v2.0 主稿](theory/流动性角色与锚定价差理论_v2.0_20261220.md) | 经济学文献坐标、三层结构、命题 21–22、H25–H28（历史版本） |

@@ -88,6 +88,15 @@ REQUIRED = [
     'paper/sections/08_discussion.tex',
     'paper/sections/09_conclusion.tex', 'paper/sections/references.tex',
     'paper/sections/appendix.tex',
+    'submission/README.md', 'submission/main.tex', 'submission/build_tables.py',
+    'submission/liquidity_role_anchor_theory_article.pdf',
+    'submission/generated/manifest.json',
+    'submission/sections/00_front.tex', 'submission/sections/01_intro.tex',
+    'submission/sections/02_literature.tex', 'submission/sections/03_theory.tex',
+    'submission/sections/04_model.tex', 'submission/sections/05_data.tex',
+    'submission/sections/06_evidence.tex', 'submission/sections/07_discussion.tex',
+    'submission/sections/08_conclusion.tex', 'submission/sections/09_english.tex',
+    'submission/sections/references.tex', 'submission/sections/appendix.tex',
 ]
 
 TEXT_EXT = {'.md', '.txt', '.json', '.jsonl', '.py', '.cff', '.yml', '.yaml',
