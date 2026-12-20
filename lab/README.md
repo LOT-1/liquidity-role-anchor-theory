@@ -48,4 +48,16 @@ python lab/large_sample_v30.py
 python lab/exit_geometry_v30.py
 ```
 
-全部脚本的合成/实测参数边界见各自输出 JSON 与 `research/v27`、`research/v28`、`research/v29`、`research/v30` 说明；均不构成投资建议，也不修改生产参数。
+## `pressure_state_v31.py` 与 `state_dependence_v32.py`
+
+- `pressure_state_v31.py`：读取 `CB_MIN_PATH`，重建 99 日、476 笔 10:30 基线 top5，检验首分钟/前 5 分钟卖压对 09:31 后收益的预测、延迟 5 分钟买入代价、市场压力交互与首分钟收益分组；写出 `research/v31/pressure_state_v31.json`。
+- `state_dependence_v32.py`：读取 `CB_DAILY_DIR`，构造开盘可见压力指数（负跳空广度、市场平均跳空、前 5 日市场收益、前 20 日市场波动，扩展窗口至少 60 日），检验压力对基础/纯深度低开相对候选带等权超额、rank IC 与年度稳健性的影响；写出 `research/v32/state_dependence_v32.json`。
+
+```bash
+export CB_DAILY_DIR=/path/to/data_cb2
+export CB_MIN_PATH=/path/to/cb_min_all.parquet
+python lab/pressure_state_v31.py
+python lab/state_dependence_v32.py
+```
+
+全部脚本的合成/实测参数边界见各自输出 JSON 与 `research/v27`、`research/v28`、`research/v29`、`research/v30`、`research/v31`、`research/v32` 说明；均不构成投资建议，也不修改生产参数。

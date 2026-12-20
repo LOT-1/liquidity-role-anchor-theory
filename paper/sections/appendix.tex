@@ -104,7 +104,7 @@ p_Bw_{F,B}-p_Aw_{F,A}
 
 \subsection{复现索引与构建命令}
 
-论文中的全部 26 张表由 \texttt{paper/build\_tables.py} 从 10 个公开 JSON 生成，生成器的输入、输出及 SHA-256 均记录在 \texttt{paper/generated/manifest.json}。生成器只使用 Python 标准库，不读取原始行情文件，也不写入仓库外的任何路径。标准构建流程如下（在仓库根目录执行）：
+论文中的自动表格由 \texttt{paper/build\_tables.py} 从 14 个公开 JSON 生成，生成器的输入、输出及 SHA-256 均记录在 \texttt{paper/generated/manifest.json}（37 个 \texttt{.tex} 表文件、4 个 \texttt{.dat} 绘图数据文件）；第 \ref{sec:statedep} 节的表 \ref{tab:v32-state} 直接取自 \texttt{research/v32/state\_dependence\_v32.json}。生成器只使用 Python 标准库，不读取原始行情文件，也不写入仓库外的任何路径。标准构建流程如下（在仓库根目录执行）：
 
 \begin{verbatim}
 cd paper
@@ -123,7 +123,9 @@ latexmk -xelatex -interaction=nonstopmode -halt-on-error main.tex
 \toprule
 脚本或文件 & 输入 & 输出与说明 \\
 \midrule
-\texttt{paper/build\_tables.py} & \texttt{research/} 下 10 个公开 JSON & \texttt{paper/generated/} 的 26 张表、3 个 \texttt{.dat} 与 \texttt{manifest.json}；仅标准库 \\
+\texttt{paper/build\_tables.py} & \texttt{research/} 下 14 个公开 JSON & \texttt{paper/generated/} 的 37 个 \texttt{.tex} 表、4 个 \texttt{.dat} 与 \texttt{manifest.json}；仅标准库 \\
+\texttt{lab/pressure\_state\_v31.py} & \texttt{CB\_MIN\_PATH} 分钟面板 & \texttt{research/v31/pressure\_state\_v31.json}；99 日卖压、后续修复与压力状态 \\
+\texttt{lab/state\_dependence\_v32.py} & \texttt{CB\_DAILY\_DIR} 日线目录 & \texttt{research/v32/state\_dependence\_v32.json}；八年压力状态与深度折价弹性 \\
 \texttt{lab/frontier\_lab.py} & 无行情文件（内部合成参数固定） & \texttt{research/v27/simulation\_lab.json}；四类机制各 20 万路径 \\
 \texttt{lab/threshold\_curves.py} & \texttt{CB\_MIN\_PATH} 分钟面板 & \texttt{research/v28/threshold\_curves.json}；阈值曲线、bootstrap、分半与分层 \\
 \texttt{desk/theory\_v1\_tests.py} & 分钟、tick 与审计路径（缺省回退脱敏样本） & \texttt{research/v24/theory\_extensions.json} \\
@@ -135,4 +137,4 @@ latexmk -xelatex -interaction=nonstopmode -halt-on-error main.tex
 \end{tabularx}
 \end{table}
 
-校验与版本信息：仓库根目录的 \texttt{VERSION} 为 \texttt{1.4.1}，对应理论版本 v1.4.0 的学术排版版；\texttt{paper/generated/manifest.json} 中的 \texttt{sources\_sha256} 与 \texttt{outputs\_sha256} 用于确认表格与源 JSON 未被手改。论文 PDF 不内嵌原始行情或可执行账户信息，所有实证数字均可在正文引用表与公开 JSON 之间逐项对应。
+校验与版本信息：仓库根目录的 \texttt{VERSION} 为 \texttt{2.1.0}，对应理论版本 v2.1.0 的学术排版版；\texttt{paper/generated/manifest.json} 中的 \texttt{sources\_sha256} 与 \texttt{outputs\_sha256} 用于确认自动表格与源 JSON 未被手改。论文 PDF 不内嵌原始行情或可执行账户信息，所有实证数字均可在正文引用表与公开 JSON 之间逐项对应。

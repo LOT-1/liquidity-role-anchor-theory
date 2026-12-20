@@ -11,6 +11,10 @@
 | `v26/` | v1.2 / v1.2.1 | H9–H12 样本内复核、限价路径选择分解、执行前沿边界解、容量时间窗、4 日 tick 对照；v1.2.1 成本、成交规则、分位、分半与三日 tick 前收校验 | A/B（99 日可复算；路径与 tick 为探索性） |
 | `v27/` | v1.3 | 命题 14 的 v1.2 数值会计重写与固定种子合成实验台；不含新真实市场样本 | C（分析推导与合成演示） |
 | `v28/` | v1.4 | 99 日 top5 阈值曲线实测、2000 次日聚类 bootstrap、分半/跳空分位/top3-5-10/成本敏感性、命题 16 分解与 H15 方向迁移 | B/C（同源分钟样本的探索性证据；H15 退化一致） |
+| `v29/` | v1.5 | 2019–2026 可转债日线大样本（558 只、423,983 券日）、107 日分钟桥接、IC/FM、topN 与妙想 MCP 交叉核验 | B（探索性长样本，收盘代理） |
+| `v30/` | v1.6 | 生产昨收口径八年复算、2,000 次安慰剂、权重 × RRST 交互、99 日退出几何与 40 日预注册 | B（探索性；预注册自 2026-12-21 起） |
+| `v31/` | v2.1 | 99 日分钟压力实验：首分钟/前 5 分钟卖压与 09:31 后修复、延迟 5 分钟买入、压力状态交互与首分钟收益分组 | B（97 日单一半年探索性） |
+| `v32/` | v2.1 | 八年日线压力状态检验：压力指数、五分位、Newey–West 斜率、中位高低组、分项纯深度超额与年度稳健性 | B（1,808 交易日探索性，收盘代理） |
 
 ## 证据等级
 
@@ -20,7 +24,7 @@
 
 ## 复现与数据
 
-原始分钟、tick 面板与实盘日志不进入仓库。设置 `CB_MIN_PATH`、`CB_TICK_PATH`、`CB_AUDIT_PATH` 后运行：
+原始分钟、tick 面板与实盘日志不进入仓库。设置 `CB_MIN_PATH`、`CB_DAILY_DIR`、`CB_TICK_PATH`、`CB_AUDIT_PATH` 后运行：
 
 ```bash
 python desk/theory_v1_tests.py
@@ -29,6 +33,10 @@ python desk/theory_v1_2_tests.py
 python desk/theory_v1_2_robustness.py
 python lab/frontier_lab.py
 python lab/threshold_curves.py
+python lab/large_sample_v30.py
+python lab/exit_geometry_v30.py
+python lab/pressure_state_v31.py
+python lab/state_dependence_v32.py
 ```
 
 `v24/live_auction_fills_sanitized.jsonl` 只保留 `t`、`symbol`、`fill_px`、`fill_vol` 四个字段，供缺少本机日志时回退。v22/v23 的脚本与 JSON 保留了原策略库口径；其中依赖本机路径的脚本已改为环境变量。若缺少原始数据，脚本会报错而不是伪造输出。

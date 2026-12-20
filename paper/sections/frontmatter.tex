@@ -27,7 +27,7 @@ Large-Sample Tests, Exit Geometry, and Price Pressure\par}
 \begin{tcolorbox}[enhanced,width=0.93\linewidth,center,boxrule=0.5pt,colframe=rulegray,colback=boxback,arc=2pt,left=12pt,right=12pt,top=10pt,bottom=10pt]
 \small
 \begin{tabularx}{\linewidth}{@{}>{\bfseries\color{accent}}l@{\hspace{1.2em}}X@{}}
-文献版本 & 学术版 v2.0.0（理论内容对应 v2.0.0）\\
+文献版本 & 学术版 v2.1.0（理论内容对应 v2.1.0）\\
 日期 & 2026 年 12 月 20 日\\
 作者 & LOT-1\\
 许可 & 文档 CC BY 4.0；代码 MIT\\
@@ -37,10 +37,9 @@ Large-Sample Tests, Exit Geometry, and Price Pressure\par}
 
 \vspace{0.7cm}
 
-{\footnotesize\color{muted} 本版包含 2019--2026 生产口径日线大样本、107 日分钟桥接（第 \ref{sec:largesample} 节），\\[1pt]
-权重 $\times$ RRST 交互、99 日退出几何与首分钟弱势退出影子检验（第 \ref{sec:exitgeometry} 节），\\[1pt]
-以及经济学文献坐标、锚定价差分解与开盘价格压力模型（第 \ref{sec:economics} 节）；\\[1pt]
-不改变生产参数，也不替代 H13/H14 的预注册确认性检验。\par}
+{\footnotesize\color{muted} 本版新增压力状态、深度补偿弹性与 v31--v32 实证（第 \ref{sec:statedep} 节）；\\[1pt]
+保留生产口径日线大样本、分钟桥接、退出几何、经济学基础与命题 21--23；\\[1pt]
+不改变生产参数，也不替代预注册确认性检验。\par}
 
 \end{titlepage}
 
@@ -62,14 +61,16 @@ v1.5 将样本扩展到 2019--2026 年 558 只可转债、423,983 个券日和 1
 
 v1.6 对生产口径复核并建立退出几何。第一，v29 日线脚本按开盘价过滤，而生产 \texttt{\_universe} 按昨收过滤；改用生产口径昨收 \(90\)--\(250\) 元重算 2019--2026 后，基础复合分 top5 毛收益 \(0.2618\%\)、净 \(0.1618\%\)/日（\(t=6.15\)，8,765 笔，回撤 \(-48.92\%\)），纯深度低开 top5 毛 \(0.3059\%\)、净 \(0.2059\%\)/日（\(t=7.44\)，8/8 年净正），2,000 次同带随机选 5 只安慰剂均值 \(0.2135\%\)（\(p=0.001\)）。第二，权重候选与 RRST 不兼容：99 日分钟样本中 0.60/0.30/0.10 权重关闭 RRST 时为 \(0.5256\%\)，接入生产 RRST 后降至 \(0.4733\%\)，低于生产 0.40/0.40/0.20 的 \(0.5520\%\)；0.50/0.30/0.20 为 \(0.5535\%\)，配对 \(t=0.04\)。第三，新增命题 19--20：提前退出路径恒等式 \(R_T=R_\tau-\Delta_T\) 与均值/风险调整最优时钟的非同一性。99 日、476 笔实验中，10:30 退出日均净 \(0.5520\%\)（Sharpe 5.96，回撤 \(-3.61\%\)），09:31 退出 \(0.3938\%\)（Sharpe 9.96，回撤 \(-2.09\%\)），0.75\% 止盈 \(0.2838\%\)（Sharpe 12.12，回撤 \(-1.21\%\)），移动止损全部转负；首分钟收益低于 \(-0.5\%\) 即卖时均值 \(0.5543\%\)、回撤 \(-2.02\%\)，但配对 \(t=0.04\)，仅列为影子规则。生产参数不变，2026-12-21 起按预注册进行 40 个交易日影子检验。
 
-v2.0 把理论放回经济学文献坐标，新增第 \ref{sec:economics} 节与命题 21--22。文献坐标覆盖价格作为协调装置与信息载体（Hayek、Schelling、Keynes、Grossman--Stiglitz、Kyle、Glosten--Milgrom）、套利限制与慢速资本（Grossman--Miller、Shleifer--Vishny、De Long 等、Brunnermeier--Pedersen、Duffie、Mitchell 等、Nagel、Hendershott--Menkveld）、注意力与行为解释（Barber--Odean、Bordalo 等、Baker--Wurgler、Lou 等、Yang 等）以及可转债定价与中介摩擦（Merton、Ingersoll、Brennan--Schwartz、Grundy 等、Huang--Xu）。命题 21 把昨收折价 \(A\) 与基本面修正 \(u\) 精确分解为 \(1+d=(1+A)(1+u)\)，说明低开不等于便宜；命题 22 用 \(P_o=V-\lambda Q\) 与 \(P_\tau=V-\lambda_\tau Q\) 给出库存补偿解释，得到 \(R_\tau=(\lambda-\lambda_\tau)Q/(V-\lambda Q)\) 及其比较静态。新增 H25--H28 均未检验；经济层为 C 级分析构造与 B 级间接一致性，不构成因果识别或生产切换依据。
+v2.0 把理论放回经济学文献坐标，新增第 \ref{sec:economics} 节与命题 21--22。文献坐标覆盖价格作为协调装置与信息载体（Hayek、Schelling、Keynes、Grossman--Stiglitz、Kyle、Glosten--Milgrom）、套利限制与慢速资本（Grossman--Miller、Shleifer--Vishny、De Long 等、Brunnermeier--Pedersen、Duffie、Mitchell 等、Nagel、Hendershott--Menkveld）、注意力与行为解释（Barber--Odean、Bordalo 等、Baker--Wurgler、Lou 等、Yang 等）以及可转债定价与中介摩擦（Merton、Ingersoll、Brennan--Schwartz、Grundy 等、Huang--Xu）。命题 21 把昨收折价 \(A\) 与基本面修正 \(u\) 精确分解为 \(1+d=(1+A)(1+u)\)，说明低开不等于便宜；命题 22 用 \(P_o=V-\lambda Q\) 与 \(P_\tau=V-\lambda_\tau Q\) 给出库存补偿解释，得到 \(R_\tau=(\lambda-\lambda_\tau)Q/(V-\lambda Q)\) 及其比较静态。
+
+v2.1 新增第 \ref{sec:statedep} 节、命题 23 与 H29，把库存补偿写成状态依赖的深度弹性。在局部假设 \(P_{pc}=V\) 下，命题 23 给出 \(R_\tau=\theta(S)A\)，其中 \(\theta(S)=1-\lambda_\tau(S)/\lambda(S)\)；若 \(\theta'(S)>0\)，压力状态放大深度折价的相对选择溢价。99 日分钟实验（v31）显示，首分钟负收益不预测 09:31 后收益，前 5 分钟负收益仅有不稳健的弱反转，延迟 5 分钟买入把日均净收益从 \(0.5520\%\) 降至 \(0.0869\%\)（配对 \(t=-5.24\)）。8 年日线状态检验（v32，1,808 个交易日）显示，压力每升 1 个标准差，纯深度低开 top5 相对候选带等权的超额增加 \(0.2086\) 个百分点（Newey--West \(t=3.73\)），基础复合超额增加 \(0.2163\) 个百分点（\(t=3.42\)），深度低开 rank IC 上升 \(0.0402\)（\(t=2.66\)）；候选带等权收益的斜率为 \(-0.0779\)（\(t=-1.46\)），绝对 top5 毛收益的斜率不显著。H26 的分钟代理未获支持，原 H27 的“毛收益与容量同时上升”未获支持并收窄为 H29；H25、H28 仍待检验。全部证据为 B 级探索性，不构成因果识别或生产切换依据。
 
 \vspace{0.6em}
 \noindent\textbf{关键词：} 流动性角色；锚定价差；执行楔子；保本成交门槛；前沿差异分解；窗口归属；尾部选择；退出几何；右尾截断；可转债；集合竞价；执行容量
 
 \vspace{1.0em}
 \begin{tcolorbox}[enhanced,breakable,width=\linewidth,boxrule=0.45pt,colframe=rulegray,colback=boxback,arc=1.5pt,left=10pt,right=10pt,top=7pt,bottom=7pt]
-\small\textbf{阅读约定。} 表中百分比除特别注明外均为百分点数值（例如 \(0.552\) 表示 \(0.552\%\)）；收益均按目标名义本金计，10bp 为双边总成本；\(q=-h\ge 0\) 表示相对开盘价的限价折价。第 \ref{sec:data} 节交代口径，第 \ref{sec:theory} 节给出全部命题，第 \ref{sec:early}--\ref{sec:threshold} 节按证据链展开，第 \ref{sec:largesample} 节报告 v1.5 大样本与分钟桥接，第 \ref{sec:exitgeometry} 节报告 v1.6 生产口径复算、权重交互与退出几何，附录给出推导、完整数据表与复现索引。
+\small\textbf{阅读约定。} 表中百分比除特别注明外均为百分点数值（例如 \(0.552\) 表示 \(0.552\%\)）；收益均按目标名义本金计，10bp 为双边总成本；\(q=-h\ge 0\) 表示相对开盘价的限价折价。第 \ref{sec:data} 节交代口径，第 \ref{sec:theory} 节给出全部命题，第 \ref{sec:early}--\ref{sec:threshold} 节按证据链展开，第 \ref{sec:largesample} 节报告 v1.5 大样本与分钟桥接，第 \ref{sec:exitgeometry} 节报告 v1.6 生产口径复算、权重交互与退出几何，第 \ref{sec:statedep} 节报告 v2.1 的分钟压力实验与八年状态依赖，附录给出推导、完整数据表与复现索引。
 \end{tcolorbox}
 
 \newpage
@@ -90,7 +91,9 @@ Version 1.5 extends the sample to 558 convertible bonds, 423,983 bond-days, and 
 
 Version 1.6 rechecks the eight-year evidence under the production price filter and develops an exit geometry. First, whereas v29 filtered on the opening price, production filters on the previous close; recomputing 2019--2026 with the previous-close filter yields \(0.2618\%\) gross and \(0.1618\%\) net per day for the base composite top5 (\(t=6.15\), 8,765 trades, drawdown \(-48.92\%\)), \(0.3059\%\) gross and \(0.2059\%\) net for pure deep-gap top5 (\(t=7.44\), positive net in 8/8 years), and a 2,000-draw random top5 placebo mean of \(0.2135\%\) (\(p=0.001\)). Second, static weight tilts interact negatively with RRST: in the 99-day sample the 0.60/0.30/0.10 tilt earns \(0.5256\%\) without RRST but falls to \(0.4733\%\) with production RRST, below the production \(0.5520\%\); the 0.50/0.30/0.20 tilt reaches \(0.5535\%\) (paired \(t=0.04\)). Third, Propositions 19--20 add the exit-path identity \(R_T=R_\tau-\Delta_T\) and the non-identity of mean-optimal and risk-adjusted-optimal clocks. Across 476 trades, the 10:30 exit earns \(0.5520\%\) per day (Sharpe 5.96, drawdown \(-3.61\%\)), the 09:31 exit \(0.3938\%\) (Sharpe 9.96, drawdown \(-2.09\%\)), and a 0.75\% take-profit \(0.2838\%\) (Sharpe 12.12, drawdown \(-1.21\%\)); all trailing stops turn negative. Selling after a weak first minute (return below \(-0.5\%\)) gives \(0.5543\%\) with drawdown \(-2.02\%\) but a paired \(t=0.04\), so it remains a shadow rule. Production parameters are unchanged, and a pre-registered 40-trading-day shadow test starts on 2026-12-21.
 
-Version 2.0 situates the theory in the economics of market microstructure, limits to arbitrage, slow-moving capital, attention, and convertible-bond pricing, and adds Section \ref{sec:economics} with Propositions 21--22. Proposition 21 decomposes the previous-close discount \(A\) and the fundamental revision \(u\) through the exact identity \(1+d=(1+A)(1+u)\), showing that a low open is not equivalent to a cheap open. Proposition 22 models the opening price pressure as inventory compensation, \(P_o=V-\lambda Q\) and \(P_\tau=V-\lambda_\tau Q\), yielding \(R_\tau=(\lambda-\lambda_\tau)Q/(V-\lambda Q)\) and its comparative statics. Hypotheses H25--H28 remain untested; the economic layer is a C-grade analytical construction with B-grade indirect consistency, not causal identification or a production switching rule.
+Version 2.0 situates the theory in the economics of market microstructure, limits to arbitrage, slow-moving capital, attention, and convertible-bond pricing, and adds Section \ref{sec:economics} with Propositions 21--22. Proposition 21 decomposes the previous-close discount \(A\) and the fundamental revision \(u\) through the exact identity \(1+d=(1+A)(1+u)\), showing that a low open is not equivalent to a cheap open. Proposition 22 models the opening price pressure as inventory compensation, \(P_o=V-\lambda Q\) and \(P_\tau=V-\lambda_\tau Q\), yielding \(R_\tau=(\lambda-\lambda_\tau)Q/(V-\lambda Q)\) and its comparative statics.
+
+Version 2.1 adds Section \ref{sec:statedep}, Proposition 23, and H29. Under the local assumption \(P_{pc}=V\), Proposition 23 gives \(R_\tau=\theta(S)A\) with \(\theta(S)=1-\lambda_\tau(S)/\lambda(S)\); if \(\theta'(S)>0\), market stress amplifies the relative selection premium of deep opening discounts. The 99-day minute experiment (v31) finds no predictive power of the first-minute return for post-09:31 continuation, only fragile five-minute reversal, and a fall in mean daily net return from \(0.5520\%\) to \(0.0869\%\) when entry is delayed by five minutes (paired \(t=-5.24\)). In the eight-year daily state test (v32, 1,808 trading days), a one-standard-deviation increase in stress raises the pure deep-gap top5 excess over the equal-weighted eligible band by \(0.2086\) percentage points (Newey--West \(t=3.73\)), the base composite excess by \(0.2163\) points (\(t=3.42\)), and the deep-gap rank IC by \(0.0402\) (\(t=2.66\)); the band average slopes to \(-0.0779\) (\(t=-1.46\)) and absolute top5 returns are not significantly higher. H26 is not supported by minute proxies; the original H27's joint claim on gross return and capacity is not supported and is narrowed to H29; H25 and H28 remain untested. All evidence is B-grade exploratory, not causal identification or a production switching rule.
 
 \vspace{0.6em}
 \noindent\textbf{Keywords:} liquidity role; anchor spread; execution wedge; break-even fill threshold; frontier decomposition; window attribution; tail selection; exit geometry; right-tail truncation; convertible bonds; opening call auction; execution capacity
