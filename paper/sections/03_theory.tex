@@ -403,6 +403,36 @@ D_B(q)-D_A(q)
 
 三项依次是条件收益效应（成交者赚得更多或更少）、成交率效应（折价被触发的比例变化）与基准均值效应（不挂折价时的整体收益变化）。前两项让折价相对占优，第三项让基准相对占优。后文第 \ref{sec:threshold} 节将看到，样本后半的条件收益明显改善，但基准均值同时上移，三项几乎抵消。
 
+\subsection{退出几何与评价泛函}
+
+前十八条命题处理的是“选券—入场—成交”的收益与边界。v1.6 把同一会计方法推进到退出端：给定买入价与退出时刻，提前卖出并不是独立的 alpha 来源，而是用确定的价格差交换更低的波动。对在开盘价 \(P_o>0\) 买入、基准时刻 \(T\) 卖出的一笔交易，记 \(R_\tau=P_\tau/P_o-1\) 为开盘到 \(\tau\) 的毛收益。
+
+\begin{proposition}[任意提前退出的路径恒等式]\label{prop:exitidentity}
+设 \(\tau\le T\)，\(\Delta_T=(P_\tau-P_T)/P_o\)。则对每条价格路径恒有
+\begin{equation}
+R_T=R_\tau-\Delta_T. \label{eq:exitidentity}
+\end{equation}
+对任何只依赖截至 \(\tau\) 信息的退出规则，
+\begin{equation}
+\E[R_T]=\E[R_\tau]-\E[\Delta_T]. \label{eq:exitidentityexp}
+\end{equation}
+若两套规则扣除相同的显性成本 \(c\)，则净收益差与 \(c\) 无关。规则 \(\tau\) 提高期望收益的充要条件是 \(\E[\Delta_T]<0\)，即触发退出后的剩余价格变化平均继续不利；若 \(\E[\Delta_T]>0\)，提前退出只是以确定的价差换取更低的波动。
+\end{proposition}
+
+\begin{proof}
+由 \(P_\tau-P_T=(P_\tau-P_o)-(P_T-P_o)\) 同除以 \(P_o\) 即得式 \eqref{eq:exitidentity}。两边取期望得式 \eqref{eq:exitidentityexp}。净收益两边同减 \(c\)，相减消去。提前退出优于基准当且仅当 \(\E[R_\tau]>\E[R_T]\)，由恒等式等价于 \(\E[\Delta_T]<0\)。
+\end{proof}
+
+\begin{proposition}[均值最优与风险调整最优时钟的非同一性]\label{prop:clock}
+设 \(\mathcal{T}\) 为一组可行退出规则。若评价泛函为 \(\E[R]\)，最优规则最大化期望收益；若评价泛函为 \(\E[R]-\lambda\Var(R)\)（\(\lambda>0\)）或 Sharpe 比 \(\E[R]/\sqrt{\Var(R)}\)，最优规则一般不同。除非各可行规则的方差差异恰好与均值差异成固定比例，均值最优的退出时钟与风险调整最优的退出时钟不是同一个规则。
+\end{proposition}
+
+\begin{proof}
+取两个规则 \(\tau_1,\tau_2\)，设 \(\E[R_{\tau_1}]>\E[R_{\tau_2}]\) 但 \(\Var(R_{\tau_1})-\Var(R_{\tau_2})>(\E[R_{\tau_1}]-\E[R_{\tau_2}])/\lambda\)。则 \(\E[R_{\tau_1}]-\lambda\Var(R_{\tau_1})<\E[R_{\tau_2}]-\lambda\Var(R_{\tau_2})\)，均值最优规则不是风险调整最优规则。Sharpe 比的情形同理：均值更高但方差上升足够多时，Sharpe 反而更低。
+\end{proof}
+
+命题 \ref{prop:exitidentity} 是 C 级代数恒等式：它把“止损或止盈是否改善期望”转化为触发后放弃价差 \(\Delta_T\) 的符号，而 \(\Delta_T\) 的符号只能由样本估计。命题 \ref{prop:clock} 是 C 级分析命题：它说明“10:30 均值最高”与“09:31 或低止盈 Sharpe 最高”可以同时为真，前提是两者评价的泛函不同。第 \ref{sec:exitgeometry} 节将用 99 日生产镜像分钟样本检验 H21--H24；结论是 10:30 为均值最优固定时钟，09:31 与 0.75\% 止盈为风险调整最优方向，所有移动止损转负，首分钟弱势退出仅作为影子规则。
+
 \subsection{命题总表与证据状态}
 
 表 \ref{tab:props} 汇总全部命题。恒等式部分由代数保证；边界与容量命题由数据校准；深度脆弱性、选择项与阈值曲线属于可证伪的机制假说。这样的分层可以避免把工作假说写成市场定律。
@@ -440,5 +470,7 @@ D_B(q)-D_A(q)
 命题 16 & \(D_B-D_A=\bar p\Delta\wF+\bar w_F\Delta p-\Delta\mu\) & 代数恒等式 & 成立；分半分解误差 \(10^{-18}\) 量级 \\
 命题 17 & \(R_\tau=R_c+B_\tau\)，\(B_\tau=R_\tau-R_c\) & 会计恒等式 & 恒等式成立；107 日 top5 \(B_{10:30}=0.5001\) 个百分点（B 级） \\
 命题 18 & 尾部条件均值与全样本秩相关不是一一映射 & 概率恒等式 / 反例 & 恒等式成立；八年复合分 IC 近零而 top5 为正（B 级） \\
+命题 19 & \(R_T=R_\tau-\Delta_T\)，\(\Delta_T=(P_\tau-P_T)/P_o\)；\(\E[R_T]=\E[R_\tau]-\E[\Delta_T]\) & 代数恒等式 & 成立（C 级）；99 日移动止损全部转负、0.75\% 止盈 Sharpe 12.12 但均值降至 0.2838\%（B 级） \\
+命题 20 & 均值最优时钟与风险调整最优时钟一般不同 & 分析命题 & 成立（C 级）；99 日 10:30 均值 0.5520\% 最高，09:31 Sharpe 9.96、0.75\% 止盈 Sharpe 12.12（B 级） \\
 \end{longtable}
 }

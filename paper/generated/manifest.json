@@ -33,6 +33,12 @@
     "paper/generated/tab_v29_sens.tex": "95711c517d12c0350ea308c19cbff75a2b1c5e0f01f90f09911245650b40f200",
     "paper/generated/tab_v29_sort.tex": "62aa43702bc290712f1f08d4daa88b3eea191452b1c2ab49f21685d6f95b3bfe",
     "paper/generated/tab_v29_year.tex": "7ab6ddaa02ad2a70e4c30120a8c3c441f3d8f6f8e485fe4023def755474c7b87",
+    "paper/generated/tab_v30_dist.tex": "c97b1dbfb899d43ce96facaf5538c7d2adec7a68636d67e927758353a2080235",
+    "paper/generated/tab_v30_exitclock.tex": "dff4e0ca57ef620d3f86e8a30396926ae2dcbfb82eefe01e4ba03b6bdc88cd2d",
+    "paper/generated/tab_v30_overall.tex": "087d33441b5bb17c16b4fae7e918935d9cf11774551ee9e4eaffec062ce78b92",
+    "paper/generated/tab_v30_path.tex": "3fd816dca9cac8d174bc97b44129777c6364adc5baea52fc374fb77c7d254887",
+    "paper/generated/tab_v30_weights.tex": "cec8009bdf222f30790390624fc56092ee24b7f31570f209c9be856c03a9d915",
+    "paper/generated/tab_v30_year.tex": "339e02084ba53d50579c2223e160888935726ffca9f12baceffdd9ce8edfc78e",
     "paper/generated/tab_virtual.tex": "ae45f95e99043b99b7e11e3228a1d8588e2228f83cad4e9f264e16ab4b3e1a0a",
     "paper/generated/tab_windows.tex": "39b44a8d7b4df9337d5442a1dff2725db1d3e87a61ae60708941d6dbf69be420",
     "paper/generated/threshold_curve.dat": "1e1007e6eed7b28636bd1616ffe475afdaaa8ac10982203488c9dd999c820a5c",
@@ -50,6 +56,8 @@
     "research/v27/simulation_lab.json": "df008e679c1387a803eecbe0a972a733a270e2e59303e8c2c7f72f998dba2a48",
     "research/v28/threshold_curves.json": "3e04a498f7a5baddefd81aa606e902a5478f56a3dac5136426feafb4ac218f41",
     "research/v29/large_sample_daily.json": "21f19e75c44b15e971085511f1d933d1e8bf9b6d88fb417260f883684bcc398d",
-    "research/v29/minute_bridge.json": "5d973c32e100f1087f38e94e5eb7d89dde77d744e62fafd94749e12991898f26"
+    "research/v29/minute_bridge.json": "5d973c32e100f1087f38e94e5eb7d89dde77d744e62fafd94749e12991898f26",
+    "research/v30/exit_geometry_v30.json": "4b3617b349c8f3618e42bac1301a61c6c99622d98fa05b5247e98bf168444081",
+    "research/v30/large_sample_v30.json": "4717bfa21e0307cd8351c4bde4f05aa186900f0d4f73ce237ece9030c4b6aefa"
   }
 }

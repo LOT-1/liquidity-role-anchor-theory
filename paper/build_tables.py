@@ -29,6 +29,8 @@ SOURCES = [
     'v28/threshold_curves.json',
     'v29/large_sample_daily.json',
     'v29/minute_bridge.json',
+    'v30/large_sample_v30.json',
+    'v30/exit_geometry_v30.json',
 ]
 
 
@@ -96,6 +98,8 @@ def main():
     v28 = load('v28/threshold_curves.json')
     v29d = load('v29/large_sample_daily.json')
     v29m = load('v29/minute_bridge.json')
+    v30d = load('v30/large_sample_v30.json')
+    v30e = load('v30/exit_geometry_v30.json')
 
     # 1. timing sensitivity
     labels = [
@@ -622,6 +626,142 @@ def main():
         num(ct['window_bias_pct_points'], 3)))
     end_table(L, '数据来源：\\texttt{research/v29/minute\\_bridge.json}。2026-07-01 至 2026-12-08 共 107 个交易日、4,655 个候选券日；10:30 毛收益减同笔收盘毛收益为窗口归属项 $B_{10{:}30}$，top5 为 0.5001 个百分点（95\\% bootstrap $[0.133,0.863]$）；10:15--10:30 见顶，随后回吐。topN 扩容在 10:30 窗口稀释收益，维持 top5。')
     write('tab_v29_bridge.tex', L)
+
+    # ================= v1.6 v30 production-basis and exit-geometry tables =================
+    # 32. eight-year production-basis overall
+    L = begin_table('2019--2026 生产口径大样本：基础复合分与纯深度低开 top5', 'tab:v30overall',
+                    'small', 'lrrrrrrr',
+                    '组合 & 笔数 & 毛收益(\\%) & 净10bp(\\%) & $t$ & Sharpe & 回撤(\\%) & Alpha(pp)')
+    for key, lab in [('baseline_top5', '基础复合分 top5'), ('pure_gap_top5', '纯深度低开 top5')]:
+        r = v30d[key]
+        L.append('%s & %d & %s & %s & %s & %s & %s & %s \\\\' % (
+            lab, r['trades'], num(r['gross_pct'], 4), num(r['net_pct'], 4), num(r['t_stat'], 2),
+            num(r['sharpe'], 3), num(r['max_drawdown_pct'], 2), num(r['alpha_vs_mkt_pct'], 4)))
+    pl = v30d['random_selection_placebo']
+    L.append('同带随机 5 只 & -- & %s & -- & -- & -- & -- & -- \\\\' % num(pl['random_mean_gross_pct'], 4))
+    end_table(L, '数据来源：\\texttt{research/v30/large\\_sample\\_v30.json}。2019-01-02 至 2026-12-18，558 只可转债、423,983 券日、1,932 个交易日；价格过滤改为生产口径的昨收 90--250 元。随机安慰剂为 2,000 次同候选带随机选 5 只的日均毛收益（均值 %s\\%%，标准差 %s\\%%，95\\%% 区间 $[%s,%s]$，$p=%s$，种子 %d）。' % (
+        num(pl['random_mean_gross_pct'], 4), num(pl['random_sd_gross_pct'], 4),
+        num(pl['random_q025_pct'], 4), num(pl['random_q975_pct'], 4), num(pl['p_value'], 3), pl['seed']))
+    write('tab_v30_overall.tex', L)
+
+    # 33. yearly net/gross comparison
+    L = begin_table('2019--2026 生产口径大样本：分年毛收益与净收益（\\%）', 'tab:v30year',
+                    'small', 'lrrrr',
+                    '年 & 基础毛 & 基础净 & 纯低开毛 & 纯低开净')
+    for year in sorted(v30d['baseline_top5']['by_year']):
+        a = v30d['baseline_top5']['by_year'][year]
+        b = v30d['pure_gap_top5']['by_year'][year]
+        L.append('%s & %s & %s & %s & %s \\\\' % (
+            year, num(a['gross_pct'], 4), num(a['net_pct'], 4),
+            num(b['gross_pct'], 4), num(b['net_pct'], 4)))
+    ba = v30d['baseline_top5']; bp = v30d['pure_gap_top5']
+    L.append('\\midrule')
+    L.append('全样本 & %s & %s & %s & %s \\\\' % (
+        num(ba['gross_pct'], 4), num(ba['net_pct'], 4), num(bp['gross_pct'], 4), num(bp['net_pct'], 4)))
+    end_table(L, '数据来源：\\texttt{research/v30/large\\_sample\\_v30.json}。纯深度低开 top5 净收益 8/8 年为正；基础复合分净收益 2022 年 $-$0.0616\\%、2024 年 $-$0.0300\\%，其余 6 年为正。两者均为开盘到收盘的日线代理，不含盘中 RRST 与 10:30 执行窗口。')
+    write('tab_v30_year.tex', L)
+
+    # 34. weight variants with and without RRST
+    L = begin_table('99 日分钟样本：权重变体与 RRST 的交互（生产镜像，净 10bp）', 'tab:v30weights',
+                    'footnotesize', 'lrrrrrrrr',
+                    '权重 $(w_g,w_m,w_a)$ & $\\gamma=0$ 均值 & $t$ & 回撤 & $\\gamma=0.30$ 均值 & $t$ & 回撤 & 相对生产(pp)')
+    L[5] = '\\setlength{\\tabcolsep}{3.8pt}'
+    wkeys = [
+        ('0.40_0.40_0.20', '$0.40/0.40/0.20$（生产）'),
+        ('0.50_0.30_0.20', '$0.50/0.30/0.20$（影子）'),
+        ('0.60_0.30_0.10', '$0.60/0.30/0.10$'),
+        ('0.70_0.20_0.10', '$0.70/0.20/0.10$'),
+        ('0.80_0.20_0.00', '$0.80/0.20/0.00$'),
+        ('1.00_0.00_0.00', '$1.00/0.00/0.00$（纯低开）'),
+        ('0.30_0.30_0.40', '$0.30/0.30/0.40$'),
+    ]
+    wv = v30e['weight_variants_with_and_without_rrst']
+    base_mean = wv['g0.30_w0.40_0.40_0.20']['mean_pct']
+    for suf, lab in wkeys:
+        a = wv['g0.00_w' + suf]
+        b = wv['g0.30_w' + suf]
+        L.append('%s & %s & %s & %s & %s & %s & %s & %s \\\\' % (
+            lab, num(a['mean_pct'], 4), num(a['t'], 2), num(a['dd_pct'], 2),
+            num(b['mean_pct'], 4), num(b['t'], 2), num(b['dd_pct'], 2), num(b['mean_pct'] - base_mean, 4)))
+    end_table(L, '数据来源：\\texttt{research/v30/exit\\_geometry\\_v30.json}。同一 99 日、476 笔生产镜像 top5 样本；$w_g,w_m,w_a$ 分别为深度低开、5 日动量与 20 日均额权重。左侧 $\\gamma=0$ 表示关闭 RRST；右侧 $\\gamma=0.30$ 为生产 RRST（$L_h=40$，$k=3$，$\\lambda=0.01$）。v1.5 影子候选 0.60/0.30/0.10 在不含 RRST 时为 0.5256\\%，接上 RRST 后降至 0.4733\\%；$0.50/0.30/0.20$ 为 0.5535\\%（配对 $t=0.04$，不显著）。')
+    write('tab_v30_weights.tex', L)
+
+    # 35. exit clock, stop-loss, take-profit
+    L = begin_table('99 日分钟样本：固定退出时钟、止损与止盈（净 10bp）', 'tab:v30exitclock',
+                    'footnotesize', 'lrrrrr',
+                    '规则 & 日均净(\\%) & $t$ & 回撤(\\%) & Sharpe & 配对差 $t$')
+    L[5] = '\\setlength{\\tabcolsep}{4.0pt}'
+    def _exit_row(lab, r):
+        return '%s & %s & %s & %s & %s & %s \\\\' % (
+            lab, num(r['mean_pct'], 4), num(r['t'], 2), num(r['dd_pct'], 2),
+            num(r['sharpe'], 2), num(r['diff_vs_baseline_t'], 2))
+    L.append('\\multicolumn{6}{l}{\\textit{固定时钟}} \\\\')
+    for r in v30e['fixed_clock']:
+        t = r['rule'][1]
+        lab = '10:%02d' % (t % 100) if t >= 1000 else '09:%02d' % (t % 100)
+        L.append(_exit_row(lab, r))
+    L.append('\\midrule')
+    L.append('\\multicolumn{6}{l}{\\textit{盘中止损}（触发即卖，否则 10:30 卖）} \\\\')
+    for r in v30e['stop_loss']:
+        if r['rule'][1] in (0.005, 0.01, 0.02, 0.03):
+            L.append(_exit_row('止损 %.2f\\%%' % (r['rule'][1] * 100), r))
+    L.append('\\midrule')
+    L.append('\\multicolumn{6}{l}{\\textit{盘中止盈}（触发即卖，否则 10:30 卖）} \\\\')
+    for r in v30e['take_profit']:
+        if r['rule'][1] in (0.005, 0.0075, 0.01, 0.02, 0.03):
+            L.append(_exit_row('止盈 %.2f\\%%' % (r['rule'][1] * 100), r))
+    end_table(L, '数据来源：\\texttt{research/v30/exit\\_geometry\\_v30.json}。2026-07-15 至 2026-12-08、99 个交易日、476 笔生产镜像 top5；基线 10:30 日均净 0.5520\\%（$t=3.74$，回撤 $-$3.61\\%，Sharpe 5.96）。固定 10:15 与 10:30 的配对差 $t=-0.24$；所有止损与止盈均降低均值，但收紧左尾可提高 Sharpe、降低回撤。')
+    write('tab_v30_exitclock.tex', L)
+
+    # 36. path-dependent rules
+    L = begin_table('99 日分钟样本：路径依赖退出与首分钟弱势规则（净 10bp）', 'tab:v30path',
+                    'footnotesize', 'lrrrrr',
+                    '规则 & 日均净(\\%) & $t$ & 回撤(\\%) & Sharpe & 配对差(pp)')
+    L[5] = '\\setlength{\\tabcolsep}{3.8pt}'
+    L.append('\\multicolumn{6}{l}{\\textit{移动止损}} \\\\')
+    for r in v30e['path_dependent_rules']:
+        if r['rule'][0] == 'trail' and r['rule'][1] in (0.005, 0.01, 0.02):
+            L.append('%s & %s & %s & %s & %s & %s \\\\' % (
+                '移动止损 %.1f\\%%' % (r['rule'][1] * 100), num(r['mean_pct'], 4), num(r['t'], 2),
+                num(r['dd_pct'], 2), num(r['sharpe'], 2), num(r['diff_vs_baseline_mean_pct'], 4)))
+    L.append('\\midrule')
+    L.append('\\multicolumn{6}{l}{\\textit{时点判定后提前退出}} \\\\')
+    for r in v30e['path_dependent_rules']:
+        if r['rule'][0] == 'decide_time' and r['rule'][1:] in ([1000, 0.0], [1015, 0.0]):
+            t = r['rule'][1]
+            lab = '10:%02d 弱势（$\\le 0$）即卖' % (t % 100)
+            L.append('%s & %s & %s & %s & %s & %s \\\\' % (
+                lab, num(r['mean_pct'], 4), num(r['t'], 2), num(r['dd_pct'], 2),
+                num(r['sharpe'], 2), num(r['diff_vs_baseline_mean_pct'], 4)))
+    L.append('\\midrule')
+    L.append('\\multicolumn{6}{l}{\\textit{首分钟弱势即卖}（09:31 首分钟收益低于阈值即卖，否则 10:30 卖）} \\\\')
+    for r in v30e['path_dependent_rules']:
+        if r['rule'][0] == 'first_min_weak':
+            lab = '首分钟 $<%.1f\\%%$ 即卖' % (r['rule'][1] * 100)
+            L.append('%s & %s & %s & %s & %s & %s \\\\' % (
+                lab, num(r['mean_pct'], 4), num(r['t'], 2), num(r['dd_pct'], 2),
+                num(r['sharpe'], 2), num(r['diff_vs_baseline_mean_pct'], 4)))
+    end_table(L, '数据来源：\\texttt{research/v30/exit\\_geometry\\_v30.json}。移动止损全部转负（$-0.0166\\%$ 至 $-0.1410\\%$）；首分钟弱势退出在阈值 $-0.5\\%$ 时均值 0.5543\\%、$t=4.16$、回撤 $-$2.02\\%、Sharpe 6.63，相对基线逐日配对均值差 $+0.0022$ 个百分点、$t=0.04$，不显著，仅列为影子规则。')
+    write('tab_v30_path.tex', L)
+
+    # 37. trade net distribution
+    ds = v30e['distribution_trade_net_pct']
+    L = begin_table('99 日分钟样本：476 笔交易净收益分布（\\%）', 'tab:v30dist',
+                    'small', 'lrlrlr',
+                    '统计量 & 数值 & 统计量 & 数值 & 统计量 & 数值')
+    L.append('均值 & %s & 中位数 & %s & 标准差 & %s \\\\' % (
+        num(ds['mean_pct'], 3), num(ds['median_pct'], 3), num(ds['std_pct'], 3)))
+    L.append('偏度 & %s & 超额峰度 & %s & 胜率(\\%%) & %s \\\\' % (
+        num(ds['skew'], 3), num(ds['excess_kurtosis'], 2), num(ds['win_rate'], 1)))
+    L.append('P5 & %s & P25 & %s & P75 & %s \\\\' % (
+        num(ds['quantiles_pct']['p5'], 3), num(ds['quantiles_pct']['p25'], 3), num(ds['quantiles_pct']['p75'], 3)))
+    L.append('P90 & %s & P95 & %s & 赔率 & %s \\\\' % (
+        num(ds['quantiles_pct']['p90'], 3), num(ds['quantiles_pct']['p95'], 3), num(ds['payoff_ratio'], 3)))
+    L.append('前 5\\%% 贡献 & %s\\%% & 前 10\\%% 贡献 & %s\\%% & 后 5\\%% 占负 & %s\\%% \\\\' % (
+        num(ds['top5pct_share_of_gross'], 1), num(ds['top10pct_share_of_gross'], 1),
+        num(ds['bottom5pct_share_of_neg'], 1)))
+    end_table(L, '数据来源：\\texttt{research/v30/exit\\_geometry\\_v30.json}。逐笔净收益（10bp 成本）；正偏度 1.463、超额峰度 8.50、前 10\\% 交易贡献正收益 53.1\\%，表明收益依赖右尾，截断右尾的止盈会显著损失均值。')
+    write('tab_v30_dist.tex', L)
 
     # Plot data: v29 intraday mean path
     tp = v29m['time_profile']

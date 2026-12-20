@@ -36,4 +36,16 @@ export CB_MIN_PATH=/path/to/cb_min_all.parquet
 python lab/large_sample_v29.py
 ```
 
-三个脚本的合成/实测参数边界见各自输出 JSON 与 `research/v27`、`research/v28`、`research/v29` 说明；均不构成投资建议，也不修改生产参数。
+## `large_sample_v30.py`、`cb_minute_lib.py` 与 `exit_geometry_v30.py`
+
+- `large_sample_v30.py`：按生产 `_universe` 口径改用昨收 `pre_close` 90–250 元过滤，重算 2019–2026 年基础复合分 top5、纯深度低开 top5、权重候选与 2,000 次随机选券安慰剂；写出 `research/v30/large_sample_v30.json`。
+- `cb_minute_lib.py`：v30 公开分钟面板与 RRST/打分镜像库；`exit_geometry_v30.py` 在同一 99 日、476 笔生产镜像 top5 上比较固定退出时钟、止损、止盈、组合规则、移动止损、时点判定、首分钟弱势退出与权重 × RRST 交互；写出 `research/v30/exit_geometry_v30.json`。
+
+```bash
+export CB_DAILY_DIR=/path/to/data_cb2
+export CB_MIN_PATH=/path/to/cb_min_all.parquet
+python lab/large_sample_v30.py
+python lab/exit_geometry_v30.py
+```
+
+全部脚本的合成/实测参数边界见各自输出 JSON 与 `research/v27`、`research/v28`、`research/v29`、`research/v30` 说明；均不构成投资建议，也不修改生产参数。

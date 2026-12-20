@@ -1,0 +1,541 @@
+{
+  "version": "v30.0",
+  "generated_for": "theory v1.6.0",
+  "seed": 20261220,
+  "cost_one_way_equiv": 0.001,
+  "method_note": "Daily open-to-close close-anchored proxy; strict lagged features; base composite score 0.4*z(-gap)+0.4*z(mom5)+0.2*z(amt20); RRST not available on 8y daily panel. v30 corrects the price filter to production pre_close 90-250.",
+  "sample_profile": {
+    "symbols": 558,
+    "rows": 423983,
+    "dates": 1932,
+    "start": "2019-01-02",
+    "end": "2026-12-18",
+    "eligible_band_bond_days": 50117,
+    "eligible_band_days": 1873,
+    "duplicate_symbol_date": 0,
+    "price_filter": "pre_close (yesterday close) in [90, 250] — production-consistent, differs from v29 open filter"
+  },
+  "baseline_top5": {
+    "label": "base composite top5 (production price filter)",
+    "days": 1873,
+    "gross_pct": 0.2618,
+    "net_pct": 0.1618,
+    "median_net_pct": 0.1499,
+    "t_stat": 6.15,
+    "win_rate": 0.543,
+    "sharpe": 1.394,
+    "max_drawdown_pct": -48.92,
+    "annualized_simple_pct": 40.77,
+    "trades": 8765,
+    "alpha_vs_mkt_pct": 0.2835,
+    "ci95_gross_pct": [
+      0.1808,
+      0.3447
+    ],
+    "by_year": {
+      "2019": {
+        "gross_pct": 0.2396,
+        "net_pct": 0.1396,
+        "trades": 568
+      },
+      "2020": {
+        "gross_pct": 0.3368,
+        "net_pct": 0.2368,
+        "trades": 1052
+      },
+      "2021": {
+        "gross_pct": 0.4061,
+        "net_pct": 0.3061,
+        "trades": 1206
+      },
+      "2022": {
+        "gross_pct": 0.0384,
+        "net_pct": -0.0616,
+        "trades": 1196
+      },
+      "2023": {
+        "gross_pct": 0.1125,
+        "net_pct": 0.0125,
+        "trades": 1197
+      },
+      "2024": {
+        "gross_pct": 0.07,
+        "net_pct": -0.03,
+        "trades": 1194
+      },
+      "2025": {
+        "gross_pct": 0.5622,
+        "net_pct": 0.4622,
+        "trades": 1212
+      },
+      "2026": {
+        "gross_pct": 0.264,
+        "net_pct": 0.164,
+        "trades": 1140
+      }
+    }
+  },
+  "pure_gap_top5": {
+    "label": "pure deep gap top5",
+    "days": 1873,
+    "gross_pct": 0.3059,
+    "net_pct": 0.2059,
+    "median_net_pct": 0.1957,
+    "t_stat": 7.44,
+    "win_rate": 0.561,
+    "sharpe": 1.837,
+    "max_drawdown_pct": -48.05,
+    "annualized_simple_pct": 51.88,
+    "trades": 8765,
+    "alpha_vs_mkt_pct": 0.3275,
+    "ci95_gross_pct": [
+      0.2298,
+      0.3856
+    ],
+    "by_year": {
+      "2019": {
+        "gross_pct": 0.2079,
+        "net_pct": 0.1079,
+        "trades": 568
+      },
+      "2020": {
+        "gross_pct": 0.3389,
+        "net_pct": 0.2389,
+        "trades": 1052
+      },
+      "2021": {
+        "gross_pct": 0.4831,
+        "net_pct": 0.3831,
+        "trades": 1206
+      },
+      "2022": {
+        "gross_pct": 0.1358,
+        "net_pct": 0.0358,
+        "trades": 1196
+      },
+      "2023": {
+        "gross_pct": 0.1037,
+        "net_pct": 0.0037,
+        "trades": 1197
+      },
+      "2024": {
+        "gross_pct": 0.1154,
+        "net_pct": 0.0154,
+        "trades": 1194
+      },
+      "2025": {
+        "gross_pct": 0.6033,
+        "net_pct": 0.5033,
+        "trades": 1212
+      },
+      "2026": {
+        "gross_pct": 0.3743,
+        "net_pct": 0.2743,
+        "trades": 1140
+      }
+    }
+  },
+  "weight_candidates": [
+    {
+      "label": "w=(0.80,0.20,0.00)",
+      "days": 1873,
+      "gross_pct": 0.3136,
+      "net_pct": 0.2136,
+      "median_net_pct": 0.1929,
+      "t_stat": 7.6,
+      "win_rate": 0.564,
+      "sharpe": 1.898,
+      "max_drawdown_pct": -44.79,
+      "annualized_simple_pct": 53.83,
+      "trades": 8765,
+      "alpha_vs_mkt_pct": 0.3353,
+      "ci95_gross_pct": [
+        0.2364,
+        0.3962
+      ],
+      "by_year": {
+        "2019": {
+          "gross_pct": 0.2208,
+          "net_pct": 0.1208,
+          "trades": 568
+        },
+        "2020": {
+          "gross_pct": 0.3575,
+          "net_pct": 0.2575,
+          "trades": 1052
+        },
+        "2021": {
+          "gross_pct": 0.4578,
+          "net_pct": 0.3578,
+          "trades": 1206
+        },
+        "2022": {
+          "gross_pct": 0.1303,
+          "net_pct": 0.0303,
+          "trades": 1196
+        },
+        "2023": {
+          "gross_pct": 0.1803,
+          "net_pct": 0.0803,
+          "trades": 1197
+        },
+        "2024": {
+          "gross_pct": 0.0683,
+          "net_pct": -0.0317,
+          "trades": 1194
+        },
+        "2025": {
+          "gross_pct": 0.6497,
+          "net_pct": 0.5497,
+          "trades": 1212
+        },
+        "2026": {
+          "gross_pct": 0.3668,
+          "net_pct": 0.2668,
+          "trades": 1140
+        }
+      },
+      "weights": [
+        0.8,
+        0.2,
+        0.0
+      ]
+    },
+    {
+      "label": "w=(0.70,0.20,0.10)",
+      "days": 1873,
+      "gross_pct": 0.2982,
+      "net_pct": 0.1982,
+      "median_net_pct": 0.1751,
+      "t_stat": 7.09,
+      "win_rate": 0.556,
+      "sharpe": 1.728,
+      "max_drawdown_pct": -47.55,
+      "annualized_simple_pct": 49.94,
+      "trades": 8765,
+      "alpha_vs_mkt_pct": 0.3199,
+      "ci95_gross_pct": [
+        0.2184,
+        0.3804
+      ],
+      "by_year": {
+        "2019": {
+          "gross_pct": 0.2398,
+          "net_pct": 0.1398,
+          "trades": 568
+        },
+        "2020": {
+          "gross_pct": 0.3563,
+          "net_pct": 0.2563,
+          "trades": 1052
+        },
+        "2021": {
+          "gross_pct": 0.4655,
+          "net_pct": 0.3655,
+          "trades": 1206
+        },
+        "2022": {
+          "gross_pct": 0.0969,
+          "net_pct": -0.0031,
+          "trades": 1196
+        },
+        "2023": {
+          "gross_pct": 0.1448,
+          "net_pct": 0.0448,
+          "trades": 1197
+        },
+        "2024": {
+          "gross_pct": 0.0452,
+          "net_pct": -0.0548,
+          "trades": 1194
+        },
+        "2025": {
+          "gross_pct": 0.635,
+          "net_pct": 0.535,
+          "trades": 1212
+        },
+        "2026": {
+          "gross_pct": 0.3354,
+          "net_pct": 0.2354,
+          "trades": 1140
+        }
+      },
+      "weights": [
+        0.7,
+        0.2,
+        0.1
+      ]
+    },
+    {
+      "label": "w=(0.60,0.30,0.10)",
+      "days": 1873,
+      "gross_pct": 0.2843,
+      "net_pct": 0.1843,
+      "median_net_pct": 0.1556,
+      "t_stat": 6.77,
+      "win_rate": 0.548,
+      "sharpe": 1.609,
+      "max_drawdown_pct": -47.35,
+      "annualized_simple_pct": 46.45,
+      "trades": 8765,
+      "alpha_vs_mkt_pct": 0.306,
+      "ci95_gross_pct": [
+        0.2016,
+        0.3677
+      ],
+      "by_year": {
+        "2019": {
+          "gross_pct": 0.2381,
+          "net_pct": 0.1381,
+          "trades": 568
+        },
+        "2020": {
+          "gross_pct": 0.3529,
+          "net_pct": 0.2529,
+          "trades": 1052
+        },
+        "2021": {
+          "gross_pct": 0.4139,
+          "net_pct": 0.3139,
+          "trades": 1206
+        },
+        "2022": {
+          "gross_pct": 0.0964,
+          "net_pct": -0.0036,
+          "trades": 1196
+        },
+        "2023": {
+          "gross_pct": 0.1401,
+          "net_pct": 0.0401,
+          "trades": 1197
+        },
+        "2024": {
+          "gross_pct": 0.0281,
+          "net_pct": -0.0719,
+          "trades": 1194
+        },
+        "2025": {
+          "gross_pct": 0.6001,
+          "net_pct": 0.5001,
+          "trades": 1212
+        },
+        "2026": {
+          "gross_pct": 0.3406,
+          "net_pct": 0.2406,
+          "trades": 1140
+        }
+      },
+      "weights": [
+        0.6,
+        0.3,
+        0.1
+      ]
+    },
+    {
+      "label": "w=(0.50,0.30,0.20)",
+      "days": 1873,
+      "gross_pct": 0.278,
+      "net_pct": 0.178,
+      "median_net_pct": 0.1463,
+      "t_stat": 6.5,
+      "win_rate": 0.54,
+      "sharpe": 1.526,
+      "max_drawdown_pct": -47.18,
+      "annualized_simple_pct": 44.85,
+      "trades": 8765,
+      "alpha_vs_mkt_pct": 0.2997,
+      "ci95_gross_pct": [
+        0.1929,
+        0.3615
+      ],
+      "by_year": {
+        "2019": {
+          "gross_pct": 0.2404,
+          "net_pct": 0.1404,
+          "trades": 568
+        },
+        "2020": {
+          "gross_pct": 0.3616,
+          "net_pct": 0.2616,
+          "trades": 1052
+        },
+        "2021": {
+          "gross_pct": 0.4324,
+          "net_pct": 0.3324,
+          "trades": 1206
+        },
+        "2022": {
+          "gross_pct": 0.0572,
+          "net_pct": -0.0428,
+          "trades": 1196
+        },
+        "2023": {
+          "gross_pct": 0.1412,
+          "net_pct": 0.0412,
+          "trades": 1197
+        },
+        "2024": {
+          "gross_pct": 0.0394,
+          "net_pct": -0.0606,
+          "trades": 1194
+        },
+        "2025": {
+          "gross_pct": 0.5901,
+          "net_pct": 0.4901,
+          "trades": 1212
+        },
+        "2026": {
+          "gross_pct": 0.2986,
+          "net_pct": 0.1986,
+          "trades": 1140
+        }
+      },
+      "weights": [
+        0.5,
+        0.3,
+        0.2
+      ]
+    },
+    {
+      "label": "w=(0.50,0.25,0.25)",
+      "days": 1873,
+      "gross_pct": 0.2663,
+      "net_pct": 0.1663,
+      "median_net_pct": 0.1387,
+      "t_stat": 6.13,
+      "win_rate": 0.542,
+      "sharpe": 1.403,
+      "max_drawdown_pct": -50.91,
+      "annualized_simple_pct": 41.9,
+      "trades": 8765,
+      "alpha_vs_mkt_pct": 0.2879,
+      "ci95_gross_pct": [
+        0.1815,
+        0.3529
+      ],
+      "by_year": {
+        "2019": {
+          "gross_pct": 0.237,
+          "net_pct": 0.137,
+          "trades": 568
+        },
+        "2020": {
+          "gross_pct": 0.3299,
+          "net_pct": 0.2299,
+          "trades": 1052
+        },
+        "2021": {
+          "gross_pct": 0.4109,
+          "net_pct": 0.3109,
+          "trades": 1206
+        },
+        "2022": {
+          "gross_pct": 0.0429,
+          "net_pct": -0.0571,
+          "trades": 1196
+        },
+        "2023": {
+          "gross_pct": 0.1301,
+          "net_pct": 0.0301,
+          "trades": 1197
+        },
+        "2024": {
+          "gross_pct": -0.0035,
+          "net_pct": -0.1035,
+          "trades": 1194
+        },
+        "2025": {
+          "gross_pct": 0.6192,
+          "net_pct": 0.5192,
+          "trades": 1212
+        },
+        "2026": {
+          "gross_pct": 0.2967,
+          "net_pct": 0.1967,
+          "trades": 1140
+        }
+      },
+      "weights": [
+        0.5,
+        0.25,
+        0.25
+      ]
+    },
+    {
+      "label": "w=(0.30,0.50,0.20)",
+      "days": 1873,
+      "gross_pct": 0.242,
+      "net_pct": 0.142,
+      "median_net_pct": 0.108,
+      "t_stat": 5.76,
+      "win_rate": 0.53,
+      "sharpe": 1.24,
+      "max_drawdown_pct": -49.19,
+      "annualized_simple_pct": 35.78,
+      "trades": 8765,
+      "alpha_vs_mkt_pct": 0.2637,
+      "ci95_gross_pct": [
+        0.16,
+        0.3215
+      ],
+      "by_year": {
+        "2019": {
+          "gross_pct": 0.2796,
+          "net_pct": 0.1796,
+          "trades": 568
+        },
+        "2020": {
+          "gross_pct": 0.3431,
+          "net_pct": 0.2431,
+          "trades": 1052
+        },
+        "2021": {
+          "gross_pct": 0.3491,
+          "net_pct": 0.2491,
+          "trades": 1206
+        },
+        "2022": {
+          "gross_pct": 0.0098,
+          "net_pct": -0.0902,
+          "trades": 1196
+        },
+        "2023": {
+          "gross_pct": 0.131,
+          "net_pct": 0.031,
+          "trades": 1197
+        },
+        "2024": {
+          "gross_pct": 0.0436,
+          "net_pct": -0.0564,
+          "trades": 1194
+        },
+        "2025": {
+          "gross_pct": 0.5308,
+          "net_pct": 0.4308,
+          "trades": 1212
+        },
+        "2026": {
+          "gross_pct": 0.2075,
+          "net_pct": 0.1075,
+          "trades": 1140
+        }
+      },
+      "weights": [
+        0.3,
+        0.5,
+        0.2
+      ]
+    }
+  ],
+  "random_selection_placebo": {
+    "unit": "daily equal-weight return of 5 randomly chosen candidates inside the same eligible band",
+    "draws": 2000,
+    "seed": 20261220,
+    "actual_gross_pct": 0.2618,
+    "random_mean_gross_pct": 0.2135,
+    "random_sd_gross_pct": 0.0161,
+    "random_q025_pct": 0.1816,
+    "random_q975_pct": 0.2442,
+    "p_value": 0.001
+  }
+}
