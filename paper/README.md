@@ -1,8 +1,8 @@
 # 学术排版版：流动性角色与锚定价差理论
 
-本目录是 `liquidity-role-anchor-theory` 公开仓库的 LaTeX 学术论文版本，文献版本为 **学术版 v1.6.0**，理论内容对应 **v1.6.0**。论文把 v1.0–v1.6 的全部命题、数据表、实验与复现说明按学术论文结构统一编排，**不改变任何生产参数**。
+本目录是 `liquidity-role-anchor-theory` 公开仓库的 LaTeX 学术论文版本，文献版本为 **学术版 v2.0.0**，理论内容对应 **v2.0.0**。论文把 v1.0–v1.6 的全部命题、数据表、实验与复现说明按学术论文结构统一编排，并新增经济学文献坐标、命题 21–22 与 H25–H28；**不改变任何生产参数**。
 
-- 最终 PDF：[`liquidity_role_anchor_theory.pdf`](liquidity_role_anchor_theory.pdf)（A4，65 页，887,804 字节；SHA-256 `d18f02e358fa4102f4d851cda6605aa4ae518ab8bf099c60a56b57d725d50077`）
+- 最终 PDF：[`liquidity_role_anchor_theory.pdf`](liquidity_role_anchor_theory.pdf)（A4，69 页，942,663 字节；SHA-256 `f60c341964c55f2326318d6a0ac4fe94c09a4d080665ba147f143933fcdc084e`）
 - 主源文件：[`main.tex`](main.tex)（XeLaTeX，`ctexart`，Fandol 中文字体）
 - 表格生成器：[`build_tables.py`](build_tables.py)（仅 Python 标准库）
 - 自动生成目录：[`generated/`](generated/)（37 张表、4 个绘图数据文件与 `manifest.json`）
@@ -14,17 +14,18 @@
 |---|---|---|
 | 封面、摘要与阅读约定 | `sections/frontmatter.tex` | 中英文摘要、关键词、证据状态与阅读说明 |
 | 1 导论 | `sections/01_introduction.tex` | 三个失败、研究问题、边际贡献、证据分级 |
-| 2 制度背景与文献坐标 | `sections/02_background.tex` | 集合竞价制度、执行成本、信息与流动性、可转债微观结构 |
-| 3 理论框架 | `sections/03_theory.tex` | 命题 1–20、推论 15.1、全部证明与证据状态总表 |
-| 4 数据与实证设计 | `sections/04_data.tex` | 四类数据、基准口径、成交协议、统计方法、H1–H15 证据地图 |
-| 5 早期证据 | `sections/05_early_evidence.tex` | 时间边界、6 笔实盘、深度脆弱性、退出容量、盘前信息时点 |
-| 6 H9–H12 检验 | `sections/06_frontier_tests.tex` | 比较静态、次模性、成交选择、执行前沿与稳健性 |
-| 7 保本门槛与阈值曲线 | `sections/07_threshold.tex` | 命题 14–16 实测、bootstrap、分半分解、分层与 H15 |
-| 8 大样本日度检验与执行窗口桥接 | `sections/10_large_sample.tex` | 命题 17–18、H16–H20、2019–2026 日线面板与 107 日分钟桥接 |
-| 9 生产口径复算、权重交互与退出几何 | `sections/11_exit_geometry.tex` | 命题 19–20、H21–H24、v30 八年生产口径复算、权重 × RRST 交互与 99 日退出几何 |
-| 10 讨论 | `sections/08_discussion.tex` | 统一解释、文献对话、替代解释、退出端边界、预注册议程与生产含义 |
-| 11 结论 | `sections/09_conclusion.tex` | 结论、边界与后续研究优先级 |
-| 参考文献 | `sections/references.tex` | 19 条文献（含 Fama–MacBeth 1973） |
+| 2 经济学基础、理论定位与新命题 | `sections/02_economics.tex` | 文献坐标、三层结构、命题 21（锚定价差分解）、命题 22（库存补偿模型）、H25–H28 |
+| 3 制度背景与文献坐标 | `sections/02_background.tex` | 集合竞价制度、执行成本、信息与流动性、可转债微观结构 |
+| 4 理论框架 | `sections/03_theory.tex` | 命题 1–20、推论 15.1、全部证明与证据状态总表 |
+| 5 数据与实证设计 | `sections/04_data.tex` | 四类数据、基准口径、成交协议、统计方法、H1–H15 证据地图 |
+| 6 早期证据 | `sections/05_early_evidence.tex` | 时间边界、6 笔实盘、深度脆弱性、退出容量、盘前信息时点 |
+| 7 H9–H12 检验 | `sections/06_frontier_tests.tex` | 比较静态、次模性、成交选择、执行前沿与稳健性 |
+| 8 保本门槛与阈值曲线 | `sections/07_threshold.tex` | 命题 14–16 实测、bootstrap、分半分解、分层与 H15 |
+| 9 大样本日度检验与执行窗口桥接 | `sections/10_large_sample.tex` | 命题 17–18、H16–H20、2019–2026 日线面板与 107 日分钟桥接 |
+| 10 生产口径复算、权重交互与退出几何 | `sections/11_exit_geometry.tex` | 命题 19–20、H21–H24、v30 八年生产口径复算、权重 × RRST 交互与 99 日退出几何 |
+| 11 讨论 | `sections/08_discussion.tex` | 统一解释、文献对话、替代解释、退出端边界、预注册议程与生产含义 |
+| 12 结论 | `sections/09_conclusion.tex` | 结论、边界与后续研究优先级 |
+| 参考文献 | `sections/references.tex` | 46 条文献（含 27 条经济学与可转债定价新增文献） |
 | 附录 | `sections/appendix.tex` | 公式推导、成本边界表、术语表与复现索引 |
 
 ## 构建方法
@@ -48,7 +49,7 @@ latexmk -xelatex -interaction=nonstopmode -halt-on-error main.tex
 
 ## 数据与证据口径
 
-论文的实证数字全部来自 `research/v22`–`v30` 公开 JSON；`build_tables.py` 只读取这些公开派生文件，不访问原始行情，不读取本机路径或账户信息。主要口径在论文第 4.3 节、第 8.1 节与第 9.1 节区分：
+论文的实证数字全部来自 `research/v22`–`v30` 公开 JSON；`build_tables.py` 只读取这些公开派生文件，不访问原始行情，不读取本机路径或账户信息。主要口径在论文第 5.3 节、第 9.1 节与第 10.1 节区分：
 
 - 99 日分钟样本：2026-07-15 至 2026-12-08，99 个交易日（97 个有成交交易日）、476 笔；分钟触价是回测代理。
 - 4 日 tick 样本：2026-12-07 至 2026-12-10，66 个低开候选；3 秒快照，忽略排队与部分成交。

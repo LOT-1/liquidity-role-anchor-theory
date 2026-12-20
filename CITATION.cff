@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 title: "流动性角色与锚定价差理论（Liquidity-Role and Anchor-Spread Theory）"
-version: "1.6.0"
+version: "2.0.0"
 date-released: "2026-12-20"
 authors:
   - name: "LOT-1"
@@ -22,4 +22,9 @@ keywords:
   - 退出几何
   - 右尾截断
   - 生产口径复算
+  - 价格压力
+  - 慢速资本
+  - 套利限制
+  - 库存补偿
+  - 公共会计锚
 repository-code: "https://github.com/LOT-1/liquidity-role-anchor-theory"

@@ -51,9 +51,9 @@
   urlcolor=accent,
   bookmarksnumbered=true,
   pageanchor=false,
-  pdftitle={流动性角色与锚定价差理论：可执行边界、保本成交门槛、前沿分解、大样本检验与退出几何},
+  pdftitle={流动性角色与锚定价差理论：可执行边界、保本成交门槛、前沿分解、大样本检验、退出几何与价格压力},
   pdfauthor={LOT-1},
-  pdfsubject={可转债开盘执行、流动性角色、执行前沿、大样本量化检验与退出几何},
+  pdfsubject={可转债开盘执行、流动性角色、执行前沿、大样本量化检验、退出几何与库存补偿},
   pdfkeywords={流动性角色, 锚定价差, 执行楔子, 保本成交门槛, 可转债, 集合竞价, 退出几何}
 }
 \usepackage{microtype}
@@ -77,7 +77,7 @@
 \pagestyle{fancy}
 \fancyhf{}
 \fancyhead[L]{\footnotesize\color{muted} 流动性角色与锚定价差理论}
-\fancyhead[R]{\footnotesize\color{muted} 学术版 v1.6.0}
+\fancyhead[R]{\footnotesize\color{muted} 学术版 v2.0.0}
 \fancyfoot[C]{\footnotesize\thepage}
 \renewcommand{\headrulewidth}{0.4pt}
 \renewcommand{\headrule}{\hbox to\headwidth{\color{rulegray}\leaders\hrule height \headrulewidth\hfill}}
@@ -136,7 +136,7 @@
 % ---------- 论文信息 ----------
 \newcommand{\PaperTitle}{流动性角色与锚定价差理论}
 \newcommand{\PaperSubtitle}{可执行边界、保本成交门槛、前沿分解与大样本检验}
-\newcommand{\PaperVersion}{学术版 v1.5.0}
+\newcommand{\PaperVersion}{学术版 v2.0.0}
 \newcommand{\PaperDate}{2026 年 12 月 20 日}
 
 \begin{document}
@@ -157,6 +157,7 @@
 \pagenumbering{arabic}
 
 \input{sections/01_introduction}
+\input{sections/02_economics}
 \input{sections/02_background}
 \input{sections/03_theory}
 \input{sections/04_data}

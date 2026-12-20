@@ -2,6 +2,23 @@
 
 本仓库采用语义化版本：主版本用于理论结构变化，次版本用于新增命题或实证层，修订号用于勘误、校验与文档修正。旧版本文件不覆盖，只在新版本中说明差异。
 
+## v2.0.0 — 2026-12-20
+
+### 新增（经济学基础与价格压力版）
+
+- 新增《流动性角色与锚定价差理论 v2.0》与《理论精要 v2.0》：重写导论、制度背景、经济学坐标、三层结构、命题整理、可检验含义与局限；完整保留 v1.6 的命题 1–20 与证据，不改变数值结论。
+- 新增命题 21（锚定价差的信息—流动性分解，C 级恒等式）：设 \(A=P_{pc}/P_o-1\)、\(u=V/P_{pc}-1\)、\(d=V/P_o-1\)，则 \(1+d=(1+A)(1+u)\)，且 \(R_\tau=A+(1+A)u-\eta(1+A)(1+u)\)；由此得到“低开不等于便宜”。
+- 新增命题 22（开盘价格压力的库存补偿模型，C 级简化模型）：\(P_o=V-\lambda Q\)、\(P_\tau=V-\lambda_\tau Q\)，故 \(R_\tau=(\lambda-\lambda_\tau)Q/(V-\lambda Q)\)，并给出对 \(Q,\lambda,\lambda_\tau,V\) 的比较静态与边界条件。
+- 新增 H25–H28：基本面修正与修复的分割、卖压与库存补偿、资本稀缺的状态依赖、竞争与收益耗散；四条均未检验。
+- 经济学文献坐标覆盖 Hayek、Schelling、Keynes、Grossman–Stiglitz、Kyle、Glosten–Milgrom、Grossman–Miller、Shleifer–Vishny、De Long 等、Stein、Brunnermeier–Pedersen、Duffie、Mitchell 等、Nagel、Hendershott–Menkveld、Amihud、Pástor–Stambaugh、Acharya–Pedersen、Tversky–Kahneman、Barber–Odean、Bordalo 等、Baker–Wurgler、Lou 等、Zhang–Zhang、Yang 等、Merton、Ingersoll、Brennan–Schwartz、Grundy 等、Huang–Xu、Minsky、Akerlof 等；正文不把这些文献的结论归为己有，只说明本文的定位与差异。
+- 论文升级为 v2.0.0：新增第 2 节“经济学基础、理论定位与新命题”，纳入命题 21–22、H25–H28、27 条新增参考文献，同步更新封面、中英文摘要、导论、关键词与 PDF。
+
+### 边界与校验
+
+- 经济层为 C 级分析构造与 B 级间接一致性，不构成因果识别，不新增确认性实证；H25–H28 尚未检验。
+- v30 八年日线、99 日分钟、退出几何与预注册证据口径不变；生产参数、TAG、账户与调度不变。
+- `scripts/validate_repo.py` 将 v2.0 主稿、精要与第 2 节纳入必需项；`paper/build_tables.py` 继续生成既有自动表格与 manifest，论文 PDF 重新编译并更新哈希。
+
 ## v1.6.0 — 2026-12-20
 
 ### 新增（生产口径复算与退出几何版）
