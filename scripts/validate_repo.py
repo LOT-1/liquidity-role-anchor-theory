@@ -185,8 +185,71 @@ def sha256_file(path):
     return h.hexdigest()
 
 
+def check_pdf(path, rel, errors):
+    if not os.path.isfile(path):
+        errors.append('missing PDF: ' + rel)
+        return
+    if os.path.getsize(path) < 50000:
+        errors.append('%s is unexpectedly small' % rel)
+    with open(path, 'rb') as f:
+        if f.read(5) != b'%PDF-':
+            errors.append('%s has invalid header' % rel)
+
+
+def check_latex_tree(proj_rel, errors):
+    """校验论文 LaTeX 目录：标签、引用、文献、\\input 与 main.tex 结构。"""
+    proj_dir = os.path.join(ROOT, proj_rel)
+    labels = set()
+    refs = []
+    cites = set()
+    bibitems = set()
+    tex_files = []
+    for base, dirs, files in os.walk(proj_dir):
+        dirs[:] = [d for d in dirs if d not in ('.git', '__pycache__')]
+        for fn in files:
+            if fn.endswith('.tex'):
+                tex_files.append(os.path.join(base, fn))
+    for path in sorted(tex_files):
+        rel = os.path.relpath(path, ROOT).replace(os.sep, '/')
+        text = io.open(path, encoding='utf-8').read()
+        for m in re.finditer(r'\\label\{([^}]+)\}', text):
+            lab = m.group(1)
+            if lab in labels:
+                errors.append('duplicate LaTeX label %s in %s' % (lab, rel))
+            labels.add(lab)
+        refs.extend((m.group(1), rel) for m in
+                    re.finditer(r'\\(?:ref|eqref|pageref|autoref)\{([^}]+)\}', text))
+        for m in re.finditer(r'\\cite[a-zA-Z]*\{([^}]+)\}', text):
+            for key in m.group(1).split(','):
+                if key.strip():
+                    cites.add(key.strip())
+        for m in re.finditer(r'\\bibitem(?:\[[^\]]*\])?\{([^}]+)\}', text):
+            bibitems.add(m.group(1))
+        for m in re.finditer(r'\\input\{([^}]+)\}', text):
+            target = m.group(1).strip()
+            base = target if os.path.splitext(target)[1] else target + '.tex'
+            candidates = [
+                os.path.join(os.path.dirname(path), base),
+                os.path.join(proj_dir, base),
+            ]
+            if not any(os.path.isfile(c) for c in candidates):
+                errors.append('missing LaTeX input %s in %s' % (target, rel))
+    for ref, rel in refs:
+        if ref not in labels:
+            errors.append('undefined LaTeX reference %s in %s' % (ref, rel))
+    for key in sorted(cites):
+        if key not in bibitems:
+            errors.append('missing bibliography item for cite key: ' + key)
+    main_tex = os.path.join(proj_dir, 'main.tex')
+    if os.path.isfile(main_tex):
+        mt = io.open(main_tex, encoding='utf-8').read()
+        for token in ('\\begin{document}', '\\end{document}'):
+            if token not in mt:
+                errors.append(proj_rel + '/main.tex missing ' + token)
+
+
 def check_paper(errors):
-    """校验论文产物：manifest 哈希、生成文件清单、PDF 与 LaTeX 引用闭包。"""
+    """校验长稿论文产物：manifest 哈希、生成文件清单、PDF 与 LaTeX 引用闭包。"""
     paper_dir = os.path.join(ROOT, 'paper')
     gen_dir = os.path.join(paper_dir, 'generated')
     manifest_path = os.path.join(gen_dir, 'manifest.json')
@@ -215,61 +278,53 @@ def check_paper(errors):
                         if f != 'manifest.json' and not f.startswith('.'))
         if sorted(outputs.keys()) != actual:
             errors.append('paper generated file list differs from manifest')
-    pdf = os.path.join(paper_dir, 'liquidity_role_anchor_theory.pdf')
+    check_pdf(os.path.join(paper_dir, 'liquidity_role_anchor_theory.pdf'),
+              'paper/liquidity_role_anchor_theory.pdf', errors)
+    check_latex_tree('paper', errors)
+
+
+def check_submission(errors):
+    """校验独立投稿稿：生成表清单、PDF 哈希/大小与文档一致、LaTeX 引用闭包。"""
+    sub_dir = os.path.join(ROOT, 'submission')
+    gen_dir = os.path.join(sub_dir, 'generated')
+    manifest_path = os.path.join(gen_dir, 'manifest.json')
+    if not os.path.isfile(manifest_path):
+        errors.append('missing submission manifest')
+        return
+    try:
+        manifest = json.loads(io.open(manifest_path, encoding='utf-8').read())
+    except Exception as exc:
+        errors.append('invalid submission manifest JSON: %s' % exc)
+        return
+    expected_names = ['tab_threshold.tex', 'tab_large_sample.tex', 'tab_stress.tex',
+                      'tab_mechanism.tex', 'stress_quintiles.dat']
+    if not isinstance(manifest, dict) or not manifest:
+        errors.append('submission manifest is empty')
+    else:
+        for name in expected_names:
+            if name not in manifest:
+                errors.append('submission manifest missing ' + name)
+            path = os.path.join(gen_dir, name)
+            if not os.path.isfile(path) or os.path.getsize(path) == 0:
+                errors.append('submission generated file missing or empty: ' + name)
+    if os.path.isdir(gen_dir):
+        actual = sorted(f for f in os.listdir(gen_dir)
+                        if f != 'manifest.json' and not f.startswith('.'))
+        if sorted(manifest.keys() if isinstance(manifest, dict) else []) != actual:
+            errors.append('submission generated file list differs from manifest')
+    pdf_rel = 'submission/liquidity_role_anchor_theory_article.pdf'
+    pdf = os.path.join(ROOT, pdf_rel)
+    check_pdf(pdf, pdf_rel, errors)
     if os.path.isfile(pdf):
-        if os.path.getsize(pdf) < 50000:
-            errors.append('paper PDF is unexpectedly small')
-        with open(pdf, 'rb') as f:
-            if f.read(5) != b'%PDF-':
-                errors.append('paper PDF has invalid header')
-    # 收集 LaTeX 标签、引用、文献与输入文件
-    labels = set()
-    refs = []
-    cites = set()
-    bibitems = set()
-    tex_files = []
-    for base, dirs, files in os.walk(paper_dir):
-        dirs[:] = [d for d in dirs if d not in ('.git', '__pycache__')]
-        for fn in files:
-            if fn.endswith('.tex'):
-                tex_files.append(os.path.join(base, fn))
-    for path in sorted(tex_files):
-        rel = os.path.relpath(path, ROOT).replace(os.sep, '/')
-        text = io.open(path, encoding='utf-8').read()
-        for m in re.finditer(r'\\label\{([^}]+)\}', text):
-            lab = m.group(1)
-            if lab in labels:
-                errors.append('duplicate LaTeX label %s in %s' % (lab, rel))
-            labels.add(lab)
-        refs.extend((m.group(1), rel) for m in
-                    re.finditer(r'\\(?:ref|eqref|pageref|autoref)\{([^}]+)\}', text))
-        for m in re.finditer(r'\\cite\{([^}]+)\}', text):
-            for key in m.group(1).split(','):
-                if key.strip():
-                    cites.add(key.strip())
-        for m in re.finditer(r'\\bibitem\{([^}]+)\}', text):
-            bibitems.add(m.group(1))
-        for m in re.finditer(r'\\input\{([^}]+)\}', text):
-            target = m.group(1).strip()
-            base = target if os.path.splitext(target)[1] else target + '.tex'
-            candidates = [
-                os.path.join(os.path.dirname(path), base),
-                os.path.join(paper_dir, base),
-            ]
-            if not any(os.path.isfile(c) for c in candidates):
-                errors.append('missing LaTeX input %s in %s' % (target, rel))
-    for ref, rel in refs:
-        if ref not in labels:
-            errors.append('undefined LaTeX reference %s in %s' % (ref, rel))
-    for key in sorted(cites):
-        if key not in bibitems:
-            errors.append('missing bibliography item for cite key: ' + key)
-    main_tex = os.path.join(paper_dir, 'main.tex')
-    if os.path.isfile(main_tex):
-        mt = io.open(main_tex, encoding='utf-8').read()
-        for token in ('\\begin{document}', '\\end{document}'):
-            if token not in mt:
-                errors.append('paper/main.tex missing ' + token)
+        digest = sha256_file(pdf)
+        size = os.path.getsize(pdf)
+        for doc in ('submission/README.md', 'README.md'):
+            text = io.open(os.path.join(ROOT, doc), encoding='utf-8').read()
+            if digest.upper() not in text.upper():
+                errors.append('%s missing current submission PDF SHA-256 %s' % (doc, digest.upper()))
+            if ('{:,}'.format(size) not in text) and (str(size) not in text):
+                errors.append('%s missing current submission PDF size %d' % (doc, size))
+    check_latex_tree('submission', errors)
 
 
 def main():
@@ -277,6 +332,7 @@ def main():
     check_required(errors)
     check_version(errors)
     check_paper(errors)
+    check_submission(errors)
     files = sorted(walk_files())
     checked = 0
     for rel in files:

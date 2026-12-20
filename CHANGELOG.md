@@ -17,6 +17,7 @@
 
 - v31 为 99 日单一半年分钟样本，v32 为收盘代理人日面板，不含盘中 RRST 与 10:30 执行窗口；全部为 B 级探索性证据，不构成因果识别，不修改生产参数、TAG、账户与调度。
 - `scripts/validate_repo.py` 将 v2.1 主稿/精要、第 11 节、v31/v32 脚本、JSON 与说明纳入必需项；第 11 节全部表格与图形数据由 `paper/build_tables.py` 从公开 JSON 自动生成并纳入 manifest。
+- 校验脚本扩展：新增 `submission/` 专项校验，覆盖生成表清单、5 个生成文件非空、24 页 PDF 的 SHA-256 与字节数同 `README.md`/`submission/README.md` 一致、LaTeX 标签/引用/文献闭包（支持 `\citep` 与可选参数 `\bibitem`）；同时修正 README 目录结构遗漏 v31/v32、阅读路径重复编号与版本表顺序。
 
 ## v2.0.0 — 2026-12-20
 
