@@ -14,6 +14,7 @@
 - 有效分歧：构造 \(u_{\mathrm{eff}}=\lambda u\)、\(D_{\mathrm{eff}}=A+\lambda u\)、\(B_{\mathrm{eff}}=|D_{\mathrm{eff}}|\)；FM \(R^2\) 由 0.2510 升至 0.2545（差 0.3481 个百分点，\(t=2.10\)），但 Beta×\(B_{\mathrm{eff}}\) 双重差 −0.0086（\(t=-0.21\)）、价格×\(B_{\mathrm{eff}}\) 双重差 +0.0017（\(t=0.04\)），H31d 未获支持，不替换原始 \(B\)。
 - 判定：H31a 部分支持；H31b 原方向被拒绝，登记探索性 H32（低股权暴露券低开更接近纯流动性折价、条件修复斜率更高）；H31c 仅价格分层获 B 级支持；H31d 未获支持。全部为收盘锚定 B 级探索性日线代理，不构成因果识别。
 - 同步更新根 README、`theory/README.md`、`research/README.md`、`lab/README.md`、`ROADMAP.md`、`CITATION.cff`、`VERSION` 与 `scripts/validate_repo.py`（新增 v36 必需文件、样本/价格代理/Beta/有效分歧/文档关键数字检查）。
+- 根 README 重写为学术型首页：摘要、v2.5 核心结论、三层框架、实证结果表、证据分级、阅读路径、复现与版本脉络；移除逐版长段落堆叠，历史细节保留于本文件与 `theory/README.md`。
 - 不替换 v2.1.0 排版 PDF；不修改生产参数、TAG、账户清单、计划任务与状态文件。
 
 ## v2.4.0 — 2026-12-21
