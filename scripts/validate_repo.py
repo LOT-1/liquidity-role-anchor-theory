@@ -65,6 +65,7 @@ REQUIRED = [
     'research/v30/README.md',
     'research/v30/PREREGISTRATION_v1_6.md',
     'research/v30/AMENDMENT_01_20261221.md',
+    'research/v30/shadow_v16_analyze.py',
     'research/v30/large_sample_v30.json',
     'research/v30/exit_geometry_v30.json',
     'research/v31/README.md',
@@ -580,9 +581,23 @@ def check_v16_shadow(errors):
     r30 = os.path.join(ROOT, 'research', 'v30', 'README.md')
     if os.path.isfile(r30):
         text = io.open(r30, encoding='utf-8').read()
-        for tok in ('AMENDMENT_01_20261221.md', 'shadow_v16_collect.py', '40 个有效交易日'):
+        for tok in ('AMENDMENT_01_20261221.md', 'shadow_v16_collect.py',
+                    'shadow_v16_analyze.py', '40 个有效交易日', '600'):
             if tok not in text:
                 errors.append('research/v30/README.md missing shadow token: %s' % tok)
+    ana = os.path.join(ROOT, 'research', 'v30', 'shadow_v16_analyze.py')
+    if os.path.isfile(ana):
+        text = io.open(ana, encoding='utf-8').read()
+        for tok in (
+            'cc75c31f2e83e2297676ceb2de84f34624f7c08d4f2933d99fb45880ade96eab',
+            'd97a0c65d5a9763c9dce8e9ab9c68d1ef3fe4cce1da8db7e7f021831a9f02f63',
+            'TARGET_CANDIDATE_BOND_DAYS = 600',
+            'BOOTSTRAP_DRAWS = 2000',
+            'NON_INFERIORITY_MARGIN_PP = -0.01',
+            'confirmatory',
+        ):
+            if tok not in text:
+                errors.append('shadow_v16_analyze.py missing frozen constant: %s' % tok)
 
 
 def main():
