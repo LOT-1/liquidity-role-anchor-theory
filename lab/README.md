@@ -98,4 +98,18 @@ export CB_STOCK_MAP=/path/to/research/v35/cb_stock_map.csv
 python lab/disagreement_anchor_v35.py
 ```
 
-全部脚本的合成/实测参数边界见各自输出 JSON 与 `research/v27`、`research/v28`、`research/v29`、`research/v30`、`research/v31`、`research/v32`、`research/v33`、`research/v34`、`research/v35` 说明；均不构成投资建议，也不修改生产参数。
+## `anchor_elasticity_v36.py`
+
+- 读取与 v34/v35 相同的 `CB_DAILY_DIR`、`CB_STOCK_DIR`、`CB_STOCK_MAP`（默认 `research/v35/cb_stock_map.csv`，985 行）；无原始行情时需显式设置 `CB_STOCK_DIR` 与 `CB_STOCK_MAP`。
+- 构造两种事前股权暴露代理：每日横截面去中位数的价格水位 \(pc_c=(P_{t-1}-\mathrm{median})/10\)，以及过去 60 日（至少 40 个观测）转债日收益对对应正股日收益的滚动 Beta（整体滞后一日、截断到 \([0,1.5]\)），并以 120 日（至少 80 个观测）做窗口稳健性。
+- 检验价格分层与 Beta 分层下 \(u\)、\(A\)、\(B\) 的异质斜率（加控制 \(A\)、`mom5`、`log(prev_amt20)`、`prev_range`）、价格/Beta 五等分、2×2 双排序前 5 只相对超额、年度稳健性，以及 \(u_{\mathrm{eff}}=\lambda u\)、\(D_{\mathrm{eff}}=A+\lambda u\)、\(B_{\mathrm{eff}}=|D_{\mathrm{eff}}|\) 的 FM \(R^2\) 与双排序比较。
+- 写出 `research/v36/anchor_elasticity_v36.json`；公开仓库不含原始行情。全部为收盘锚定 B 级探索性证据。
+
+```bash
+export CB_DAILY_DIR=/path/to/cb_full
+export CB_STOCK_DIR=/path/to/stocks_full
+export CB_STOCK_MAP=/path/to/research/v35/cb_stock_map.csv
+python lab/anchor_elasticity_v36.py
+```
+
+全部脚本的合成/实测参数边界见各自输出 JSON 与 `research/v27`、`research/v28`、`research/v29`、`research/v30`、`research/v31`、`research/v32`、`research/v33`、`research/v34`、`research/v35`、`research/v36` 说明；均不构成投资建议，也不修改生产参数。

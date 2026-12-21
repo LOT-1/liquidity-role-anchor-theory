@@ -29,6 +29,7 @@ REQUIRED = [
     'theory/流动性角色与锚定价差理论_v2.2_20261220.md',
     'theory/流动性角色与锚定价差理论_v2.3_20261220.md',
     'theory/流动性角色与锚定价差理论_v2.4_20261221.md',
+    'theory/流动性角色与锚定价差理论_v2.5_20261222.md',
     'theory/理论精要_v1.0_20261220.md',
     'theory/理论精要_v1.1_20261220.md',
     'theory/理论精要_v1.2_20261220.md',
@@ -42,6 +43,7 @@ REQUIRED = [
     'theory/理论精要_v2.2_20261220.md',
     'theory/理论精要_v2.3_20261220.md',
     'theory/理论精要_v2.4_20261221.md',
+    'theory/理论精要_v2.5_20261222.md',
     'docs/公开审阅与复现指南.md',
     'docs/全面检查核验记录_v1.2.2.md',
     'research/v22/anchor_theory_tests.json',
@@ -81,6 +83,8 @@ REQUIRED = [
     'research/v35/README.md',
     'research/v35/disagreement_anchor_v35.json',
     'research/v35/cb_stock_map.csv',
+    'research/v36/README.md',
+    'research/v36/anchor_elasticity_v36.json',
     'lab/README.md',
     'lab/frontier_lab.py',
     'lab/threshold_curves.py',
@@ -93,6 +97,7 @@ REQUIRED = [
     'lab/fundamental_split_v33.py',
     'lab/fundamental_split_v34.py',
     'lab/disagreement_anchor_v35.py',
+    'lab/anchor_elasticity_v36.py',
     'desk/theory_v1_tests.py', 'desk/theory_v1_1_tests.py', 'desk/theory_v1_2_tests.py',
     'desk/theory_v1_2_robustness.py',
     'paper/README.md', 'paper/main.tex', 'paper/build_tables.py',
@@ -564,6 +569,117 @@ def check_v35(errors):
             errors.append('v35 cb_stock_map.csv unique cb codes mismatch')
 
 
+def check_v36(errors):
+    """校验 v36 锚定弹性异质性 JSON 的关键统计量与 v2.5 文档引用一致。"""
+    path = os.path.join(ROOT, 'research', 'v36', 'anchor_elasticity_v36.json')
+    if not os.path.isfile(path):
+        return
+    try:
+        obj = json.loads(io.open(path, encoding='utf-8').read())
+    except Exception as exc:
+        errors.append('invalid v36 JSON: %s' % exc)
+        return
+    if obj.get('version') != 'v36.0':
+        errors.append('v36 JSON version mismatch')
+    if obj.get('generated_for') != 'theory v2.5.0':
+        errors.append('v36 JSON generated_for mismatch')
+    sp = obj.get('sample_profile', {})
+    expected_sample = {'cb_daily_rows': 746436, 'cb_bonds': 985, 'mapped_stocks': 900,
+                       'band_rows_u_filter': 88635, 'band_rows_with_lambda': 84086,
+                       'fm_rows': 82758, 'fm_days': 1654,
+                       'start': '2019-03-05', 'end': '2026-12-17'}
+    for key, val in expected_sample.items():
+        if sp.get(key) != val:
+            errors.append('v36 sample %s=%r expected %r' % (key, sp.get(key), val))
+    if abs(sp.get('lambda_coverage_pct', 0.0) - 94.87) > 5e-2:
+        errors.append('v36 lambda_coverage_pct mismatch')
+    try:
+        pp = obj['price_proxy_models']
+        p1 = pp['P1_A_u_price']['upc']
+        p2 = pp['P2_A_u_price_controls']['upc']
+        if abs(p1['mean'] - 0.0456) > 5e-4 or abs(p1['nw_t'] - 4.37) > 2e-2:
+            errors.append('v36 P1 upc mismatch')
+        if abs(p2['mean'] - 0.0776) > 5e-4 or abs(p2['nw_t'] - 4.06) > 2e-2:
+            errors.append('v36 P2 upc mismatch')
+        if abs(pp['P1_A_u_price']['r2_mean'] - 0.3238) > 5e-4:
+            errors.append('v36 P1 R2 mismatch')
+        if abs(pp['P2_A_u_price_controls']['r2_mean'] - 0.4559) > 5e-4:
+            errors.append('v36 P2 R2 mismatch')
+        pq = obj['price_quintile_models']
+        if abs(pq['Q0']['A_u']['u']['mean'] - 0.1020) > 1e-3:
+            errors.append('v36 price Q0 u slope mismatch')
+        if abs(pq['Q4']['A_u']['u']['mean'] - 0.2690) > 1e-3:
+            errors.append('v36 price Q4 u slope mismatch')
+        if abs(pq['Q4']['A_u']['u']['nw_t'] - 5.89) > 2e-2:
+            errors.append('v36 price Q4 u NW t mismatch')
+        if abs(pq['Q0']['A_B']['B']['mean'] - (-0.1040)) > 1e-3:
+            errors.append('v36 price Q0 B slope mismatch')
+        if abs(pq['Q4']['A_B']['B']['mean'] - (-0.2620)) > 1e-3:
+            errors.append('v36 price Q4 B slope mismatch')
+        if abs(pq['Q4']['A_B']['B']['nw_t'] - (-3.53)) > 2e-2:
+            errors.append('v36 price Q4 B NW t mismatch')
+        t2 = obj['two_by_two_price_B']
+        if abs(t2['HighPrice_HighB']['excess_pct'] - 0.0185) > 5e-4:
+            errors.append('v36 price 2x2 HighPrice_HighB excess mismatch')
+        if abs(t2['HighPrice_HighB']['excess_nw_t'] - 0.61) > 2e-2:
+            errors.append('v36 price 2x2 HighPrice_HighB NW t mismatch')
+        if abs(t2['DiD_HighPrice_minus_LowPrice']['excess_diff_pct'] - (-0.0961)) > 5e-4:
+            errors.append('v36 price 2x2 DiD mismatch')
+        if abs(t2['DiD_HighPrice_minus_LowPrice']['nw_t'] - (-2.46)) > 2e-2:
+            errors.append('v36 price 2x2 DiD NW t mismatch')
+        fm = obj['fm_models']
+        m2 = fm['M2_anchor_loading']['uxlam']
+        m3 = fm['M3_anchor_loading_plain_controls']['uxlam']
+        m5 = fm['M5_raw_B_inter']['Bxlam']
+        m5b = fm['M5b_raw_B_inter_controls']['Bxlam']
+        if abs(m2['mean'] - 0.3353) > 5e-4 or abs(m2['nw_t'] - 3.27) > 2e-2:
+            errors.append('v36 M2 uxlam mismatch')
+        if abs(m3['mean'] - 0.4551) > 5e-4 or abs(m3['nw_t'] - 2.00) > 2e-2:
+            errors.append('v36 M3a uxlam mismatch')
+        if abs(m5['mean'] - (-0.4227)) > 5e-4 or abs(m5['nw_t'] - (-2.53)) > 2e-2:
+            errors.append('v36 M5 Bxlam mismatch')
+        if abs(m5b['mean'] - (-0.5569)) > 5e-4 or abs(m5b['nw_t'] - (-2.41)) > 2e-2:
+            errors.append('v36 M5b Bxlam mismatch')
+        tb = obj['two_by_two_lambda_B']['DiD_HighLam_minus_LowLam']
+        if abs(tb['excess_diff_pct'] - (-0.0935)) > 5e-4 or abs(tb['nw_t'] - (-2.24)) > 2e-2:
+            errors.append('v36 lambda 2x2 DiD mismatch')
+        h31 = obj['h31_summary']
+        rb = h31['raw_B_vs_eff_B_r2']
+        if abs(rb['r2_diff_b_minus_a_pct'] - 0.3481) > 5e-4 or abs(rb['r2_diff_nw_t'] - 2.10) > 2e-2:
+            errors.append('v36 raw B vs Beff R2 difference mismatch')
+        rob = obj['robustness_beta120']
+        if rob['sample']['fm_rows'] != 77878 or rob['sample']['fm_days'] != 1625:
+            errors.append('v36 beta120 sample mismatch')
+        rfm = rob['fm_models']
+        r_m3 = rfm['M3_anchor_loading_plain_controls']['uxlam']
+        r_m5b = rfm['M5b_raw_B_inter_controls']['Bxlam']
+        r_did = rob['two_by_two_lambda_B']['DiD_HighLam_minus_LowLam']
+        if abs(r_m3['mean'] - (-0.8827)) > 5e-4 or abs(r_m3['nw_t'] - (-1.07)) > 2e-2:
+            errors.append('v36 beta120 M3a uxlam mismatch')
+        if abs(r_m5b['mean'] - 2.0112) > 5e-4 or abs(r_m5b['nw_t'] - 1.19) > 2e-2:
+            errors.append('v36 beta120 M5b Bxlam mismatch')
+        if abs(r_did['excess_diff_pct'] - (-0.0124)) > 5e-4 or abs(r_did['nw_t'] - (-0.32)) > 2e-2:
+            errors.append('v36 beta120 DiD mismatch')
+        py = obj['price_by_year']
+        pos_upc = sum(1 for y in py.values() if y.get('upc', -1) > 0)
+        neg_did = sum(1 for y in py.values() if y.get('DiD', {}).get('excess_diff_pct', 1) < 0)
+        if pos_upc != 7 or neg_did != 5:
+            errors.append('v36 price by-year direction counts=%d/%d expected 7/5' % (pos_upc, neg_did))
+    except (KeyError, TypeError) as exc:
+        errors.append('v36 JSON missing field: %s' % exc)
+    docs = ['README.md', 'research/v36/README.md',
+            'theory/流动性角色与锚定价差理论_v2.5_20261222.md',
+            'theory/理论精要_v2.5_20261222.md']
+    for rel in docs:
+        p = os.path.join(ROOT, rel.replace('/', os.sep))
+        if not os.path.isfile(p):
+            continue
+        text = io.open(p, encoding='utf-8').read().replace(u'\u2212', '-').replace(u'\uff0d', '-')
+        for token in ('0.0456', '-0.4227', '-0.0961', '0.0185', '0.269'):
+            if token not in text:
+                errors.append('%s missing v36 key figure %s' % (rel, token))
+
+
 def check_v16_shadow(errors):
     """v1.6 影子检验：冻结预注册文件不得改动；修正案 01 与采集记录约定存在。"""
     prereg = os.path.join(ROOT, 'research', 'v30', 'PREREGISTRATION_v1_6.md')
@@ -609,6 +725,7 @@ def main():
     check_v33(errors)
     check_v34(errors)
     check_v35(errors)
+    check_v36(errors)
     check_v16_shadow(errors)
     files = sorted(walk_files())
     checked = 0
