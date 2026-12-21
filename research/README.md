@@ -17,6 +17,7 @@
 | `v32/` | v2.1 | 八年日线压力状态检验：压力指数、五分位、Newey–West 斜率、中位高低组、分项纯深度超额与年度稳健性 | B（1,808 交易日探索性，收盘代理） |
 | `v33/` | v2.2 | 基本面修正与流动性折价分割：558 只转债、529 只正股、423,983 券日、1,428 个 Fama–MacBeth 交易日；命题 24 的小样本先行检验 | B（探索性，收盘代理） |
 | `v34/` | v2.3 | 全样本复核与生存者偏差校正：补齐 427 只转债与 371 只正股至 985 只转债、900 只正股；746,436 券日、87,406 个 Fama–MacBeth 券日、1,696 个交易日；H25 主检验 | B（探索性，收盘代理） |
+| `v35/` | v2.4 | 分歧锚边界检验：绝对股债分歧 \(B=\|A+u\|\) 的 Fama–MacBeth 回归、五等分双排序（前 3/5/10 只）、组内 \(A\) 条件斜率、有符号 \(D\) 对照与年度稳健性；H30a/H30b/H30c | B（探索性，收盘代理；分组事后选择） |
 
 ## 证据等级
 
@@ -41,6 +42,7 @@ python lab/pressure_state_v31.py
 python lab/state_dependence_v32.py
 python lab/fundamental_split_v33.py
 python lab/fundamental_split_v34.py
+python lab/disagreement_anchor_v35.py
 ```
 
 `v24/live_auction_fills_sanitized.jsonl` 只保留 `t`、`symbol`、`fill_px`、`fill_vol` 四个字段，供缺少本机日志时回退。v22/v23 的脚本与 JSON 保留了原策略库口径；其中依赖本机路径的脚本已改为环境变量。若缺少原始数据，脚本会报错而不是伪造输出。

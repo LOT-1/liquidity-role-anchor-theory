@@ -85,4 +85,17 @@ export CB_STOCK_MAP=/path/to/research/v34/cb_stock_map.csv
 python lab/fundamental_split_v34.py
 ```
 
-全部脚本的合成/实测参数边界见各自输出 JSON 与 `research/v27`、`research/v28`、`research/v29`、`research/v30`、`research/v31`、`research/v32`、`research/v33`、`research/v34` 说明；均不构成投资建议，也不修改生产参数。
+## `disagreement_anchor_v35.py`
+
+- 读取与 v34 相同的 `CB_DAILY_DIR`、`CB_STOCK_DIR`、`CB_STOCK_MAP`（默认 `research/v35/cb_stock_map.csv`，985 行）。
+- 构造 \(D=A+u\) 与 \(B=|D|\)；检验 M6–M10（控制 \(A\) 后 \(B\) 的系数、同时含 \(A,u,B\)、\(A\times B\) 与 \(u^2\)）、按 \(B\) 五等分的前 3/5/10 只双排序、各 \(B\) 组内 \(A\) 的条件斜率、有符号 \(D\) 对照与年度稳健性。
+- 写出 `research/v35/disagreement_anchor_v35.json`；公开仓库不含原始行情。全部为收盘锚定 B 级探索性证据。
+
+```bash
+export CB_DAILY_DIR=/path/to/cb_full
+export CB_STOCK_DIR=/path/to/stocks_full
+export CB_STOCK_MAP=/path/to/research/v35/cb_stock_map.csv
+python lab/disagreement_anchor_v35.py
+```
+
+全部脚本的合成/实测参数边界见各自输出 JSON 与 `research/v27`、`research/v28`、`research/v29`、`research/v30`、`research/v31`、`research/v32`、`research/v33`、`research/v34`、`research/v35` 说明；均不构成投资建议，也不修改生产参数。

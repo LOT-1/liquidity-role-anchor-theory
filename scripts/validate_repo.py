@@ -28,6 +28,7 @@ REQUIRED = [
     'theory/流动性角色与锚定价差理论_v2.1_20261220.md',
     'theory/流动性角色与锚定价差理论_v2.2_20261220.md',
     'theory/流动性角色与锚定价差理论_v2.3_20261220.md',
+    'theory/流动性角色与锚定价差理论_v2.4_20261221.md',
     'theory/理论精要_v1.0_20261220.md',
     'theory/理论精要_v1.1_20261220.md',
     'theory/理论精要_v1.2_20261220.md',
@@ -40,6 +41,7 @@ REQUIRED = [
     'theory/理论精要_v2.1_20261220.md',
     'theory/理论精要_v2.2_20261220.md',
     'theory/理论精要_v2.3_20261220.md',
+    'theory/理论精要_v2.4_20261221.md',
     'docs/公开审阅与复现指南.md',
     'docs/全面检查核验记录_v1.2.2.md',
     'research/v22/anchor_theory_tests.json',
@@ -74,6 +76,9 @@ REQUIRED = [
     'research/v34/README.md',
     'research/v34/fundamental_split_v34.json',
     'research/v34/cb_stock_map.csv',
+    'research/v35/README.md',
+    'research/v35/disagreement_anchor_v35.json',
+    'research/v35/cb_stock_map.csv',
     'lab/README.md',
     'lab/frontier_lab.py',
     'lab/threshold_curves.py',
@@ -85,6 +90,7 @@ REQUIRED = [
     'lab/state_dependence_v32.py',
     'lab/fundamental_split_v33.py',
     'lab/fundamental_split_v34.py',
+    'lab/disagreement_anchor_v35.py',
     'desk/theory_v1_tests.py', 'desk/theory_v1_1_tests.py', 'desk/theory_v1_2_tests.py',
     'desk/theory_v1_2_robustness.py',
     'paper/README.md', 'paper/main.tex', 'paper/build_tables.py',
@@ -469,6 +475,93 @@ def check_v34(errors):
             errors.append('v34 cb_stock_map.csv unique cb codes mismatch')
 
 
+def check_v35(errors):
+    """校验 v35 分歧锚全样本检验 JSON 的关键统计量与 v2.4 文档引用一致。"""
+    path = os.path.join(ROOT, 'research', 'v35', 'disagreement_anchor_v35.json')
+    if not os.path.isfile(path):
+        return
+    try:
+        obj = json.loads(io.open(path, encoding='utf-8').read())
+    except Exception as exc:
+        errors.append('invalid v35 JSON: %s' % exc)
+        return
+    if obj.get('version') != 'v35.0':
+        errors.append('v35 JSON version mismatch')
+    if obj.get('generated_for') != 'theory v2.4.0':
+        errors.append('v35 JSON generated_for mismatch')
+    sp = obj.get('sample_profile', {})
+    expected_sample = {'cb_daily_rows': 746436, 'cb_bonds': 985, 'mapped_stocks': 900,
+                       'band_rows': 88635, 'band_days': 1920, 'fm_rows': 87406, 'fm_days': 1696}
+    for key, val in expected_sample.items():
+        if sp.get(key) != val:
+            errors.append('v35 sample %s=%r expected %r' % (key, sp.get(key), val))
+    for key, val in (('mean_absD_pct', 0.7987), ('corr_A_D', 0.0496), ('corr_u_D', 0.9024)):
+        if abs(sp.get(key, 0.0) - val) > 1e-4:
+            errors.append('v35 sample %s mismatch' % key)
+    fm = obj.get('fm_models', {})
+    try:
+        m6, m7, m8 = fm['M6_A_absD'], fm['M7_A_absD_characteristics'], fm['M8_A_u_absD_characteristics']
+        if abs(m6['A']['mean'] - 0.1808) > 1e-4 or abs(m6['A']['nw_t'] - 4.06) > 1e-2:
+            errors.append('v35 M6 A mismatch')
+        if abs(m6['absD']['mean'] - (-0.1552)) > 1e-4 or abs(m6['absD']['nw_t'] - (-8.18)) > 1e-2:
+            errors.append('v35 M6 absD mismatch')
+        if abs(m6['r2_mean'] - 0.1394) > 1e-4:
+            errors.append('v35 M6 R2 mismatch')
+        if abs(m7['absD']['mean'] - (-0.1451)) > 1e-4 or abs(m7['absD']['nw_t'] - (-7.28)) > 1e-2:
+            errors.append('v35 M7 absD mismatch')
+        if abs(m8['absD']['mean'] - (-0.2628)) > 1e-4 or abs(m8['r2_mean'] - 0.4024) > 1e-4:
+            errors.append('v35 M8 absD/R2 mismatch')
+        if abs(fm['M9_A_absD_interaction_characteristics']['AD']['nw_t'] - (-1.53)) > 1e-2:
+            errors.append('v35 M9 interaction mismatch')
+        u2 = fm['M10_A_u_quadratic'].get('u2')
+        if u2 is None or abs(u2['mean'] - (-0.0366)) > 1e-4 or abs(u2['nw_t'] - (-2.84)) > 1e-2:
+            errors.append('v35 M10 u2 mismatch')
+        q4 = obj['absD_quintile_top5']['Q4']
+        if abs(q4['top_gross_pct'] - (-0.0073)) > 1e-4 or abs(q4['excess_pct'] - 0.0226) > 1e-4:
+            errors.append('v35 Q4 top5 mismatch')
+        d = obj['absD_quintile_differences']['Q4_minus_Q0']
+        if abs(d['top_gross_diff_pct'] - (-0.2941)) > 1e-4 or abs(d['top_gross_nw_t'] - (-6.97)) > 1e-2:
+            errors.append('v35 Q4-Q0 gross diff mismatch')
+        if abs(d['excess_diff_pct'] - (-0.0472)) > 1e-4 or abs(d['excess_nw_t'] - (-2.03)) > 1e-2:
+            errors.append('v35 Q4-Q0 excess diff mismatch')
+        topn = obj['absD_quintile_topn']
+        for nkey, val in (('top3', 0.0077), ('top5', 0.0226), ('top10', 0.0181)):
+            if abs(topn[nkey]['Q4']['excess_pct'] - val) > 1e-4:
+                errors.append('v35 Q4 %s excess mismatch' % nkey)
+        slopes = obj['within_absD_quintile_A_slope']
+        for q, val in (('Q0', 0.0557), ('Q1', 0.2304), ('Q2', 0.4460), ('Q3', 0.3685), ('Q4', -0.0308)):
+            if abs(slopes[q]['slope'] - val) > 1e-4:
+                errors.append('v35 within %s A slope mismatch' % q)
+        if abs(slopes['Q2']['nw_t'] - 3.27) > 1e-2 or abs(slopes['Q3']['nw_t'] - 3.33) > 1e-2:
+            errors.append('v35 within Q2/Q3 NW t mismatch')
+        if abs(slopes['Q4']['nw_t'] - (-0.46)) > 1e-2:
+            errors.append('v35 within Q4 NW t mismatch')
+        yearly = obj['by_year']
+        neg = sum(1 for y in yearly.values() if y.get('gross_Q4_minus_Q0_pct', 1) < 0)
+        if neg != 8:
+            errors.append('v35 yearly gross Q4-Q0 negative years=%d expected 8' % neg)
+    except (KeyError, TypeError) as exc:
+        errors.append('v35 JSON missing field: %s' % exc)
+    docs = ['README.md', 'research/v35/README.md',
+            'theory/流动性角色与锚定价差理论_v2.4_20261221.md',
+            'theory/理论精要_v2.4_20261221.md']
+    for rel in docs:
+        p = os.path.join(ROOT, rel.replace('/', os.sep))
+        if not os.path.isfile(p):
+            continue
+        text = io.open(p, encoding='utf-8').read().replace(u'\u2212', '-').replace(u'\uff0d', '-')
+        for token in ('-0.1552', '-0.2941', '0.0226'):
+            if token not in text:
+                errors.append('%s missing v35 key figure %s' % (rel, token))
+    map_path = os.path.join(ROOT, 'research', 'v35', 'cb_stock_map.csv')
+    if os.path.isfile(map_path):
+        rows = [ln for ln in io.open(map_path, encoding='utf-8').read().splitlines() if ln.strip()]
+        if len(rows) != 986:
+            errors.append('v35 cb_stock_map.csv rows=%d expected 986' % len(rows))
+        if len(set(r.split(',')[0] for r in rows[1:])) != 985:
+            errors.append('v35 cb_stock_map.csv unique cb codes mismatch')
+
+
 def main():
     errors = []
     check_required(errors)
@@ -477,6 +570,7 @@ def main():
     check_submission(errors)
     check_v33(errors)
     check_v34(errors)
+    check_v35(errors)
     files = sorted(walk_files())
     checked = 0
     for rel in files:
