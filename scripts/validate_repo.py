@@ -64,6 +64,7 @@ REQUIRED = [
     'research/v29/mx_mcp_crosscheck.json',
     'research/v30/README.md',
     'research/v30/PREREGISTRATION_v1_6.md',
+    'research/v30/AMENDMENT_01_20261221.md',
     'research/v30/large_sample_v30.json',
     'research/v30/exit_geometry_v30.json',
     'research/v31/README.md',
@@ -562,6 +563,28 @@ def check_v35(errors):
             errors.append('v35 cb_stock_map.csv unique cb codes mismatch')
 
 
+def check_v16_shadow(errors):
+    """v1.6 影子检验：冻结预注册文件不得改动；修正案 01 与采集记录约定存在。"""
+    prereg = os.path.join(ROOT, 'research', 'v30', 'PREREGISTRATION_v1_6.md')
+    amend = os.path.join(ROOT, 'research', 'v30', 'AMENDMENT_01_20261221.md')
+    if os.path.isfile(prereg):
+        h = hashlib.sha256(io.open(prereg, 'rb').read()).hexdigest()
+        if h != 'cc75c31f2e83e2297676ceb2de84f34624f7c08d4f2933d99fb45880ade96eab':
+            errors.append('PREREGISTRATION_v1_6.md changed (sha256=%s)' % h)
+    if os.path.isfile(amend):
+        text = io.open(amend, encoding='utf-8').read()
+        for tok in ('2026-12-21 记为样本无效日', '40 个有效交易日',
+                    'v21.7', '不改变任何变体定义、权重、阈值、主终点或判定规则'):
+            if tok not in text:
+                errors.append('AMENDMENT_01 missing token: %s' % tok)
+    r30 = os.path.join(ROOT, 'research', 'v30', 'README.md')
+    if os.path.isfile(r30):
+        text = io.open(r30, encoding='utf-8').read()
+        for tok in ('AMENDMENT_01_20261221.md', 'shadow_v16_collect.py', '40 个有效交易日'):
+            if tok not in text:
+                errors.append('research/v30/README.md missing shadow token: %s' % tok)
+
+
 def main():
     errors = []
     check_required(errors)
@@ -571,6 +594,7 @@ def main():
     check_v33(errors)
     check_v34(errors)
     check_v35(errors)
+    check_v16_shadow(errors)
     files = sorted(walk_files())
     checked = 0
     for rel in files:
