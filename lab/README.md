@@ -16,7 +16,7 @@ python lab/etf_factor_v37.py --data-dir "$ETF_DATA_DIR" --out research/v37/etf_f
 ## `frontier_lab.py`
 
 - 读取 `research/v26/execution_frontier.json`，按命题 14 重写 v1.2 执行前沿的阈值与差距，核对符号一致性。
-- 用固定种子的合成路径演示下边界 \(q=0\)、内点解与上边界解。
+- 用固定种子的合成路径演示下边界 $q=0$、内点解与上边界解。
 - 写出 `research/v27/simulation_lab.json`；只依赖 Python 3.9+ 与 NumPy。
 
 ```bash
@@ -74,7 +74,7 @@ python lab/state_dependence_v32.py
 ## `fundamental_split_v33.py`
 
 - 读取 `CB_DAILY_DIR`（可转债日线）、`CB_STOCK_DIR`（按六位股票代码命名的正股日线）与 `CB_STOCK_MAP`（默认 `research/v33/cb_stock_map.csv`）。
-- 用正股开盘跳空 \(u\) 代理隔夜基本面修正，检验 H25：控制 \(u\) 前后低开深度 \(A\) 的 Fama–MacBeth 系数变化、\(A\times u\) 交互项，以及按 \(u\) 五等分后的组内 top5 毛收益、同组候选带等权与相对超额。
+- 用正股开盘跳空 $u$ 代理隔夜基本面修正，检验 H25：控制 $u$ 前后低开深度 $A$ 的 Fama–MacBeth 系数变化、$A\times u$ 交互项，以及按 $u$ 五等分后的组内 top5 毛收益、同组候选带等权与相对超额。
 - 写出 `research/v33/fundamental_split_v33.json`；依赖 Python 3.9+、NumPy、pandas。公开仓库不含原始行情。
 
 ```bash
@@ -99,7 +99,7 @@ python lab/fundamental_split_v34.py
 ## `disagreement_anchor_v35.py`
 
 - 读取与 v34 相同的 `CB_DAILY_DIR`、`CB_STOCK_DIR`、`CB_STOCK_MAP`（默认 `research/v35/cb_stock_map.csv`，985 行）。
-- 构造 \(D=A+u\) 与 \(B=|D|\)；检验 M6–M10（控制 \(A\) 后 \(B\) 的系数、同时含 \(A,u,B\)、\(A\times B\) 与 \(u^2\)）、按 \(B\) 五等分的前 3/5/10 只双排序、各 \(B\) 组内 \(A\) 的条件斜率、有符号 \(D\) 对照与年度稳健性。
+- 构造 $D=A+u$ 与 $B=|D|$；检验 M6–M10（控制 $A$ 后 $B$ 的系数、同时含 $A,u,B$、$A\times B$ 与 $u^2$）、按 $B$ 五等分的前 3/5/10 只双排序、各 $B$ 组内 $A$ 的条件斜率、有符号 $D$ 对照与年度稳健性。
 - 写出 `research/v35/disagreement_anchor_v35.json`；公开仓库不含原始行情。全部为收盘锚定 B 级探索性证据。
 
 ```bash
@@ -112,8 +112,8 @@ python lab/disagreement_anchor_v35.py
 ## `anchor_elasticity_v36.py`
 
 - 读取与 v34/v35 相同的 `CB_DAILY_DIR`、`CB_STOCK_DIR`、`CB_STOCK_MAP`（默认 `research/v35/cb_stock_map.csv`，985 行）；无原始行情时需显式设置 `CB_STOCK_DIR` 与 `CB_STOCK_MAP`。
-- 构造两种事前股权暴露代理：每日横截面去中位数的价格水位 \(pc_c=(P_{t-1}-\mathrm{median})/10\)，以及过去 60 日（至少 40 个观测）转债日收益对对应正股日收益的滚动 Beta（整体滞后一日、截断到 \([0,1.5]\)），并以 120 日（至少 80 个观测）做窗口稳健性。
-- 检验价格分层与 Beta 分层下 \(u\)、\(A\)、\(B\) 的异质斜率（加控制 \(A\)、`mom5`、`log(prev_amt20)`、`prev_range`）、价格/Beta 五等分、2×2 双排序前 5 只相对超额、年度稳健性，以及 \(u_{\mathrm{eff}}=\lambda u\)、\(D_{\mathrm{eff}}=A+\lambda u\)、\(B_{\mathrm{eff}}=|D_{\mathrm{eff}}|\) 的 FM \(R^2\) 与双排序比较。
+- 构造两种事前股权暴露代理：每日横截面去中位数的价格水位 $pc_c=(P_{t-1}-\mathrm{median})/10$，以及过去 60 日（至少 40 个观测）转债日收益对对应正股日收益的滚动 Beta（整体滞后一日、截断到 $[0,1.5]$），并以 120 日（至少 80 个观测）做窗口稳健性。
+- 检验价格分层与 Beta 分层下 $u$、$A$、$B$ 的异质斜率（加控制 $A$、`mom5`、`log(prev_amt20)`、`prev_range`）、价格/Beta 五等分、2×2 双排序前 5 只相对超额、年度稳健性，以及 $u_{\mathrm{eff}}=\lambda u$、$D_{\mathrm{eff}}=A+\lambda u$、$B_{\mathrm{eff}}=|D_{\mathrm{eff}}|$ 的 FM $R^2$ 与双排序比较。
 - 写出 `research/v36/anchor_elasticity_v36.json`；公开仓库不含原始行情。全部为收盘锚定 B 级探索性证据。
 
 ```bash

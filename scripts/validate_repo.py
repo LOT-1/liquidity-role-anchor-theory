@@ -193,6 +193,31 @@ def check_markdown(rel, text, errors):
         errors.append('unbalanced display LaTeX in ' + rel)
     if text.count('```') % 2:
         errors.append('unbalanced code fence in ' + rel)
+    # GitHub 数学语法：行内 $...$，块级 $$ 独立成行；跳过代码块与行内代码。
+    in_fence = False
+    fence = None
+    display_markers = 0
+    for line in text.splitlines():
+        s = line.lstrip()
+        if not in_fence and (s.startswith('```') or s.startswith('~~~')):
+            in_fence = True
+            fence = s[:3]
+            continue
+        if in_fence:
+            if s.startswith(fence):
+                in_fence = False
+                fence = None
+            continue
+        if line.strip() == '$$':
+            display_markers += 1
+            continue
+        clean = re.sub(r'`[^`]*`', '', line)
+        if '$$' in clean:
+            errors.append('display math $$ must be on its own line in ' + rel)
+        if clean.count('$') % 2:
+            errors.append('odd inline $ count in ' + rel + ': ' + line.strip()[:80])
+    if display_markers % 2:
+        errors.append('unbalanced display math $$ in ' + rel)
     for m in re.finditer(r'\]\(([^)]+)\)', text):
         target = m.group(1).strip()
         if target.startswith(('http://', 'https://', 'mailto:', '#')):
@@ -618,7 +643,7 @@ def check_v28(errors):
         errors.append('missing v2.8 synthesis document')
         return
     doc = io.open(doc_path, encoding='utf-8').read()
-    for token in ('v2.8.1', '16 只 ETF', '1,805', '1,782', 'TREND_RP', '51.2%',
+    for token in ('v2.8.2', '16 只 ETF', '1,805', '1,782', 'TREND_RP', '51.2%',
                   '次日开盘', '不新增命题'):
         if token not in doc:
             errors.append('v2.8 synthesis missing token: %s' % token)
@@ -670,12 +695,12 @@ def check_v28(errors):
         except Exception as exc:
             errors.append('v37 JSON check failed: %s' % exc)
     readme = io.open(os.path.join(ROOT, 'README.md'), encoding='utf-8').read()
-    for token in ('v2.8.1', '理论精要_v2.8_20261223.md',
+    for token in ('v2.8.2', '理论精要_v2.8_20261223.md',
                   '投资思想综合与市场认识论_v2.8_20261223.md', 'v37'):
         if token not in readme:
             errors.append('README missing v2.8 token: %s' % token)
     theory_index = io.open(os.path.join(ROOT, 'theory', 'README.md'), encoding='utf-8').read()
-    for token in ('v2.8.1', '理论精要_v2.8_20261223.md',
+    for token in ('v2.8.2', '理论精要_v2.8_20261223.md',
                   '投资思想综合与市场认识论_v2.8_20261223.md', 'research/v37'):
         if token not in theory_index:
             errors.append('theory/README.md missing v2.8 token: %s' % token)

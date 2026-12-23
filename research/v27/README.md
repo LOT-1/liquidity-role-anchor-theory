@@ -21,6 +21,6 @@ python lab/frontier_lab.py
 ## 证据等级与边界
 
 - 命题 14 是代数恒等式：C 级（分析推导），本身不是经验发现。
-- `real_data_accounting_check` 是对既有 v1.2 公开数值的 C 级核算重写；其最大数值误差 \(6.5\times10^{-6}\) 来自源 JSON 百分比字段的四位小数舍入。
+- `real_data_accounting_check` 是对既有 v1.2 公开数值的 C 级核算重写；其最大数值误差 $6.5\times10^{-6}$ 来自源 JSON 百分比字段的四位小数舍入。
 - `synthetic_regimes` 与 `synthetic_regime_map` 是 C 级合成演示，参数全部为假设值；不是对真实市场的校准、回测或收益预测，不能用于生产参数。
 - 确认性检验门槛不变，见 `research/v26/PREREGISTRATION.md`。
