@@ -33,6 +33,7 @@ REQUIRED = [
     'theory/流动性角色与锚定价差理论_v2.6_20261223.md',
     'theory/流动性角色与锚定价差理论_v2.9_20261224.md',
     'theory/流动性角色与锚定价差理论_v3.0_20261224.md',
+    'theory/注意力溢价与T+1执行边界_v3.1_20261224.md',
     'theory/投资思想综合与市场认识论_v2.7_20261223.md',
     'theory/投资思想综合与市场认识论_v2.8_20261223.md',
     'theory/理论精要_v1.0_20261220.md',
@@ -54,6 +55,7 @@ REQUIRED = [
     'theory/理论精要_v2.8_20261223.md',
     'theory/理论精要_v2.9_20261224.md',
     'theory/理论精要_v3.0_20261224.md',
+    'theory/理论精要_v3.1_20261224.md',
     'reading/书目索引_v1.0_20261223.md',
     'docs/公开审阅与复现指南.md',
     'docs/全面检查核验记录_v1.2.2.md',
@@ -101,6 +103,8 @@ REQUIRED = [
     'research/v37/etf_factor_v37.json',
     'research/v38/README.md',
     'research/v38/etf_universe_v38.json',
+    'research/v39/README.md',
+    'research/v39/limit_up_execution_v39.json',
     'lab/README.md',
     'lab/frontier_lab.py',
     'lab/threshold_curves.py',
@@ -116,6 +120,7 @@ REQUIRED = [
     'lab/anchor_elasticity_v36.py',
     'lab/etf_factor_v37.py',
     'lab/etf_universe_v38.py',
+    'lab/limit_up_execution_v39.py',
     'desk/theory_v1_tests.py', 'desk/theory_v1_1_tests.py', 'desk/theory_v1_2_tests.py',
     'desk/theory_v1_2_robustness.py',
     'paper/README.md', 'paper/main.tex', 'paper/build_tables.py',
@@ -955,6 +960,86 @@ def check_v30(errors):
             errors.append('research/README.md missing v3.0 token: %s' % token)
 
 
+def check_v31(errors):
+    """校验 v3.1 注意力溢价与 T+1 执行边界、v39 涨停接力结果与目录入口。"""
+    doc_path = os.path.join(ROOT, 'theory', '注意力溢价与T+1执行边界_v3.1_20261224.md')
+    if not os.path.isfile(doc_path):
+        errors.append('missing v3.1 theory document')
+        return
+    doc = io.open(doc_path, encoding='utf-8').read()
+    for token in ('v3.1.0', '命题 31（收盘信号的可执行收益分解，C 级）',
+                  '1+R^{cc}_{t+1}=(1+G_{t+1})(1+R^{oc}_{t+1})',
+                  'H38', 'H39', 'H40', '2.01%', '2.38%', '-0.32%',
+                  '-0.49%', '-0.69%', 'T+1'):
+        if token not in doc:
+            errors.append('v3.1 theory document missing token: %s' % token)
+    brief_path = os.path.join(ROOT, 'theory', '理论精要_v3.1_20261224.md')
+    if not os.path.isfile(brief_path):
+        errors.append('missing v3.1 brief')
+    else:
+        brief = io.open(brief_path, encoding='utf-8').read()
+        for token in ('命题 31', 'H38', 'H39', 'H40', '2.01%', '-0.49%', '-0.69%'):
+            if token not in brief:
+                errors.append('v3.1 brief missing token: %s' % token)
+    r39_path = os.path.join(ROOT, 'research', 'v39', 'README.md')
+    if not os.path.isfile(r39_path):
+        errors.append('missing v39 README')
+    else:
+        r39 = io.open(r39_path, encoding='utf-8').read()
+        for token in ('v39', '5,222', '1,200', '67,375', '63,175',
+                      '2.01%', '-0.49%', '-0.69%', 'B 级探索'):
+            if token not in r39:
+                errors.append('v39 README missing token: %s' % token)
+    j_path = os.path.join(ROOT, 'research', 'v39', 'limit_up_execution_v39.json')
+    if not os.path.isfile(j_path):
+        errors.append('missing v39 JSON')
+    else:
+        try:
+            obj = json.loads(io.open(j_path, encoding='utf-8').read())
+            if obj.get('version') != 'v39.0':
+                errors.append('v39 JSON version mismatch')
+            sample = obj.get('sample', {})
+            checks = [('n_days', 1200), ('n_stocks', 5222), ('n_limit_up', 67375),
+                      ('n_signals', 63175)]
+            for key, want in checks:
+                if sample.get(key) != want:
+                    errors.append('v39 sample %s=%r expected %r' % (key, sample.get(key), want))
+            all_row = obj['overall'][0]
+            if abs(all_row.get('paper', 0) - 0.020146) > 2e-4:
+                errors.append('v39 overall paper mismatch')
+            if abs(all_row.get('exec_oo', 0) - (-0.004906)) > 2e-4:
+                errors.append('v39 overall exec_oo mismatch')
+            if abs(all_row.get('t_exec', 0) - (-7.127)) > 0.02:
+                errors.append('v39 overall t_exec mismatch')
+            fill_row = obj['overall'][1]
+            if abs(fill_row.get('exec_oo', 0) - (-0.006895)) > 2e-4:
+                errors.append('v39 fill exec_oo mismatch')
+            if abs(fill_row.get('t_exec', 0) - (-10.142)) > 0.02:
+                errors.append('v39 fill t_exec mismatch')
+            if len(obj.get('by_streak', [])) != 5:
+                errors.append('v39 by_streak count mismatch')
+            bs = obj.get('bootstrap', {})
+            if abs(bs.get('paper_minus_exec_mean', 0) - 0.023939) > 1e-4:
+                errors.append('v39 bootstrap paper_minus_exec_mean mismatch')
+        except (KeyError, TypeError, IndexError) as exc:
+            errors.append('v39 JSON missing field: %s' % exc)
+    readme = io.open(os.path.join(ROOT, 'README.md'), encoding='utf-8').read()
+    for token in ('v3.1.0', '理论精要_v3.1_20261224.md',
+                  '注意力溢价与T+1执行边界_v3.1_20261224.md',
+                  'research/v39/README.md', 'v3.0.0'):
+        if token not in readme:
+            errors.append('README missing v3.1 token: %s' % token)
+    theory_index = io.open(os.path.join(ROOT, 'theory', 'README.md'), encoding='utf-8').read()
+    for token in ('v3.1.0', '理论精要_v3.1_20261224.md',
+                  '注意力溢价与T+1执行边界_v3.1_20261224.md', 'research/v39'):
+        if token not in theory_index:
+            errors.append('theory/README.md missing v3.1 token: %s' % token)
+    research_index = io.open(os.path.join(ROOT, 'research', 'README.md'), encoding='utf-8').read()
+    for token in ('v39/', 'limit_up_execution_v39', 'B（探索性'):
+        if token not in research_index:
+            errors.append('research/README.md missing v3.1 token: %s' % token)
+
+
 def check_v29(errors):
     """校验 v2.9 组合执行边界、容量判据、经验总结与目录索引一致。"""
     v29_path = os.path.join(ROOT, 'theory', '流动性角色与锚定价差理论_v2.9_20261224.md')
@@ -1070,6 +1155,7 @@ def main():
     check_v28(errors)
     check_v29(errors)
     check_v30(errors)
+    check_v31(errors)
     check_v36(errors)
     check_v16_shadow(errors)
     files = sorted(walk_files())

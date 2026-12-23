@@ -25,6 +25,17 @@ export ETF_DATA_DIR=/path/to/etf_csv_dir
 python lab/etf_universe_v38.py --data-dir "$ETF_DATA_DIR" --out research/v38/etf_universe_v38.json
 ```
 
+## `limit_up_execution_v39.py`
+
+- 读取 `--data` 指向的 A 股日线面板（`code`、`date`、`open`、`close`、`high`、`low`、`volume`、`amount`、`pct`、`isST`），默认 `data/panel.parquet`。
+- 识别 2022-01-01 至 2026-12-16 的收盘封板样本，计算纸面收盘到收盘、隔夜缺口、开盘后收益、T+1 开盘到开盘与 T+1 到收盘收益；按连板高度、年份、板块、开盘缺口、流动性与成本分组，执行 10 日移动块 bootstrap。
+- 次日开盘涨幅达到涨停阈值减 0.6 个百分点时视为开盘封板，标记不可买并单独统计。
+- 写出 `research/v39/limit_up_execution_v39.json`；依赖 Python 3.9+、NumPy、pandas、pyarrow。公开仓库不含原始行情；全部为 B 级探索性结果，不修改生产参数。
+
+```bash
+python lab/limit_up_execution_v39.py --data data/panel.parquet --out research/v39/limit_up_execution_v39.json
+```
+
 ## `frontier_lab.py`
 
 - 读取 `research/v26/execution_frontier.json`，按命题 14 重写 v1.2 执行前沿的阈值与差距，核对符号一致性。
@@ -135,4 +146,4 @@ export CB_STOCK_MAP=/path/to/research/v35/cb_stock_map.csv
 python lab/anchor_elasticity_v36.py
 ```
 
-全部脚本的合成/实测参数边界见各自输出 JSON 与 `research/v27`、`research/v28`、`research/v29`、`research/v30`、`research/v31`、`research/v32`、`research/v33`、`research/v34`、`research/v35`、`research/v36`、`research/v37`、`research/v38` 说明；均不构成投资建议，也不修改生产参数。
+全部脚本的合成/实测参数边界见各自输出 JSON 与 `research/v27`、`research/v28`、`research/v29`、`research/v30`、`research/v31`、`research/v32`、`research/v33`、`research/v34`、`research/v35`、`research/v36`、`research/v37`、`research/v38`、`research/v39` 说明；均不构成投资建议，也不修改生产参数。
