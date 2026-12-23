@@ -19,7 +19,8 @@
 | `v34/` | v2.3 | 全样本复核与生存者偏差校正：补齐 427 只转债与 371 只正股至 985 只转债、900 只正股；746,436 券日、87,406 个 Fama–MacBeth 券日、1,696 个交易日；H25 主检验 | B（探索性，收盘代理） |
 | `v35/` | v2.4 | 分歧锚边界检验：绝对股债分歧 $B=\|A+u\|$ 的 Fama–MacBeth 回归、五等分双排序（前 3/5/10 只）、组内 $A$ 条件斜率、有符号 $D$ 对照与年度稳健性；H30a/H30b/H30c | B（探索性，收盘代理；分组事后选择） |
 | `v36/` | v2.5 | 锚定弹性异质性：价格水位与 60/120 日滚动 Beta 两种股权暴露代理， $u$、 $A$、 $B$ 的异质斜率与 2×2 双排序、 $B_{\mathrm{eff}}=\|A+\lambda u\|$ 比较与年度稳健性；H31a–H31d、H32 | B（探索性，收盘代理；Beta 窗口敏感；H32 事后登记） |
-| `v37/` | v2.8 | 阅读经验到 ETF 实验：16 只 ETF、行情 2019-07 至 2026-12、收益 1,782 日、10 种配置/趋势/动量/风险预算规则、子区间、0–20bp 成本与次日开盘执行敏感性 | B（探索性；未复权收盘价；当前存续 ETF 幸存者偏差；基准收盘调仓偏乐观） |
+| `v37/` | v2.8 | 阅读经验到 ETF 实验：16 只 ETF、行情 2019-07 至 2026-12、收益 1,782 日、10 种配置/趋势/动量/风险预算规则、子区间、0–20bp 成本与次日开盘执行敏感性 | B（探索性；接口前复权未独立审计；当前存续 ETF 幸存者偏差；基准收盘调仓偏乐观） |
+| `v38/` | v3.0 | 宽基 ETF 稳健性与权重映射：178 只 ETF（143 只存活、35 只退市或停止交易）、2019-08 至 2026-12、1,782 日、动态流动性、次日开盘执行、5bp 成本、类别资本与活跃只数分解、退市样本与门槛敏感性、bootstrap 与静态容量 | B（探索性；非预注册；接口前复权未独立审计；容量为 5% 日均成交额代理） |
 
 ## 证据等级
 
@@ -51,6 +52,7 @@ python lab/fundamental_split_v34.py
 python lab/disagreement_anchor_v35.py
 python lab/anchor_elasticity_v36.py
 ETF_DATA_DIR=/path/to/etf_csv_dir python lab/etf_factor_v37.py --data-dir "$ETF_DATA_DIR" --out research/v37/etf_factor_v37.json
+ETF_DATA_DIR=/path/to/etf_csv_dir python lab/etf_universe_v38.py --data-dir "$ETF_DATA_DIR" --out research/v38/etf_universe_v38.json
 ```
 
 `v24/live_auction_fills_sanitized.jsonl` 只保留 `t`、`symbol`、`fill_px`、`fill_vol` 四个字段，供缺少本机日志时回退。v22/v23 的脚本与 JSON 保留了原策略库口径；其中依赖本机路径的脚本已改为环境变量。若缺少原始数据，脚本会报错而不是伪造输出。

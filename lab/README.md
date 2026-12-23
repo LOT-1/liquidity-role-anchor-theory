@@ -13,6 +13,18 @@ export ETF_DATA_DIR=/path/to/etf_csv_dir
 python lab/etf_factor_v37.py --data-dir "$ETF_DATA_DIR" --out research/v37/etf_factor_v37.json
 ```
 
+## `etf_universe_v38.py`
+
+- 读取 `ETF_DATA_DIR` 或 `--data-dir` 指向的 ETF 日线目录（`SHSE_`/`SZSE_` 前缀的 CSV，包含 `open`、`close`、`volume` 等列）。
+- 在 178 只 ETF（143 只存活、35 只退市或停止交易）、2019-08-01 至 2026-12-07（1,782 个交易日）上，按动态流动性资格（上市满 200 日且 20 日中位成交额不低于 2,000 万元）检验 `BH300`、`60_40`、`EW`、`TREND`、`MOM3`、`DUALMOM`、`VOLRP`、`VT_EW`、`TREND_VT`、`TREND_RP`、`TREND_RP_CAP`、`TREND_RP_CLASS50`、`TREND_RP_CLASSEQ`；使用月末信号、次日开盘执行与 5bp 单边成本。
+- 输出类别资金份额、活跃只数、活跃只数份额、子区间、1,000 万/2,000 万/5,000 万门槛敏感性、143 只存活样本对比、v37 十六只池对比、成本敏感性与 5% 日均成交额容量代理。
+- 写出 `research/v38/etf_universe_v38.json`；依赖 Python 3.9+、NumPy、pandas。公开仓库不含原始行情；全部为 B 级探索性结果，不修改生产参数。
+
+```bash
+export ETF_DATA_DIR=/path/to/etf_csv_dir
+python lab/etf_universe_v38.py --data-dir "$ETF_DATA_DIR" --out research/v38/etf_universe_v38.json
+```
+
 ## `frontier_lab.py`
 
 - 读取 `research/v26/execution_frontier.json`，按命题 14 重写 v1.2 执行前沿的阈值与差距，核对符号一致性。
@@ -123,4 +135,4 @@ export CB_STOCK_MAP=/path/to/research/v35/cb_stock_map.csv
 python lab/anchor_elasticity_v36.py
 ```
 
-全部脚本的合成/实测参数边界见各自输出 JSON 与 `research/v27`、`research/v28`、`research/v29`、`research/v30`、`research/v31`、`research/v32`、`research/v33`、`research/v34`、`research/v35`、`research/v36`、`research/v37` 说明；均不构成投资建议，也不修改生产参数。
+全部脚本的合成/实测参数边界见各自输出 JSON 与 `research/v27`、`research/v28`、`research/v29`、`research/v30`、`research/v31`、`research/v32`、`research/v33`、`research/v34`、`research/v35`、`research/v36`、`research/v37`、`research/v38` 说明；均不构成投资建议，也不修改生产参数。

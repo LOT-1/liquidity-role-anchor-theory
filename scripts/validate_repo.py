@@ -32,6 +32,7 @@ REQUIRED = [
     'theory/流动性角色与锚定价差理论_v2.5_20261222.md',
     'theory/流动性角色与锚定价差理论_v2.6_20261223.md',
     'theory/流动性角色与锚定价差理论_v2.9_20261224.md',
+    'theory/流动性角色与锚定价差理论_v3.0_20261224.md',
     'theory/投资思想综合与市场认识论_v2.7_20261223.md',
     'theory/投资思想综合与市场认识论_v2.8_20261223.md',
     'theory/理论精要_v1.0_20261220.md',
@@ -52,6 +53,7 @@ REQUIRED = [
     'theory/理论精要_v2.7_20261223.md',
     'theory/理论精要_v2.8_20261223.md',
     'theory/理论精要_v2.9_20261224.md',
+    'theory/理论精要_v3.0_20261224.md',
     'reading/书目索引_v1.0_20261223.md',
     'docs/公开审阅与复现指南.md',
     'docs/全面检查核验记录_v1.2.2.md',
@@ -97,6 +99,8 @@ REQUIRED = [
     'research/v36/anchor_elasticity_v36.json',
     'research/v37/README.md',
     'research/v37/etf_factor_v37.json',
+    'research/v38/README.md',
+    'research/v38/etf_universe_v38.json',
     'lab/README.md',
     'lab/frontier_lab.py',
     'lab/threshold_curves.py',
@@ -111,6 +115,7 @@ REQUIRED = [
     'lab/disagreement_anchor_v35.py',
     'lab/anchor_elasticity_v36.py',
     'lab/etf_factor_v37.py',
+    'lab/etf_universe_v38.py',
     'desk/theory_v1_tests.py', 'desk/theory_v1_1_tests.py', 'desk/theory_v1_2_tests.py',
     'desk/theory_v1_2_robustness.py',
     'paper/README.md', 'paper/main.tex', 'paper/build_tables.py',
@@ -849,6 +854,107 @@ def check_v36(errors):
                 errors.append('%s missing v36 key figure %s' % (rel, token))
 
 
+def check_v30(errors):
+    """校验 v3.0 风险预算理论、v38 宽基 ETF 结果与目录入口。"""
+    doc_path = os.path.join(ROOT, 'theory', '流动性角色与锚定价差理论_v3.0_20261224.md')
+    if not os.path.isfile(doc_path):
+        errors.append('missing v3.0 theory document')
+        return
+    doc = io.open(doc_path, encoding='utf-8').read()
+    for token in ('v3.0.0', '命题 28（逆波动率的类别漂移，C 级）',
+                  '命题 29（两层风险预算的夏普聚合，C 级）',
+                  '命题 30（逆波动率权重的自由度偏差，C 级）',
+                  'S_p=\\sum_C \\sqrt{b_C}\\,S_C', 'H35', 'H36', 'H37',
+                  '预算审计', '不授权修改生产参数', '80.8%', '8.80%', '3.46%'):
+        if token not in doc:
+            errors.append('v3.0 theory document missing token: %s' % token)
+    brief_path = os.path.join(ROOT, 'theory', '理论精要_v3.0_20261224.md')
+    if not os.path.isfile(brief_path):
+        errors.append('missing v3.0 brief')
+    else:
+        brief = io.open(brief_path, encoding='utf-8').read()
+        for token in ('命题 28', '命题 29', '命题 30', '预算审计', 'H35', 'H36', 'H37',
+                      '8.80%', '3.46%', '80.8%'):
+            if token not in brief:
+                errors.append('v3.0 brief missing token: %s' % token)
+    r38_path = os.path.join(ROOT, 'research', 'v38', 'README.md')
+    if not os.path.isfile(r38_path):
+        errors.append('missing v38 README')
+    else:
+        r38 = io.open(r38_path, encoding='utf-8').read()
+        for token in ('v38', '178 只 ETF', '1,782', '3.46%', '8.80%', '80.8%',
+                      'CLASSEQ', '幸存者偏差', '5% 日均成交额', 'B 级探索'):
+            if token not in r38:
+                errors.append('v38 README missing token: %s' % token)
+    j_path = os.path.join(ROOT, 'research', 'v38', 'etf_universe_v38.json')
+    if not os.path.isfile(j_path):
+        errors.append('missing v38 JSON')
+    else:
+        try:
+            obj = json.loads(io.open(j_path, encoding='utf-8').read())
+            if obj.get('version') != 'v38.0':
+                errors.append('v38 JSON version mismatch')
+            sample = obj.get('sample', {})
+            if sample.get('files') != 178 or sample.get('n_days') != 1782:
+                errors.append('v38 sample files/n_days mismatch')
+            if sample.get('survivors') != 143 or sample.get('delisted_total') != 35:
+                errors.append('v38 sample survivors/delisted mismatch')
+            if sample.get('delisted_after_2019') != 19:
+                errors.append('v38 delisted_after_2019 mismatch')
+            b = obj['variants']['broad_all_20m']['strategies']
+            checks = [
+                ('TREND_RP', 'cagr', 0.034586, 1e-4),
+                ('TREND_RP', 'sharpe', 0.9772, 1e-3),
+                ('TREND_RP', 'max_drawdown', -0.042952, 1e-3),
+                ('TREND_RP_CLASSEQ', 'cagr', 0.088024, 1e-4),
+                ('TREND_RP_CLASSEQ', 'sharpe', 0.8874, 1e-3),
+                ('TREND_RP_CLASSEQ', 'max_drawdown', -0.144776, 1e-3),
+                ('TREND_RP_CAP', 'cagr', 0.069241, 1e-4),
+                ('TREND_RP_CLASS50', 'cagr', 0.061125, 1e-4),
+                ('MOM3', 'cagr', -0.006468, 1e-4),
+                ('MOM3', 'max_drawdown', -0.640274, 1e-3),
+            ]
+            for st, key, want, tol in checks:
+                got = b.get(st, {}).get(key)
+                if got is None or abs(got - want) > tol:
+                    errors.append('v38 %s %s mismatch: %r vs %r' % (st, key, got, want))
+            trp = b['TREND_RP']['avg_weights']
+            for k, want in (('bond', 0.8083), ('gold_commodity', 0.0307),
+                            ('overseas', 0.0239), ('domestic_equity', 0.1371)):
+                if abs(trp.get('avg_class', {}).get(k, -1) - want) > 1e-4:
+                    errors.append('v38 TREND_RP avg_class %s mismatch' % k)
+            for k, want in (('bond', 4.38), ('gold_commodity', 3.52),
+                            ('overseas', 4.43), ('domestic_equity', 26.13)):
+                if abs(trp.get('avg_active_class', {}).get(k, -1) - want) > 1e-2:
+                    errors.append('v38 TREND_RP avg_active_class %s mismatch' % k)
+            v37trp = obj['variants']['v37_16']['strategies']['TREND_RP']
+            if abs(v37trp.get('cagr', 0) - 0.095739) > 1e-4:
+                errors.append('v38 v37_16 TREND_RP cagr mismatch')
+            boot = obj['variants']['broad_all_20m']['bootstrap']
+            if abs(boot['TREND_RP-EW']['diff'] - 0.847) > 1e-3:
+                errors.append('v38 bootstrap TREND_RP-EW mismatch')
+            if abs(boot['TREND_RP_CLASSEQ-TREND_RP']['diff'] - (-0.2957)) > 1e-3:
+                errors.append('v38 bootstrap CLASSEQ-TREND_RP mismatch')
+        except (KeyError, TypeError) as exc:
+            errors.append('v38 JSON missing field: %s' % exc)
+    readme = io.open(os.path.join(ROOT, 'README.md'), encoding='utf-8').read()
+    for token in ('v3.0.0', '理论精要_v3.0_20261224.md',
+                  '流动性角色与锚定价差理论_v3.0_20261224.md',
+                  'research/v38/README.md', 'v2.9.0', 'v2.8.4', 'v37'):
+        if token not in readme:
+            errors.append('README missing v3.0 token: %s' % token)
+    theory_index = io.open(os.path.join(ROOT, 'theory', 'README.md'), encoding='utf-8').read()
+    for token in ('v3.0.0', '理论精要_v3.0_20261224.md',
+                  '流动性角色与锚定价差理论_v3.0_20261224.md',
+                  'v2.9.0', 'research/v38'):
+        if token not in theory_index:
+            errors.append('theory/README.md missing v3.0 token: %s' % token)
+    research_index = io.open(os.path.join(ROOT, 'research', 'README.md'), encoding='utf-8').read()
+    for token in ('v38/', 'etf_universe_v38', 'B（探索性'):
+        if token not in research_index:
+            errors.append('research/README.md missing v3.0 token: %s' % token)
+
+
 def check_v29(errors):
     """校验 v2.9 组合执行边界、容量判据、经验总结与目录索引一致。"""
     v29_path = os.path.join(ROOT, 'theory', '流动性角色与锚定价差理论_v2.9_20261224.md')
@@ -963,6 +1069,7 @@ def main():
     check_v27(errors)
     check_v28(errors)
     check_v29(errors)
+    check_v30(errors)
     check_v36(errors)
     check_v16_shadow(errors)
     files = sorted(walk_files())

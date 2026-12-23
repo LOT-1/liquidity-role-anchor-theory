@@ -1,0 +1,6115 @@
+{
+ "version": "v38.0",
+ "generated_for": "theory v3.0.0 evidence-constrained allocation and ETF breadth appendix",
+ "evidence_grade": "B（探索性；非预注册、非独立样本外）",
+ "data_note": "本地 ETF 日线缓存，接口口径为 ADJUST_PREV（前复权，见 market_data.py）；本版未独立审计分红/拆分处理，不把价格收益等同于经审计的总回报。",
+ "sample": {
+  "files": 178,
+  "study_start": "2019-08-01",
+  "study_end": "2026-12-07",
+  "n_days": 1782,
+  "survivors": 143,
+  "delisted_total": 35,
+  "delisted_after_2019": 19,
+  "delisted_codes_after_2019": [
+   "SHSE_510070",
+   "SHSE_510220",
+   "SHSE_510260",
+   "SHSE_510430",
+   "SHSE_510440",
+   "SHSE_510520",
+   "SHSE_511230",
+   "SHSE_511280",
+   "SHSE_511290",
+   "SHSE_512280",
+   "SHSE_512300",
+   "SHSE_512310",
+   "SHSE_512340",
+   "SHSE_512610",
+   "SZSE_159911",
+   "SZSE_159926",
+   "SZSE_159950",
+   "SZSE_159951",
+   "SZSE_159953"
+  ],
+  "execution": "month-end close signal; next trading day open execution; 5bp one-way cost",
+  "liquidity_primary": "20-day median turnover >= 20 million RMB; history >= 200 trading days"
+ },
+ "variants": {
+  "broad_all_20m": {
+   "n_assets": 178,
+   "universe": {
+    "median": 72,
+    "min": 33,
+    "max": 90,
+    "ever_eligible": 113
+   },
+   "strategies": {
+    "BH300": {
+     "cagr": 0.024487,
+     "vol": 0.18439,
+     "sharpe": 0.2234,
+     "max_drawdown": -0.421717,
+     "calmar": 0.0581,
+     "n_days": 1782,
+     "annual_turnover": 0.135,
+     "win_rate_month": 0.5281,
+     "yearly_returns": {
+      "2019": 0.072243,
+      "2020": 0.288618,
+      "2021": -0.040305,
+      "2022": -0.201277,
+      "2023": -0.097461,
+      "2024": 0.179346,
+      "2025": 0.208959,
+      "2026": -0.1232
+     },
+     "subperiods": {
+      "2019-08_2022-12": {
+       "cagr": 0.016869,
+       "vol": 0.196237,
+       "sharpe": 0.1836,
+       "max_drawdown": -0.376407,
+       "calmar": 0.0448,
+       "n_days": 831,
+       "win_rate_month": 0.5366,
+       "yearly_returns": {
+        "2019": 0.072243,
+        "2020": 0.288618,
+        "2021": -0.040305,
+        "2022": -0.201277
+       }
+      },
+      "2023-01_2026-12": {
+       "cagr": 0.031191,
+       "vol": 0.173482,
+       "sharpe": 0.2635,
+       "max_drawdown": -0.225887,
+       "calmar": 0.1381,
+       "n_days": 951,
+       "win_rate_month": 0.5208,
+       "yearly_returns": {
+        "2023": -0.097461,
+        "2024": 0.179346,
+        "2025": 0.208959,
+        "2026": -0.1232
+       }
+      }
+     },
+     "avg_weights": {
+      "avg_cash": 0.0,
+      "avg_n": 1.0,
+      "avg_weights": {
+       "SHSE_510300": 1.0
+      },
+      "avg_class": {
+       "bond": 0.0,
+       "gold_commodity": 0.0,
+       "overseas": 0.0,
+       "domestic_equity": 1.0
+      },
+      "avg_active_class": {
+       "bond": 0.0,
+       "gold_commodity": 0.0,
+       "overseas": 0.0,
+       "domestic_equity": 1.0
+      }
+     },
+     "capacity": {
+      "cap_5pct_median_yi": 0.41,
+      "cap_5pct_p10_yi": 0.41,
+      "cap_1pct_median_yi": 0.08
+     }
+    },
+    "60_40": {
+     "cagr": 0.034831,
+     "vol": 0.108422,
+     "sharpe": 0.37,
+     "max_drawdown": -0.233353,
+     "calmar": 0.1493,
+     "n_days": 1782,
+     "annual_turnover": 0.135,
+     "win_rate_month": 0.5281,
+     "yearly_returns": {
+      "2019": 0.048611,
+      "2020": 0.180165,
+      "2021": 0.000905,
+      "2022": -0.11243,
+      "2023": -0.041444,
+      "2024": 0.14957,
+      "2025": 0.125511,
+      "2026": -0.056292
+     },
+     "subperiods": {
+      "2019-08_2022-12": {
+       "cagr": 0.027979,
+       "vol": 0.115308,
+       "sharpe": 0.297,
+       "max_drawdown": -0.214916,
+       "calmar": 0.1302,
+       "n_days": 831,
+       "win_rate_month": 0.5366,
+       "yearly_returns": {
+        "2019": 0.048611,
+        "2020": 0.180165,
+        "2021": 0.000905,
+        "2022": -0.11243
+       }
+      },
+      "2023-01_2026-12": {
+       "cagr": 0.040856,
+       "vol": 0.102085,
+       "sharpe": 0.4432,
+       "max_drawdown": -0.132093,
+       "calmar": 0.3093,
+       "n_days": 951,
+       "win_rate_month": 0.5208,
+       "yearly_returns": {
+        "2023": -0.041444,
+        "2024": 0.14957,
+        "2025": 0.125511,
+        "2026": -0.056292
+       }
+      }
+     },
+     "avg_weights": {
+      "avg_cash": 0.0,
+      "avg_n": 2.0,
+      "avg_weights": {
+       "SHSE_510300": 0.6,
+       "SHSE_511260": 0.4
+      },
+      "avg_class": {
+       "bond": 0.4,
+       "gold_commodity": 0.0,
+       "overseas": 0.0,
+       "domestic_equity": 0.6
+      },
+      "avg_active_class": {
+       "bond": 1.0,
+       "gold_commodity": 0.0,
+       "overseas": 0.0,
+       "domestic_equity": 1.0
+      }
+     },
+     "capacity": {
+      "cap_5pct_median_yi": 0.01,
+      "cap_5pct_p10_yi": 0.01,
+      "cap_1pct_median_yi": 0.0
+     }
+    },
+    "EW": {
+     "cagr": 0.051095,
+     "vol": 0.162882,
+     "sharpe": 0.3875,
+     "max_drawdown": -0.295379,
+     "calmar": 0.173,
+     "n_days": 1782,
+     "annual_turnover": 1.494,
+     "win_rate_month": 0.5506,
+     "yearly_returns": {
+      "2019": 0.091904,
+      "2020": 0.280688,
+      "2021": 0.021718,
+      "2022": -0.151051,
+      "2023": -0.045471,
+      "2024": 0.153325,
+      "2025": 0.230488,
+      "2026": -0.121574
+     },
+     "subperiods": {
+      "2019-08_2022-12": {
+       "cagr": 0.057829,
+       "vol": 0.169444,
+       "sharpe": 0.4168,
+       "max_drawdown": -0.250313,
+       "calmar": 0.231,
+       "n_days": 831,
+       "win_rate_month": 0.6341,
+       "yearly_returns": {
+        "2019": 0.091904,
+        "2020": 0.280688,
+        "2021": 0.021718,
+        "2022": -0.151051
+       }
+      },
+      "2023-01_2026-12": {
+       "cagr": 0.045245,
+       "vol": 0.157013,
+       "sharpe": 0.3602,
+       "max_drawdown": -0.205933,
+       "calmar": 0.2197,
+       "n_days": 951,
+       "win_rate_month": 0.4792,
+       "yearly_returns": {
+        "2023": -0.045471,
+        "2024": 0.153325,
+        "2025": 0.230488,
+        "2026": -0.121574
+       }
+      }
+     },
+     "avg_weights": {
+      "avg_cash": 0.0,
+      "avg_n": 67.74,
+      "avg_weights": {
+       "SHSE_510050": 0.0157,
+       "SHSE_510180": 0.0157,
+       "SHSE_510300": 0.0157,
+       "SHSE_510310": 0.0157,
+       "SHSE_510330": 0.0157
+      },
+      "avg_class": {
+       "bond": 0.0739,
+       "gold_commodity": 0.0724,
+       "overseas": 0.1125,
+       "domestic_equity": 0.7411
+      },
+      "avg_active_class": {
+       "bond": 5.15,
+       "gold_commodity": 4.71,
+       "overseas": 7.89,
+       "domestic_equity": 50.0
+      }
+     },
+     "capacity": {
+      "cap_5pct_median_yi": 0.5,
+      "cap_5pct_p10_yi": 0.23,
+      "cap_1pct_median_yi": 0.1
+     }
+    },
+    "TREND": {
+     "cagr": 0.059656,
+     "vol": 0.150175,
+     "sharpe": 0.4613,
+     "max_drawdown": -0.254492,
+     "calmar": 0.2344,
+     "n_days": 1782,
+     "annual_turnover": 6.038,
+     "win_rate_month": 0.5393,
+     "yearly_returns": {
+      "2019": 0.082366,
+      "2020": 0.315718,
+      "2021": 0.060296,
+      "2022": -0.195352,
+      "2023": -0.002783,
+      "2024": 0.101605,
+      "2025": 0.224714,
+      "2026": -0.062687
+     },
+     "subperiods": {
+      "2019-08_2022-12": {
+       "cagr": 0.058347,
+       "vol": 0.161089,
+       "sharpe": 0.4329,
+       "max_drawdown": -0.231345,
+       "calmar": 0.2522,
+       "n_days": 831,
+       "win_rate_month": 0.5122,
+       "yearly_returns": {
+        "2019": 0.082366,
+        "2020": 0.315718,
+        "2021": 0.060296,
+        "2022": -0.195352
+       }
+      },
+      "2023-01_2026-12": {
+       "cagr": 0.060801,
+       "vol": 0.140029,
+       "sharpe": 0.4919,
+       "max_drawdown": -0.16257,
+       "calmar": 0.374,
+       "n_days": 951,
+       "win_rate_month": 0.5625,
+       "yearly_returns": {
+        "2023": -0.002783,
+        "2024": 0.101605,
+        "2025": 0.224714,
+        "2026": -0.062687
+       }
+      }
+     },
+     "avg_weights": {
+      "avg_cash": 0.0,
+      "avg_n": 38.46,
+      "avg_weights": {
+       "SHSE_511880": 0.0362,
+       "SHSE_511010": 0.0339,
+       "SHSE_511260": 0.0304,
+       "SHSE_518800": 0.0257,
+       "SHSE_518880": 0.0253
+      },
+      "avg_class": {
+       "bond": 0.1485,
+       "gold_commodity": 0.1213,
+       "overseas": 0.1101,
+       "domestic_equity": 0.6201
+      },
+      "avg_active_class": {
+       "bond": 4.38,
+       "gold_commodity": 3.52,
+       "overseas": 4.43,
+       "domestic_equity": 26.13
+      }
+     },
+     "capacity": {
+      "cap_5pct_median_yi": 0.33,
+      "cap_5pct_p10_yi": 0.12,
+      "cap_1pct_median_yi": 0.07
+     }
+    },
+    "MOM3": {
+     "cagr": -0.006468,
+     "vol": 0.289828,
+     "sharpe": 0.1235,
+     "max_drawdown": -0.640274,
+     "calmar": -0.0101,
+     "n_days": 1782,
+     "annual_turnover": 9.663,
+     "win_rate_month": 0.5281,
+     "yearly_returns": {
+      "2019": 0.081562,
+      "2020": 0.635865,
+      "2021": 0.090129,
+      "2022": -0.044401,
+      "2023": -0.21976,
+      "2024": 0.0321,
+      "2025": 0.089834,
+      "2026": -0.410634
+     },
+     "subperiods": {
+      "2019-08_2022-12": {
+       "cagr": 0.194904,
+       "vol": 0.288917,
+       "sharpe": 0.7616,
+       "max_drawdown": -0.394449,
+       "calmar": 0.4941,
+       "n_days": 831,
+       "win_rate_month": 0.5854,
+       "yearly_returns": {
+        "2019": 0.081562,
+        "2020": 0.635865,
+        "2021": 0.090129,
+        "2022": -0.044401
+       }
+      },
+      "2023-01_2026-12": {
+       "cagr": -0.15444,
+       "vol": 0.290378,
+       "sharpe": -0.4312,
+       "max_drawdown": -0.601326,
+       "calmar": -0.2568,
+       "n_days": 951,
+       "win_rate_month": 0.4792,
+       "yearly_returns": {
+        "2023": -0.21976,
+        "2024": 0.0321,
+        "2025": 0.089834,
+        "2026": -0.410634
+       }
+      }
+     },
+     "avg_weights": {
+      "avg_cash": 0.0,
+      "avg_n": 3.0,
+      "avg_weights": {
+       "SZSE_159949": 0.0674,
+       "SHSE_512480": 0.0674,
+       "SHSE_515220": 0.0674,
+       "SHSE_512760": 0.0599,
+       "SZSE_159985": 0.0524
+      },
+      "avg_class": {
+       "bond": 0.0037,
+       "gold_commodity": 0.1124,
+       "overseas": 0.1573,
+       "domestic_equity": 0.7266
+      },
+      "avg_active_class": {
+       "bond": 0.01,
+       "gold_commodity": 0.34,
+       "overseas": 0.47,
+       "domestic_equity": 2.18
+      }
+     },
+     "capacity": {
+      "cap_5pct_median_yi": 0.08,
+      "cap_5pct_p10_yi": 0.03,
+      "cap_1pct_median_yi": 0.02
+     }
+    },
+    "DUALMOM": {
+     "cagr": -0.006468,
+     "vol": 0.289828,
+     "sharpe": 0.1235,
+     "max_drawdown": -0.640274,
+     "calmar": -0.0101,
+     "n_days": 1782,
+     "annual_turnover": 9.663,
+     "win_rate_month": 0.5281,
+     "yearly_returns": {
+      "2019": 0.081562,
+      "2020": 0.635865,
+      "2021": 0.090129,
+      "2022": -0.044401,
+      "2023": -0.21976,
+      "2024": 0.0321,
+      "2025": 0.089834,
+      "2026": -0.410634
+     },
+     "subperiods": {
+      "2019-08_2022-12": {
+       "cagr": 0.194904,
+       "vol": 0.288917,
+       "sharpe": 0.7616,
+       "max_drawdown": -0.394449,
+       "calmar": 0.4941,
+       "n_days": 831,
+       "win_rate_month": 0.5854,
+       "yearly_returns": {
+        "2019": 0.081562,
+        "2020": 0.635865,
+        "2021": 0.090129,
+        "2022": -0.044401
+       }
+      },
+      "2023-01_2026-12": {
+       "cagr": -0.15444,
+       "vol": 0.290378,
+       "sharpe": -0.4312,
+       "max_drawdown": -0.601326,
+       "calmar": -0.2568,
+       "n_days": 951,
+       "win_rate_month": 0.4792,
+       "yearly_returns": {
+        "2023": -0.21976,
+        "2024": 0.0321,
+        "2025": 0.089834,
+        "2026": -0.410634
+       }
+      }
+     },
+     "avg_weights": {
+      "avg_cash": 0.0,
+      "avg_n": 3.0,
+      "avg_weights": {
+       "SZSE_159949": 0.0674,
+       "SHSE_512480": 0.0674,
+       "SHSE_515220": 0.0674,
+       "SHSE_512760": 0.0599,
+       "SZSE_159985": 0.0524
+      },
+      "avg_class": {
+       "bond": 0.0037,
+       "gold_commodity": 0.1124,
+       "overseas": 0.1573,
+       "domestic_equity": 0.7266
+      },
+      "avg_active_class": {
+       "bond": 0.01,
+       "gold_commodity": 0.34,
+       "overseas": 0.47,
+       "domestic_equity": 2.18
+      }
+     },
+     "capacity": {
+      "cap_5pct_median_yi": 0.08,
+      "cap_5pct_p10_yi": 0.03,
+      "cap_1pct_median_yi": 0.02
+     }
+    },
+    "VOLRP": {
+     "cagr": 0.033255,
+     "vol": 0.046553,
+     "sharpe": 0.7261,
+     "max_drawdown": -0.079173,
+     "calmar": 0.42,
+     "n_days": 1782,
+     "annual_turnover": 1.985,
+     "win_rate_month": 0.6067,
+     "yearly_returns": {
+      "2019": 0.035251,
+      "2020": 0.07417,
+      "2021": 0.023012,
+      "2022": -0.044805,
+      "2023": 0.009815,
+      "2024": 0.072806,
+      "2025": 0.084145,
+      "2026": -0.003041
+     },
+     "subperiods": {
+      "2019-08_2022-12": {
+       "cagr": 0.024496,
+       "vol": 0.048723,
+       "sharpe": 0.5211,
+       "max_drawdown": -0.079173,
+       "calmar": 0.3094,
+       "n_days": 831,
+       "win_rate_month": 0.6098,
+       "yearly_returns": {
+        "2019": 0.035251,
+        "2020": 0.07417,
+        "2021": 0.023012,
+        "2022": -0.044805
+       }
+      },
+      "2023-01_2026-12": {
+       "cagr": 0.04097,
+       "vol": 0.044591,
+       "sharpe": 0.9228,
+       "max_drawdown": -0.047252,
+       "calmar": 0.867,
+       "n_days": 951,
+       "win_rate_month": 0.6042,
+       "yearly_returns": {
+        "2023": 0.009815,
+        "2024": 0.072806,
+        "2025": 0.084145,
+        "2026": -0.003041
+       }
+      }
+     },
+     "avg_weights": {
+      "avg_cash": 0.0,
+      "avg_n": 67.74,
+      "avg_weights": {
+       "SHSE_511880": 0.5119,
+       "SHSE_511010": 0.0661,
+       "SHSE_511260": 0.0425,
+       "SHSE_511220": 0.0382,
+       "SHSE_511020": 0.0321
+      },
+      "avg_class": {
+       "bond": 0.7088,
+       "gold_commodity": 0.0339,
+       "overseas": 0.0343,
+       "domestic_equity": 0.2231
+      },
+      "avg_active_class": {
+       "bond": 5.15,
+       "gold_commodity": 4.71,
+       "overseas": 7.89,
+       "domestic_equity": 50.0
+      }
+     },
+     "capacity": {
+      "cap_5pct_median_yi": 1.45,
+      "cap_5pct_p10_yi": 0.62,
+      "cap_1pct_median_yi": 0.29
+     }
+    },
+    "VT_EW": {
+     "cagr": 0.048503,
+     "vol": 0.149636,
+     "sharpe": 0.3914,
+     "max_drawdown": -0.311276,
+     "calmar": 0.1558,
+     "n_days": 1782,
+     "annual_turnover": 1.9,
+     "win_rate_month": 0.5618,
+     "yearly_returns": {
+      "2019": 0.091904,
+      "2020": 0.25122,
+      "2021": 0.013551,
+      "2022": -0.161466,
+      "2023": -0.047833,
+      "2024": 0.182211,
+      "2025": 0.21231,
+      "2026": -0.10554
+     },
+     "subperiods": {
+      "2019-08_2022-12": {
+       "cagr": 0.044469,
+       "vol": 0.15281,
+       "sharpe": 0.3614,
+       "max_drawdown": -0.255888,
+       "calmar": 0.1738,
+       "n_days": 831,
+       "win_rate_month": 0.6341,
+       "yearly_returns": {
+        "2019": 0.091904,
+        "2020": 0.25122,
+        "2021": 0.013551,
+        "2022": -0.161466
+       }
+      },
+      "2023-01_2026-12": {
+       "cagr": 0.052041,
+       "vol": 0.146886,
+       "sharpe": 0.4186,
+       "max_drawdown": -0.195049,
+       "calmar": 0.2668,
+       "n_days": 951,
+       "win_rate_month": 0.5,
+       "yearly_returns": {
+        "2023": -0.047833,
+        "2024": 0.182211,
+        "2025": 0.21231,
+        "2026": -0.10554
+       }
+      }
+     },
+     "avg_weights": {
+      "avg_cash": 0.0906,
+      "avg_n": 67.74,
+      "avg_weights": {
+       "SHSE_510050": 0.0143,
+       "SHSE_510180": 0.0143,
+       "SHSE_510300": 0.0143,
+       "SHSE_510310": 0.0143,
+       "SHSE_510330": 0.0143
+      },
+      "avg_class": {
+       "bond": 0.0675,
+       "gold_commodity": 0.0659,
+       "overseas": 0.102,
+       "domestic_equity": 0.674
+      },
+      "avg_active_class": {
+       "bond": 5.15,
+       "gold_commodity": 4.71,
+       "overseas": 7.89,
+       "domestic_equity": 50.0
+      }
+     },
+     "capacity": {
+      "cap_5pct_median_yi": 0.52,
+      "cap_5pct_p10_yi": 0.26,
+      "cap_1pct_median_yi": 0.1
+     }
+    },
+    "TREND_VT": {
+     "cagr": 0.060001,
+     "vol": 0.132788,
+     "sharpe": 0.5056,
+     "max_drawdown": -0.254434,
+     "calmar": 0.2358,
+     "n_days": 1782,
+     "annual_turnover": 5.719,
+     "win_rate_month": 0.5506,
+     "yearly_returns": {
+      "2019": 0.082366,
+      "2020": 0.278109,
+      "2021": 0.05202,
+      "2022": -0.193647,
+      "2023": -0.009374,
+      "2024": 0.135333,
+      "2025": 0.211866,
+      "2026": -0.039786
+     },
+     "subperiods": {
+      "2019-08_2022-12": {
+       "cagr": 0.0477,
+       "vol": 0.142858,
+       "sharpe": 0.3979,
+       "max_drawdown": -0.22617,
+       "calmar": 0.2109,
+       "n_days": 831,
+       "win_rate_month": 0.5366,
+       "yearly_returns": {
+        "2019": 0.082366,
+        "2020": 0.278109,
+        "2021": 0.05202,
+        "2022": -0.193647
+       }
+      },
+      "2023-01_2026-12": {
+       "cagr": 0.070868,
+       "vol": 0.123391,
+       "sharpe": 0.617,
+       "max_drawdown": -0.12584,
+       "calmar": 0.5632,
+       "n_days": 951,
+       "win_rate_month": 0.5625,
+       "yearly_returns": {
+        "2023": -0.009374,
+        "2024": 0.135333,
+        "2025": 0.211866,
+        "2026": -0.039786
+       }
+      }
+     },
+     "avg_weights": {
+      "avg_cash": 0.0858,
+      "avg_n": 38.46,
+      "avg_weights": {
+       "SHSE_511880": 0.034,
+       "SHSE_511010": 0.0321,
+       "SHSE_511260": 0.029,
+       "SHSE_518800": 0.0242,
+       "SHSE_518880": 0.0239
+      },
+      "avg_class": {
+       "bond": 0.1404,
+       "gold_commodity": 0.1147,
+       "overseas": 0.1022,
+       "domestic_equity": 0.5569
+      },
+      "avg_active_class": {
+       "bond": 4.38,
+       "gold_commodity": 3.52,
+       "overseas": 4.43,
+       "domestic_equity": 26.13
+      }
+     },
+     "capacity": {
+      "cap_5pct_median_yi": 0.34,
+      "cap_5pct_p10_yi": 0.15,
+      "cap_1pct_median_yi": 0.07
+     }
+    },
+    "TREND_RP": {
+     "cagr": 0.034586,
+     "vol": 0.035442,
+     "sharpe": 0.9772,
+     "max_drawdown": -0.042952,
+     "calmar": 0.8052,
+     "n_days": 1782,
+     "annual_turnover": 2.632,
+     "win_rate_month": 0.7191,
+     "yearly_returns": {
+      "2019": 0.029687,
+      "2020": 0.062609,
+      "2021": 0.028003,
+      "2022": -0.013467,
+      "2023": 0.015875,
+      "2024": 0.038265,
+      "2025": 0.079552,
+      "2026": 0.016625
+     },
+     "subperiods": {
+      "2019-08_2022-12": {
+       "cagr": 0.030762,
+       "vol": 0.036721,
+       "sharpe": 0.8435,
+       "max_drawdown": -0.042952,
+       "calmar": 0.7162,
+       "n_days": 831,
+       "win_rate_month": 0.7073,
+       "yearly_returns": {
+        "2019": 0.029687,
+        "2020": 0.062609,
+        "2021": 0.028003,
+        "2022": -0.013467
+       }
+      },
+      "2023-01_2026-12": {
+       "cagr": 0.03794,
+       "vol": 0.034303,
+       "sharpe": 1.1028,
+       "max_drawdown": -0.03253,
+       "calmar": 1.1663,
+       "n_days": 951,
+       "win_rate_month": 0.7292,
+       "yearly_returns": {
+        "2023": 0.015875,
+        "2024": 0.038265,
+        "2025": 0.079552,
+        "2026": 0.016625
+       }
+      }
+     },
+     "avg_weights": {
+      "avg_cash": 0.0,
+      "avg_n": 38.46,
+      "avg_weights": {
+       "SHSE_511880": 0.6035,
+       "SHSE_511010": 0.0729,
+       "SHSE_511260": 0.0456,
+       "SHSE_511220": 0.0434,
+       "SHSE_511020": 0.027
+      },
+      "avg_class": {
+       "bond": 0.8083,
+       "gold_commodity": 0.0307,
+       "overseas": 0.0239,
+       "domestic_equity": 0.1371
+      },
+      "avg_active_class": {
+       "bond": 4.38,
+       "gold_commodity": 3.52,
+       "overseas": 4.43,
+       "domestic_equity": 26.13
+      }
+     },
+     "capacity": {
+      "cap_5pct_median_yi": 1.44,
+      "cap_5pct_p10_yi": 0.62,
+      "cap_1pct_median_yi": 0.29
+     }
+    },
+    "TREND_RP_CAP": {
+     "cagr": 0.069241,
+     "vol": 0.10089,
+     "sharpe": 0.7143,
+     "max_drawdown": -0.149922,
+     "calmar": 0.4618,
+     "n_days": 1782,
+     "annual_turnover": 4.607,
+     "win_rate_month": 0.6517,
+     "yearly_returns": {
+      "2019": 0.073905,
+      "2020": 0.247059,
+      "2021": 0.054989,
+      "2022": -0.127416,
+      "2023": 0.031627,
+      "2024": 0.117812,
+      "2025": 0.137454,
+      "2026": 0.012436
+     },
+     "subperiods": {
+      "2019-08_2022-12": {
+       "cagr": 0.062855,
+       "vol": 0.125633,
+       "sharpe": 0.5482,
+       "max_drawdown": -0.149922,
+       "calmar": 0.4192,
+       "n_days": 831,
+       "win_rate_month": 0.6098,
+       "yearly_returns": {
+        "2019": 0.073905,
+        "2020": 0.247059,
+        "2021": 0.054989,
+        "2022": -0.127416
+       }
+      },
+      "2023-01_2026-12": {
+       "cagr": 0.074852,
+       "vol": 0.072749,
+       "sharpe": 1.0288,
+       "max_drawdown": -0.062828,
+       "calmar": 1.1914,
+       "n_days": 951,
+       "win_rate_month": 0.6875,
+       "yearly_returns": {
+        "2023": 0.031627,
+        "2024": 0.117812,
+        "2025": 0.137454,
+        "2026": 0.012436
+       }
+      }
+     },
+     "avg_weights": {
+      "avg_cash": 0.0056,
+      "avg_n": 38.46,
+      "avg_weights": {
+       "SHSE_511880": 0.1,
+       "SHSE_511010": 0.0904,
+       "SHSE_511260": 0.0736,
+       "SHSE_511220": 0.0475,
+       "SHSE_511020": 0.0413
+      },
+      "avg_class": {
+       "bond": 0.3872,
+       "gold_commodity": 0.1204,
+       "overseas": 0.0694,
+       "domestic_equity": 0.4174
+      },
+      "avg_active_class": {
+       "bond": 4.38,
+       "gold_commodity": 3.52,
+       "overseas": 4.43,
+       "domestic_equity": 26.13
+      }
+     },
+     "capacity": {
+      "cap_5pct_median_yi": 0.46,
+      "cap_5pct_p10_yi": 0.14,
+      "cap_1pct_median_yi": 0.09
+     }
+    },
+    "TREND_RP_CLASS50": {
+     "cagr": 0.061125,
+     "vol": 0.077176,
+     "sharpe": 0.8075,
+     "max_drawdown": -0.082114,
+     "calmar": 0.7444,
+     "n_days": 1782,
+     "annual_turnover": 4.205,
+     "win_rate_month": 0.6404,
+     "yearly_returns": {
+      "2019": 0.049591,
+      "2020": 0.175208,
+      "2021": 0.045511,
+      "2022": -0.06531,
+      "2023": 0.024852,
+      "2024": 0.116621,
+      "2025": 0.134224,
+      "2026": -0.01068
+     },
+     "subperiods": {
+      "2019-08_2022-12": {
+       "cagr": 0.055909,
+       "vol": 0.083174,
+       "sharpe": 0.6958,
+       "max_drawdown": -0.082114,
+       "calmar": 0.6809,
+       "n_days": 831,
+       "win_rate_month": 0.6098,
+       "yearly_returns": {
+        "2019": 0.049591,
+        "2020": 0.175208,
+        "2021": 0.045511,
+        "2022": -0.06531
+       }
+      },
+      "2023-01_2026-12": {
+       "cagr": 0.065703,
+       "vol": 0.071568,
+       "sharpe": 0.9251,
+       "max_drawdown": -0.077543,
+       "calmar": 0.8473,
+       "n_days": 951,
+       "win_rate_month": 0.6667,
+       "yearly_returns": {
+        "2023": 0.024852,
+        "2024": 0.116621,
+        "2025": 0.134224,
+        "2026": -0.01068
+       }
+      }
+     },
+     "avg_weights": {
+      "avg_cash": 0.0,
+      "avg_n": 38.46,
+      "avg_weights": {
+       "SHSE_511880": 0.3741,
+       "SHSE_511010": 0.0454,
+       "SHSE_511260": 0.0279,
+       "SHSE_511220": 0.0268,
+       "SHSE_518800": 0.023
+      },
+      "avg_class": {
+       "bond": 0.5,
+       "gold_commodity": 0.102,
+       "overseas": 0.0626,
+       "domestic_equity": 0.3354
+      },
+      "avg_active_class": {
+       "bond": 4.38,
+       "gold_commodity": 3.52,
+       "overseas": 4.43,
+       "domestic_equity": 26.13
+      }
+     },
+     "capacity": {
+      "cap_5pct_median_yi": 0.59,
+      "cap_5pct_p10_yi": 0.21,
+      "cap_1pct_median_yi": 0.12
+     }
+    },
+    "TREND_RP_CLASSEQ": {
+     "cagr": 0.088024,
+     "vol": 0.100824,
+     "sharpe": 0.8874,
+     "max_drawdown": -0.144776,
+     "calmar": 0.608,
+     "n_days": 1782,
+     "annual_turnover": 5.358,
+     "win_rate_month": 0.6404,
+     "yearly_returns": {
+      "2019": 0.079776,
+      "2020": 0.201641,
+      "2021": 0.026418,
+      "2022": -0.110687,
+      "2023": 0.05939,
+      "2024": 0.199333,
+      "2025": 0.233707,
+      "2026": 0.00253
+     },
+     "subperiods": {
+      "2019-08_2022-12": {
+       "cagr": 0.050511,
+       "vol": 0.102844,
+       "sharpe": 0.5306,
+       "max_drawdown": -0.144776,
+       "calmar": 0.3489,
+       "n_days": 831,
+       "win_rate_month": 0.6098,
+       "yearly_returns": {
+        "2019": 0.079776,
+        "2020": 0.201641,
+        "2021": 0.026418,
+        "2022": -0.110687
+       }
+      },
+      "2023-01_2026-12": {
+       "cagr": 0.121898,
+       "vol": 0.099037,
+       "sharpe": 1.2114,
+       "max_drawdown": -0.100668,
+       "calmar": 1.2109,
+       "n_days": 951,
+       "win_rate_month": 0.6667,
+       "yearly_returns": {
+        "2023": 0.05939,
+        "2024": 0.199333,
+        "2025": 0.233707,
+        "2026": 0.00253
+       }
+      }
+     },
+     "avg_weights": {
+      "avg_cash": 0.0,
+      "avg_n": 38.46,
+      "avg_weights": {
+       "SHSE_511880": 0.2046,
+       "SHSE_513500": 0.0691,
+       "SHSE_518800": 0.0476,
+       "SZSE_159985": 0.0453,
+       "SZSE_159937": 0.0449
+      },
+      "avg_class": {
+       "bond": 0.2725,
+       "gold_commodity": 0.2257,
+       "overseas": 0.2294,
+       "domestic_equity": 0.2725
+      },
+      "avg_active_class": {
+       "bond": 4.38,
+       "gold_commodity": 3.52,
+       "overseas": 4.43,
+       "domestic_equity": 26.13
+      }
+     },
+     "capacity": {
+      "cap_5pct_median_yi": 0.34,
+      "cap_5pct_p10_yi": 0.05,
+      "cap_1pct_median_yi": 0.07
+     }
+    }
+   },
+   "bootstrap": {
+    "TREND_RP-EW": {
+     "diff": 0.847,
+     "lo": 0.3399,
+     "hi": 1.3037
+    },
+    "TREND_RP-BH300": {
+     "diff": 1.0202,
+     "lo": 0.4873,
+     "hi": 1.5425
+    },
+    "TREND_RP-TREND": {
+     "diff": 0.7458,
+     "lo": 0.3844,
+     "hi": 1.088
+    },
+    "TREND_RP-MOM3": {
+     "diff": 1.1154,
+     "lo": 0.4775,
+     "hi": 1.6368
+    },
+    "VOLRP-EW": {
+     "diff": 0.4019,
+     "lo": 0.1779,
+     "hi": 0.6062
+    },
+    "TREND_RP_CLASSEQ-EW": {
+     "diff": 0.5512,
+     "lo": 0.1309,
+     "hi": 1.009
+    },
+    "TREND_RP_CLASSEQ-TREND_RP": {
+     "diff": -0.2957,
+     "lo": -0.661,
+     "hi": 0.159
+    }
+   },
+   "cost_sensitivity": {
+    "TREND_RP": {
+     "0.0": {
+      "cagr": 0.035957,
+      "sharpe": 1.0138,
+      "max_drawdown": -0.042806
+     },
+     "0.0005": {
+      "cagr": 0.034586,
+      "sharpe": 0.9772,
+      "max_drawdown": -0.042952
+     },
+     "0.001": {
+      "cagr": 0.033217,
+      "sharpe": 0.9403,
+      "max_drawdown": -0.043098
+     },
+     "0.002": {
+      "cagr": 0.030483,
+      "sharpe": 0.8659,
+      "max_drawdown": -0.04339
+     }
+    },
+    "TREND_RP_CLASSEQ": {
+     "0.0": {
+      "cagr": 0.090954,
+      "sharpe": 0.9134,
+      "max_drawdown": -0.138413
+     },
+     "0.0005": {
+      "cagr": 0.088024,
+      "sharpe": 0.8874,
+      "max_drawdown": -0.144776
+     },
+     "0.001": {
+      "cagr": 0.085101,
+      "sharpe": 0.8613,
+      "max_drawdown": -0.151094
+     },
+     "0.002": {
+      "cagr": 0.079277,
+      "sharpe": 0.8087,
+      "max_drawdown": -0.163598
+     }
+    },
+    "TREND": {
+     "0.0": {
+      "cagr": 0.062872,
+      "sharpe": 0.4814,
+      "max_drawdown": -0.247809
+     },
+     "0.0005": {
+      "cagr": 0.059656,
+      "sharpe": 0.4613,
+      "max_drawdown": -0.254492
+     },
+     "0.001": {
+      "cagr": 0.056448,
+      "sharpe": 0.4412,
+      "max_drawdown": -0.261118
+     },
+     "0.002": {
+      "cagr": 0.050057,
+      "sharpe": 0.401,
+      "max_drawdown": -0.274204
+     }
+    },
+    "EW": {
+     "0.0": {
+      "cagr": 0.051883,
+      "sharpe": 0.3921,
+      "max_drawdown": -0.29392
+     },
+     "0.0005": {
+      "cagr": 0.051095,
+      "sharpe": 0.3875,
+      "max_drawdown": -0.295379
+     },
+     "0.001": {
+      "cagr": 0.050307,
+      "sharpe": 0.3829,
+      "max_drawdown": -0.296836
+     },
+     "0.002": {
+      "cagr": 0.048733,
+      "sharpe": 0.3737,
+      "max_drawdown": -0.29974
+     }
+    },
+    "VOLRP": {
+     "0.0": {
+      "cagr": 0.034287,
+      "sharpe": 0.7471,
+      "max_drawdown": -0.078206
+     },
+     "0.0005": {
+      "cagr": 0.033255,
+      "sharpe": 0.7261,
+      "max_drawdown": -0.079173
+     },
+     "0.001": {
+      "cagr": 0.032224,
+      "sharpe": 0.7049,
+      "max_drawdown": -0.08014
+     },
+     "0.002": {
+      "cagr": 0.030164,
+      "sharpe": 0.6625,
+      "max_drawdown": -0.08207
+     }
+    },
+    "MOM3": {
+     "0.0": {
+      "cagr": -0.001618,
+      "sharpe": 0.1403,
+      "max_drawdown": -0.631257
+     },
+     "0.0005": {
+      "cagr": -0.006468,
+      "sharpe": 0.1235,
+      "max_drawdown": -0.640274
+     },
+     "0.001": {
+      "cagr": -0.011298,
+      "sharpe": 0.1067,
+      "max_drawdown": -0.649076
+     },
+     "0.002": {
+      "cagr": -0.020897,
+      "sharpe": 0.0731,
+      "max_drawdown": -0.666053
+     }
+    }
+   }
+  },
+  "broad_surv_20m": {
+   "n_assets": 143,
+   "universe": {
+    "median": 72,
+    "min": 32,
+    "max": 90,
+    "ever_eligible": 112
+   },
+   "strategies": {
+    "BH300": {
+     "cagr": 0.024487,
+     "vol": 0.18439,
+     "sharpe": 0.2234,
+     "max_drawdown": -0.421717,
+     "calmar": 0.0581,
+     "n_days": 1782,
+     "annual_turnover": 0.135,
+     "win_rate_month": 0.5281,
+     "yearly_returns": {
+      "2019": 0.072243,
+      "2020": 0.288618,
+      "2021": -0.040305,
+      "2022": -0.201277,
+      "2023": -0.097461,
+      "2024": 0.179346,
+      "2025": 0.208959,
+      "2026": -0.1232
+     },
+     "subperiods": {
+      "2019-08_2022-12": {
+       "cagr": 0.016869,
+       "vol": 0.196237,
+       "sharpe": 0.1836,
+       "max_drawdown": -0.376407,
+       "calmar": 0.0448,
+       "n_days": 831,
+       "win_rate_month": 0.5366,
+       "yearly_returns": {
+        "2019": 0.072243,
+        "2020": 0.288618,
+        "2021": -0.040305,
+        "2022": -0.201277
+       }
+      },
+      "2023-01_2026-12": {
+       "cagr": 0.031191,
+       "vol": 0.173482,
+       "sharpe": 0.2635,
+       "max_drawdown": -0.225887,
+       "calmar": 0.1381,
+       "n_days": 951,
+       "win_rate_month": 0.5208,
+       "yearly_returns": {
+        "2023": -0.097461,
+        "2024": 0.179346,
+        "2025": 0.208959,
+        "2026": -0.1232
+       }
+      }
+     },
+     "avg_weights": {
+      "avg_cash": 0.0,
+      "avg_n": 1.0,
+      "avg_weights": {
+       "SHSE_510300": 1.0
+      },
+      "avg_class": {
+       "bond": 0.0,
+       "gold_commodity": 0.0,
+       "overseas": 0.0,
+       "domestic_equity": 1.0
+      },
+      "avg_active_class": {
+       "bond": 0.0,
+       "gold_commodity": 0.0,
+       "overseas": 0.0,
+       "domestic_equity": 1.0
+      }
+     },
+     "capacity": {
+      "cap_5pct_median_yi": 0.41,
+      "cap_5pct_p10_yi": 0.41,
+      "cap_1pct_median_yi": 0.08
+     }
+    },
+    "60_40": {
+     "cagr": 0.034831,
+     "vol": 0.108422,
+     "sharpe": 0.37,
+     "max_drawdown": -0.233353,
+     "calmar": 0.1493,
+     "n_days": 1782,
+     "annual_turnover": 0.135,
+     "win_rate_month": 0.5281,
+     "yearly_returns": {
+      "2019": 0.048611,
+      "2020": 0.180165,
+      "2021": 0.000905,
+      "2022": -0.11243,
+      "2023": -0.041444,
+      "2024": 0.14957,
+      "2025": 0.125511,
+      "2026": -0.056292
+     },
+     "subperiods": {
+      "2019-08_2022-12": {
+       "cagr": 0.027979,
+       "vol": 0.115308,
+       "sharpe": 0.297,
+       "max_drawdown": -0.214916,
+       "calmar": 0.1302,
+       "n_days": 831,
+       "win_rate_month": 0.5366,
+       "yearly_returns": {
+        "2019": 0.048611,
+        "2020": 0.180165,
+        "2021": 0.000905,
+        "2022": -0.11243
+       }
+      },
+      "2023-01_2026-12": {
+       "cagr": 0.040856,
+       "vol": 0.102085,
+       "sharpe": 0.4432,
+       "max_drawdown": -0.132093,
+       "calmar": 0.3093,
+       "n_days": 951,
+       "win_rate_month": 0.5208,
+       "yearly_returns": {
+        "2023": -0.041444,
+        "2024": 0.14957,
+        "2025": 0.125511,
+        "2026": -0.056292
+       }
+      }
+     },
+     "avg_weights": {
+      "avg_cash": 0.0,
+      "avg_n": 2.0,
+      "avg_weights": {
+       "SHSE_510300": 0.6,
+       "SHSE_511260": 0.4
+      },
+      "avg_class": {
+       "bond": 0.4,
+       "gold_commodity": 0.0,
+       "overseas": 0.0,
+       "domestic_equity": 0.6
+      },
+      "avg_active_class": {
+       "bond": 1.0,
+       "gold_commodity": 0.0,
+       "overseas": 0.0,
+       "domestic_equity": 1.0
+      }
+     },
+     "capacity": {
+      "cap_5pct_median_yi": 0.01,
+      "cap_5pct_p10_yi": 0.01,
+      "cap_1pct_median_yi": 0.0
+     }
+    },
+    "EW": {
+     "cagr": 0.051351,
+     "vol": 0.162825,
+     "sharpe": 0.3891,
+     "max_drawdown": -0.295379,
+     "calmar": 0.1738,
+     "n_days": 1782,
+     "annual_turnover": 1.497,
+     "win_rate_month": 0.5506,
+     "yearly_returns": {
+      "2019": 0.092503,
+      "2020": 0.282286,
+      "2021": 0.021718,
+      "2022": -0.151051,
+      "2023": -0.045471,
+      "2024": 0.153325,
+      "2025": 0.230488,
+      "2026": -0.121574
+     },
+     "subperiods": {
+      "2019-08_2022-12": {
+       "cagr": 0.058382,
+       "vol": 0.169325,
+       "sharpe": 0.42,
+       "max_drawdown": -0.250313,
+       "calmar": 0.2332,
+       "n_days": 831,
+       "win_rate_month": 0.6341,
+       "yearly_returns": {
+        "2019": 0.092503,
+        "2020": 0.282286,
+        "2021": 0.021718,
+        "2022": -0.151051
+       }
+      },
+      "2023-01_2026-12": {
+       "cagr": 0.045245,
+       "vol": 0.157013,
+       "sharpe": 0.3602,
+       "max_drawdown": -0.205933,
+       "calmar": 0.2197,
+       "n_days": 951,
+       "win_rate_month": 0.4792,
+       "yearly_returns": {
+        "2023": -0.045471,
+        "2024": 0.153325,
+        "2025": 0.230488,
+        "2026": -0.121574
+       }
+      }
+     },
+     "avg_weights": {
+      "avg_cash": 0.0,
+      "avg_n": 67.67,
+      "avg_weights": {
+       "SHSE_510050": 0.0158,
+       "SHSE_510180": 0.0158,
+       "SHSE_510300": 0.0158,
+       "SHSE_510310": 0.0158,
+       "SHSE_510330": 0.0158
+      },
+      "avg_class": {
+       "bond": 0.074,
+       "gold_commodity": 0.0726,
+       "overseas": 0.1127,
+       "domestic_equity": 0.7407
+      },
+      "avg_active_class": {
+       "bond": 5.15,
+       "gold_commodity": 4.71,
+       "overseas": 7.89,
+       "domestic_equity": 49.93
+      }
+     },
+     "capacity": {
+      "cap_5pct_median_yi": 0.5,
+      "cap_5pct_p10_yi": 0.23,
+      "cap_1pct_median_yi": 0.1
+     }
+    },
+    "TREND": {
+     "cagr": 0.059863,
+     "vol": 0.150103,
+     "sharpe": 0.4628,
+     "max_drawdown": -0.254492,
+     "calmar": 0.2352,
+     "n_days": 1782,
+     "annual_turnover": 6.046,
+     "win_rate_month": 0.5393,
+     "yearly_returns": {
+      "2019": 0.082701,
+      "2020": 0.317205,
+      "2021": 0.060296,
+      "2022": -0.195352,
+      "2023": -0.002783,
+      "2024": 0.101605,
+      "2025": 0.224714,
+      "2026": -0.062687
+     },
+     "subperiods": {
+      "2019-08_2022-12": {
+       "cagr": 0.058791,
+       "vol": 0.160946,
+       "sharpe": 0.4357,
+       "max_drawdown": -0.231345,
+       "calmar": 0.2541,
+       "n_days": 831,
+       "win_rate_month": 0.5122,
+       "yearly_returns": {
+        "2019": 0.082701,
+        "2020": 0.317205,
+        "2021": 0.060296,
+        "2022": -0.195352
+       }
+      },
+      "2023-01_2026-12": {
+       "cagr": 0.060801,
+       "vol": 0.140029,
+       "sharpe": 0.4919,
+       "max_drawdown": -0.16257,
+       "calmar": 0.374,
+       "n_days": 951,
+       "win_rate_month": 0.5625,
+       "yearly_returns": {
+        "2023": -0.002783,
+        "2024": 0.101605,
+        "2025": 0.224714,
+        "2026": -0.062687
+       }
+      }
+     },
+     "avg_weights": {
+      "avg_cash": 0.0,
+      "avg_n": 38.39,
+      "avg_weights": {
+       "SHSE_511880": 0.0363,
+       "SHSE_511010": 0.034,
+       "SHSE_511260": 0.0304,
+       "SHSE_518800": 0.0258,
+       "SHSE_518880": 0.0254
+      },
+      "avg_class": {
+       "bond": 0.1487,
+       "gold_commodity": 0.1216,
+       "overseas": 0.1102,
+       "domestic_equity": 0.6196
+      },
+      "avg_active_class": {
+       "bond": 4.38,
+       "gold_commodity": 3.52,
+       "overseas": 4.43,
+       "domestic_equity": 26.07
+      }
+     },
+     "capacity": {
+      "cap_5pct_median_yi": 0.33,
+      "cap_5pct_p10_yi": 0.12,
+      "cap_1pct_median_yi": 0.07
+     }
+    },
+    "MOM3": {
+     "cagr": -0.006468,
+     "vol": 0.289828,
+     "sharpe": 0.1235,
+     "max_drawdown": -0.640274,
+     "calmar": -0.0101,
+     "n_days": 1782,
+     "annual_turnover": 9.663,
+     "win_rate_month": 0.5281,
+     "yearly_returns": {
+      "2019": 0.081562,
+      "2020": 0.635865,
+      "2021": 0.090129,
+      "2022": -0.044401,
+      "2023": -0.21976,
+      "2024": 0.0321,
+      "2025": 0.089834,
+      "2026": -0.410634
+     },
+     "subperiods": {
+      "2019-08_2022-12": {
+       "cagr": 0.194904,
+       "vol": 0.288917,
+       "sharpe": 0.7616,
+       "max_drawdown": -0.394449,
+       "calmar": 0.4941,
+       "n_days": 831,
+       "win_rate_month": 0.5854,
+       "yearly_returns": {
+        "2019": 0.081562,
+        "2020": 0.635865,
+        "2021": 0.090129,
+        "2022": -0.044401
+       }
+      },
+      "2023-01_2026-12": {
+       "cagr": -0.15444,
+       "vol": 0.290378,
+       "sharpe": -0.4312,
+       "max_drawdown": -0.601326,
+       "calmar": -0.2568,
+       "n_days": 951,
+       "win_rate_month": 0.4792,
+       "yearly_returns": {
+        "2023": -0.21976,
+        "2024": 0.0321,
+        "2025": 0.089834,
+        "2026": -0.410634
+       }
+      }
+     },
+     "avg_weights": {
+      "avg_cash": 0.0,
+      "avg_n": 3.0,
+      "avg_weights": {
+       "SZSE_159949": 0.0674,
+       "SHSE_512480": 0.0674,
+       "SHSE_515220": 0.0674,
+       "SHSE_512760": 0.0599,
+       "SZSE_159985": 0.0524
+      },
+      "avg_class": {
+       "bond": 0.0037,
+       "gold_commodity": 0.1124,
+       "overseas": 0.1573,
+       "domestic_equity": 0.7266
+      },
+      "avg_active_class": {
+       "bond": 0.01,
+       "gold_commodity": 0.34,
+       "overseas": 0.47,
+       "domestic_equity": 2.18
+      }
+     },
+     "capacity": {
+      "cap_5pct_median_yi": 0.08,
+      "cap_5pct_p10_yi": 0.03,
+      "cap_1pct_median_yi": 0.02
+     }
+    },
+    "DUALMOM": {
+     "cagr": -0.006468,
+     "vol": 0.289828,
+     "sharpe": 0.1235,
+     "max_drawdown": -0.640274,
+     "calmar": -0.0101,
+     "n_days": 1782,
+     "annual_turnover": 9.663,
+     "win_rate_month": 0.5281,
+     "yearly_returns": {
+      "2019": 0.081562,
+      "2020": 0.635865,
+      "2021": 0.090129,
+      "2022": -0.044401,
+      "2023": -0.21976,
+      "2024": 0.0321,
+      "2025": 0.089834,
+      "2026": -0.410634
+     },
+     "subperiods": {
+      "2019-08_2022-12": {
+       "cagr": 0.194904,
+       "vol": 0.288917,
+       "sharpe": 0.7616,
+       "max_drawdown": -0.394449,
+       "calmar": 0.4941,
+       "n_days": 831,
+       "win_rate_month": 0.5854,
+       "yearly_returns": {
+        "2019": 0.081562,
+        "2020": 0.635865,
+        "2021": 0.090129,
+        "2022": -0.044401
+       }
+      },
+      "2023-01_2026-12": {
+       "cagr": -0.15444,
+       "vol": 0.290378,
+       "sharpe": -0.4312,
+       "max_drawdown": -0.601326,
+       "calmar": -0.2568,
+       "n_days": 951,
+       "win_rate_month": 0.4792,
+       "yearly_returns": {
+        "2023": -0.21976,
+        "2024": 0.0321,
+        "2025": 0.089834,
+        "2026": -0.410634
+       }
+      }
+     },
+     "avg_weights": {
+      "avg_cash": 0.0,
+      "avg_n": 3.0,
+      "avg_weights": {
+       "SZSE_159949": 0.0674,
+       "SHSE_512480": 0.0674,
+       "SHSE_515220": 0.0674,
+       "SHSE_512760": 0.0599,
+       "SZSE_159985": 0.0524
+      },
+      "avg_class": {
+       "bond": 0.0037,
+       "gold_commodity": 0.1124,
+       "overseas": 0.1573,
+       "domestic_equity": 0.7266
+      },
+      "avg_active_class": {
+       "bond": 0.01,
+       "gold_commodity": 0.34,
+       "overseas": 0.47,
+       "domestic_equity": 2.18
+      }
+     },
+     "capacity": {
+      "cap_5pct_median_yi": 0.08,
+      "cap_5pct_p10_yi": 0.03,
+      "cap_1pct_median_yi": 0.02
+     }
+    },
+    "VOLRP": {
+     "cagr": 0.033325,
+     "vol": 0.046465,
+     "sharpe": 0.7288,
+     "max_drawdown": -0.079173,
+     "calmar": 0.4209,
+     "n_days": 1782,
+     "annual_turnover": 1.983,
+     "win_rate_month": 0.6067,
+     "yearly_returns": {
+      "2019": 0.034794,
+      "2020": 0.075184,
+      "2021": 0.023012,
+      "2022": -0.044805,
+      "2023": 0.009815,
+      "2024": 0.072806,
+      "2025": 0.084145,
+      "2026": -0.003041
+     },
+     "subperiods": {
+      "2019-08_2022-12": {
+       "cagr": 0.024646,
+       "vol": 0.048543,
+       "sharpe": 0.5259,
+       "max_drawdown": -0.079173,
+       "calmar": 0.3113,
+       "n_days": 831,
+       "win_rate_month": 0.6098,
+       "yearly_returns": {
+        "2019": 0.034794,
+        "2020": 0.075184,
+        "2021": 0.023012,
+        "2022": -0.044805
+       }
+      },
+      "2023-01_2026-12": {
+       "cagr": 0.04097,
+       "vol": 0.044591,
+       "sharpe": 0.9228,
+       "max_drawdown": -0.047252,
+       "calmar": 0.867,
+       "n_days": 951,
+       "win_rate_month": 0.6042,
+       "yearly_returns": {
+        "2023": 0.009815,
+        "2024": 0.072806,
+        "2025": 0.084145,
+        "2026": -0.003041
+       }
+      }
+     },
+     "avg_weights": {
+      "avg_cash": 0.0,
+      "avg_n": 67.67,
+      "avg_weights": {
+       "SHSE_511880": 0.5123,
+       "SHSE_511010": 0.0662,
+       "SHSE_511260": 0.0425,
+       "SHSE_511220": 0.0382,
+       "SHSE_511020": 0.0321
+      },
+      "avg_class": {
+       "bond": 0.7092,
+       "gold_commodity": 0.0339,
+       "overseas": 0.0343,
+       "domestic_equity": 0.2226
+      },
+      "avg_active_class": {
+       "bond": 5.15,
+       "gold_commodity": 4.71,
+       "overseas": 7.89,
+       "domestic_equity": 49.93
+      }
+     },
+     "capacity": {
+      "cap_5pct_median_yi": 1.45,
+      "cap_5pct_p10_yi": 0.62,
+      "cap_1pct_median_yi": 0.29
+     }
+    },
+    "VT_EW": {
+     "cagr": 0.048759,
+     "vol": 0.149573,
+     "sharpe": 0.3931,
+     "max_drawdown": -0.311276,
+     "calmar": 0.1566,
+     "n_days": 1782,
+     "annual_turnover": 1.903,
+     "win_rate_month": 0.5618,
+     "yearly_returns": {
+      "2019": 0.092503,
+      "2020": 0.252782,
+      "2021": 0.013551,
+      "2022": -0.161466,
+      "2023": -0.047833,
+      "2024": 0.182211,
+      "2025": 0.21231,
+      "2026": -0.10554
+     },
+     "subperiods": {
+      "2019-08_2022-12": {
+       "cagr": 0.045015,
+       "vol": 0.152679,
+       "sharpe": 0.365,
+       "max_drawdown": -0.255888,
+       "calmar": 0.1759,
+       "n_days": 831,
+       "win_rate_month": 0.6341,
+       "yearly_returns": {
+        "2019": 0.092503,
+        "2020": 0.252782,
+        "2021": 0.013551,
+        "2022": -0.161466
+       }
+      },
+      "2023-01_2026-12": {
+       "cagr": 0.052041,
+       "vol": 0.146886,
+       "sharpe": 0.4186,
+       "max_drawdown": -0.195049,
+       "calmar": 0.2668,
+       "n_days": 951,
+       "win_rate_month": 0.5,
+       "yearly_returns": {
+        "2023": -0.047833,
+        "2024": 0.182211,
+        "2025": 0.21231,
+        "2026": -0.10554
+       }
+      }
+     },
+     "avg_weights": {
+      "avg_cash": 0.0906,
+      "avg_n": 67.67,
+      "avg_weights": {
+       "SHSE_510050": 0.0143,
+       "SHSE_510180": 0.0143,
+       "SHSE_510300": 0.0143,
+       "SHSE_510310": 0.0143,
+       "SHSE_510330": 0.0143
+      },
+      "avg_class": {
+       "bond": 0.0676,
+       "gold_commodity": 0.0661,
+       "overseas": 0.1022,
+       "domestic_equity": 0.6736
+      },
+      "avg_active_class": {
+       "bond": 5.15,
+       "gold_commodity": 4.71,
+       "overseas": 7.89,
+       "domestic_equity": 49.93
+      }
+     },
+     "capacity": {
+      "cap_5pct_median_yi": 0.52,
+      "cap_5pct_p10_yi": 0.25,
+      "cap_1pct_median_yi": 0.1
+     }
+    },
+    "TREND_VT": {
+     "cagr": 0.060208,
+     "vol": 0.132708,
+     "sharpe": 0.5073,
+     "max_drawdown": -0.254434,
+     "calmar": 0.2366,
+     "n_days": 1782,
+     "annual_turnover": 5.726,
+     "win_rate_month": 0.5506,
+     "yearly_returns": {
+      "2019": 0.082701,
+      "2020": 0.279554,
+      "2021": 0.05202,
+      "2022": -0.193647,
+      "2023": -0.009374,
+      "2024": 0.135333,
+      "2025": 0.211866,
+      "2026": -0.039786
+     },
+     "subperiods": {
+      "2019-08_2022-12": {
+       "cagr": 0.048139,
+       "vol": 0.142697,
+       "sharpe": 0.4011,
+       "max_drawdown": -0.22617,
+       "calmar": 0.2128,
+       "n_days": 831,
+       "win_rate_month": 0.5366,
+       "yearly_returns": {
+        "2019": 0.082701,
+        "2020": 0.279554,
+        "2021": 0.05202,
+        "2022": -0.193647
+       }
+      },
+      "2023-01_2026-12": {
+       "cagr": 0.070868,
+       "vol": 0.123391,
+       "sharpe": 0.617,
+       "max_drawdown": -0.12584,
+       "calmar": 0.5632,
+       "n_days": 951,
+       "win_rate_month": 0.5625,
+       "yearly_returns": {
+        "2023": -0.009374,
+        "2024": 0.135333,
+        "2025": 0.211866,
+        "2026": -0.039786
+       }
+      }
+     },
+     "avg_weights": {
+      "avg_cash": 0.0858,
+      "avg_n": 38.39,
+      "avg_weights": {
+       "SHSE_511880": 0.0341,
+       "SHSE_511010": 0.0322,
+       "SHSE_511260": 0.029,
+       "SHSE_518800": 0.0243,
+       "SHSE_518880": 0.0239
+      },
+      "avg_class": {
+       "bond": 0.1405,
+       "gold_commodity": 0.115,
+       "overseas": 0.1024,
+       "domestic_equity": 0.5563
+      },
+      "avg_active_class": {
+       "bond": 4.38,
+       "gold_commodity": 3.52,
+       "overseas": 4.43,
+       "domestic_equity": 26.07
+      }
+     },
+     "capacity": {
+      "cap_5pct_median_yi": 0.35,
+      "cap_5pct_p10_yi": 0.15,
+      "cap_1pct_median_yi": 0.07
+     }
+    },
+    "TREND_RP": {
+     "cagr": 0.034641,
+     "vol": 0.03533,
+     "sharpe": 0.9816,
+     "max_drawdown": -0.042952,
+     "calmar": 0.8065,
+     "n_days": 1782,
+     "annual_turnover": 2.631,
+     "win_rate_month": 0.7191,
+     "yearly_returns": {
+      "2019": 0.029124,
+      "2020": 0.063599,
+      "2021": 0.028003,
+      "2022": -0.013467,
+      "2023": 0.015875,
+      "2024": 0.038265,
+      "2025": 0.079552,
+      "2026": 0.016625
+     },
+     "subperiods": {
+      "2019-08_2022-12": {
+       "cagr": 0.030878,
+       "vol": 0.03649,
+       "sharpe": 0.8517,
+       "max_drawdown": -0.042952,
+       "calmar": 0.7189,
+       "n_days": 831,
+       "win_rate_month": 0.7073,
+       "yearly_returns": {
+        "2019": 0.029124,
+        "2020": 0.063599,
+        "2021": 0.028003,
+        "2022": -0.013467
+       }
+      },
+      "2023-01_2026-12": {
+       "cagr": 0.03794,
+       "vol": 0.034303,
+       "sharpe": 1.1028,
+       "max_drawdown": -0.03253,
+       "calmar": 1.1663,
+       "n_days": 951,
+       "win_rate_month": 0.7292,
+       "yearly_returns": {
+        "2023": 0.015875,
+        "2024": 0.038265,
+        "2025": 0.079552,
+        "2026": 0.016625
+       }
+      }
+     },
+     "avg_weights": {
+      "avg_cash": 0.0,
+      "avg_n": 38.39,
+      "avg_weights": {
+       "SHSE_511880": 0.6039,
+       "SHSE_511010": 0.073,
+       "SHSE_511260": 0.0456,
+       "SHSE_511220": 0.0434,
+       "SHSE_511020": 0.027
+      },
+      "avg_class": {
+       "bond": 0.8088,
+       "gold_commodity": 0.0307,
+       "overseas": 0.0239,
+       "domestic_equity": 0.1366
+      },
+      "avg_active_class": {
+       "bond": 4.38,
+       "gold_commodity": 3.52,
+       "overseas": 4.43,
+       "domestic_equity": 26.07
+      }
+     },
+     "capacity": {
+      "cap_5pct_median_yi": 1.44,
+      "cap_5pct_p10_yi": 0.62,
+      "cap_1pct_median_yi": 0.29
+     }
+    },
+    "TREND_RP_CAP": {
+     "cagr": 0.069454,
+     "vol": 0.100807,
+     "sharpe": 0.7167,
+     "max_drawdown": -0.149922,
+     "calmar": 0.4633,
+     "n_days": 1782,
+     "annual_turnover": 4.614,
+     "win_rate_month": 0.6517,
+     "yearly_returns": {
+      "2019": 0.074369,
+      "2020": 0.248352,
+      "2021": 0.054989,
+      "2022": -0.127416,
+      "2023": 0.031627,
+      "2024": 0.117812,
+      "2025": 0.137454,
+      "2026": 0.012436
+     },
+     "subperiods": {
+      "2019-08_2022-12": {
+       "cagr": 0.063309,
+       "vol": 0.125491,
+       "sharpe": 0.5521,
+       "max_drawdown": -0.149922,
+       "calmar": 0.4223,
+       "n_days": 831,
+       "win_rate_month": 0.6098,
+       "yearly_returns": {
+        "2019": 0.074369,
+        "2020": 0.248352,
+        "2021": 0.054989,
+        "2022": -0.127416
+       }
+      },
+      "2023-01_2026-12": {
+       "cagr": 0.074852,
+       "vol": 0.072749,
+       "sharpe": 1.0288,
+       "max_drawdown": -0.062828,
+       "calmar": 1.1914,
+       "n_days": 951,
+       "win_rate_month": 0.6875,
+       "yearly_returns": {
+        "2023": 0.031627,
+        "2024": 0.117812,
+        "2025": 0.137454,
+        "2026": 0.012436
+       }
+      }
+     },
+     "avg_weights": {
+      "avg_cash": 0.0056,
+      "avg_n": 38.39,
+      "avg_weights": {
+       "SHSE_511880": 0.1,
+       "SHSE_511010": 0.0904,
+       "SHSE_511260": 0.0736,
+       "SHSE_511220": 0.0475,
+       "SHSE_511020": 0.0413
+      },
+      "avg_class": {
+       "bond": 0.3872,
+       "gold_commodity": 0.1207,
+       "overseas": 0.0696,
+       "domestic_equity": 0.4169
+      },
+      "avg_active_class": {
+       "bond": 4.38,
+       "gold_commodity": 3.52,
+       "overseas": 4.43,
+       "domestic_equity": 26.07
+      }
+     },
+     "capacity": {
+      "cap_5pct_median_yi": 0.46,
+      "cap_5pct_p10_yi": 0.14,
+      "cap_1pct_median_yi": 0.09
+     }
+    },
+    "TREND_RP_CLASS50": {
+     "cagr": 0.061254,
+     "vol": 0.077133,
+     "sharpe": 0.8095,
+     "max_drawdown": -0.082114,
+     "calmar": 0.746,
+     "n_days": 1782,
+     "annual_turnover": 4.21,
+     "win_rate_month": 0.6404,
+     "yearly_returns": {
+      "2019": 0.049871,
+      "2020": 0.175954,
+      "2021": 0.045511,
+      "2022": -0.06531,
+      "2023": 0.024852,
+      "2024": 0.116621,
+      "2025": 0.134224,
+      "2026": -0.01068
+     },
+     "subperiods": {
+      "2019-08_2022-12": {
+       "cagr": 0.056187,
+       "vol": 0.083089,
+       "sharpe": 0.6995,
+       "max_drawdown": -0.082114,
+       "calmar": 0.6843,
+       "n_days": 831,
+       "win_rate_month": 0.6098,
+       "yearly_returns": {
+        "2019": 0.049871,
+        "2020": 0.175954,
+        "2021": 0.045511,
+        "2022": -0.06531
+       }
+      },
+      "2023-01_2026-12": {
+       "cagr": 0.065703,
+       "vol": 0.071568,
+       "sharpe": 0.9251,
+       "max_drawdown": -0.077543,
+       "calmar": 0.8473,
+       "n_days": 951,
+       "win_rate_month": 0.6667,
+       "yearly_returns": {
+        "2023": 0.024852,
+        "2024": 0.116621,
+        "2025": 0.134224,
+        "2026": -0.01068
+       }
+      }
+     },
+     "avg_weights": {
+      "avg_cash": 0.0,
+      "avg_n": 38.39,
+      "avg_weights": {
+       "SHSE_511880": 0.3741,
+       "SHSE_511010": 0.0454,
+       "SHSE_511260": 0.0279,
+       "SHSE_511220": 0.0268,
+       "SHSE_518800": 0.0231
+      },
+      "avg_class": {
+       "bond": 0.5,
+       "gold_commodity": 0.1022,
+       "overseas": 0.0627,
+       "domestic_equity": 0.3351
+      },
+      "avg_active_class": {
+       "bond": 4.38,
+       "gold_commodity": 3.52,
+       "overseas": 4.43,
+       "domestic_equity": 26.07
+      }
+     },
+     "capacity": {
+      "cap_5pct_median_yi": 0.6,
+      "cap_5pct_p10_yi": 0.21,
+      "cap_1pct_median_yi": 0.12
+     }
+    },
+    "TREND_RP_CLASSEQ": {
+     "cagr": 0.08807,
+     "vol": 0.100827,
+     "sharpe": 0.8878,
+     "max_drawdown": -0.144776,
+     "calmar": 0.6083,
+     "n_days": 1782,
+     "annual_turnover": 5.361,
+     "win_rate_month": 0.6404,
+     "yearly_returns": {
+      "2019": 0.079912,
+      "2020": 0.201865,
+      "2021": 0.026418,
+      "2022": -0.110687,
+      "2023": 0.05939,
+      "2024": 0.199333,
+      "2025": 0.233707,
+      "2026": 0.00253
+     },
+     "subperiods": {
+      "2019-08_2022-12": {
+       "cagr": 0.050607,
+       "vol": 0.102852,
+       "sharpe": 0.5315,
+       "max_drawdown": -0.144776,
+       "calmar": 0.3496,
+       "n_days": 831,
+       "win_rate_month": 0.6098,
+       "yearly_returns": {
+        "2019": 0.079912,
+        "2020": 0.201865,
+        "2021": 0.026418,
+        "2022": -0.110687
+       }
+      },
+      "2023-01_2026-12": {
+       "cagr": 0.121898,
+       "vol": 0.099037,
+       "sharpe": 1.2114,
+       "max_drawdown": -0.100668,
+       "calmar": 1.2109,
+       "n_days": 951,
+       "win_rate_month": 0.6667,
+       "yearly_returns": {
+        "2023": 0.05939,
+        "2024": 0.199333,
+        "2025": 0.233707,
+        "2026": 0.00253
+       }
+      }
+     },
+     "avg_weights": {
+      "avg_cash": 0.0,
+      "avg_n": 38.39,
+      "avg_weights": {
+       "SHSE_511880": 0.2046,
+       "SHSE_513500": 0.0691,
+       "SHSE_518800": 0.0476,
+       "SZSE_159985": 0.0453,
+       "SZSE_159937": 0.0449
+      },
+      "avg_class": {
+       "bond": 0.2725,
+       "gold_commodity": 0.2257,
+       "overseas": 0.2294,
+       "domestic_equity": 0.2725
+      },
+      "avg_active_class": {
+       "bond": 4.38,
+       "gold_commodity": 3.52,
+       "overseas": 4.43,
+       "domestic_equity": 26.07
+      }
+     },
+     "capacity": {
+      "cap_5pct_median_yi": 0.34,
+      "cap_5pct_p10_yi": 0.05,
+      "cap_1pct_median_yi": 0.07
+     }
+    }
+   },
+   "bootstrap": {
+    "TREND_RP-EW": {
+     "diff": 0.8491,
+     "lo": 0.3415,
+     "hi": 1.3038
+    },
+    "TREND_RP-BH300": {
+     "diff": 1.0238,
+     "lo": 0.4901,
+     "hi": 1.5429
+    },
+    "TREND_RP-TREND": {
+     "diff": 0.748,
+     "lo": 0.3887,
+     "hi": 1.0918
+    },
+    "TREND_RP-MOM3": {
+     "diff": 1.119,
+     "lo": 0.4845,
+     "hi": 1.6432
+    },
+    "VOLRP-EW": {
+     "diff": 0.4025,
+     "lo": 0.1782,
+     "hi": 0.6062
+    },
+    "TREND_RP_CLASSEQ-EW": {
+     "diff": 0.5501,
+     "lo": 0.13,
+     "hi": 1.0076
+    },
+    "TREND_RP_CLASSEQ-TREND_RP": {
+     "diff": -0.2989,
+     "lo": -0.6638,
+     "hi": 0.1577
+    }
+   },
+   "cost_sensitivity": {
+    "TREND_RP": {
+     "0.0": {
+      "cagr": 0.036011,
+      "sharpe": 1.0184,
+      "max_drawdown": -0.042806
+     },
+     "0.0005": {
+      "cagr": 0.034641,
+      "sharpe": 0.9816,
+      "max_drawdown": -0.042952
+     },
+     "0.001": {
+      "cagr": 0.033271,
+      "sharpe": 0.9446,
+      "max_drawdown": -0.043098
+     },
+     "0.002": {
+      "cagr": 0.030538,
+      "sharpe": 0.87,
+      "max_drawdown": -0.04339
+     }
+    },
+    "TREND_RP_CLASSEQ": {
+     "0.0": {
+      "cagr": 0.091002,
+      "sharpe": 0.9138,
+      "max_drawdown": -0.138413
+     },
+     "0.0005": {
+      "cagr": 0.08807,
+      "sharpe": 0.8878,
+      "max_drawdown": -0.144776
+     },
+     "0.001": {
+      "cagr": 0.085145,
+      "sharpe": 0.8617,
+      "max_drawdown": -0.151094
+     },
+     "0.002": {
+      "cagr": 0.079317,
+      "sharpe": 0.8091,
+      "max_drawdown": -0.163598
+     }
+    },
+    "TREND": {
+     "0.0": {
+      "cagr": 0.063084,
+      "sharpe": 0.4829,
+      "max_drawdown": -0.247809
+     },
+     "0.0005": {
+      "cagr": 0.059863,
+      "sharpe": 0.4628,
+      "max_drawdown": -0.254492
+     },
+     "0.001": {
+      "cagr": 0.05665,
+      "sharpe": 0.4427,
+      "max_drawdown": -0.261118
+     },
+     "0.002": {
+      "cagr": 0.050251,
+      "sharpe": 0.4023,
+      "max_drawdown": -0.274204
+     }
+    },
+    "EW": {
+     "0.0": {
+      "cagr": 0.052141,
+      "sharpe": 0.3936,
+      "max_drawdown": -0.29392
+     },
+     "0.0005": {
+      "cagr": 0.051351,
+      "sharpe": 0.3891,
+      "max_drawdown": -0.295379
+     },
+     "0.001": {
+      "cagr": 0.050562,
+      "sharpe": 0.3845,
+      "max_drawdown": -0.296836
+     },
+     "0.002": {
+      "cagr": 0.048984,
+      "sharpe": 0.3753,
+      "max_drawdown": -0.29974
+     }
+    },
+    "VOLRP": {
+     "0.0": {
+      "cagr": 0.034357,
+      "sharpe": 0.7499,
+      "max_drawdown": -0.078206
+     },
+     "0.0005": {
+      "cagr": 0.033325,
+      "sharpe": 0.7288,
+      "max_drawdown": -0.079173
+     },
+     "0.001": {
+      "cagr": 0.032295,
+      "sharpe": 0.7077,
+      "max_drawdown": -0.08014
+     },
+     "0.002": {
+      "cagr": 0.030237,
+      "sharpe": 0.6652,
+      "max_drawdown": -0.08207
+     }
+    },
+    "MOM3": {
+     "0.0": {
+      "cagr": -0.001618,
+      "sharpe": 0.1403,
+      "max_drawdown": -0.631257
+     },
+     "0.0005": {
+      "cagr": -0.006468,
+      "sharpe": 0.1235,
+      "max_drawdown": -0.640274
+     },
+     "0.001": {
+      "cagr": -0.011298,
+      "sharpe": 0.1067,
+      "max_drawdown": -0.649076
+     },
+     "0.002": {
+      "cagr": -0.020897,
+      "sharpe": 0.0731,
+      "max_drawdown": -0.666053
+     }
+    }
+   }
+  },
+  "broad_all_10m": {
+   "n_assets": 178,
+   "universe": {
+    "median": 84,
+    "min": 42,
+    "max": 103,
+    "ever_eligible": 129
+   },
+   "strategies": {
+    "BH300": {
+     "cagr": 0.024487,
+     "vol": 0.18439,
+     "sharpe": 0.2234,
+     "max_drawdown": -0.421717,
+     "calmar": 0.0581,
+     "n_days": 1782,
+     "annual_turnover": 0.135,
+     "win_rate_month": 0.5281,
+     "yearly_returns": {
+      "2019": 0.072243,
+      "2020": 0.288618,
+      "2021": -0.040305,
+      "2022": -0.201277,
+      "2023": -0.097461,
+      "2024": 0.179346,
+      "2025": 0.208959,
+      "2026": -0.1232
+     },
+     "subperiods": {
+      "2019-08_2022-12": {
+       "cagr": 0.016869,
+       "vol": 0.196237,
+       "sharpe": 0.1836,
+       "max_drawdown": -0.376407,
+       "calmar": 0.0448,
+       "n_days": 831,
+       "win_rate_month": 0.5366,
+       "yearly_returns": {
+        "2019": 0.072243,
+        "2020": 0.288618,
+        "2021": -0.040305,
+        "2022": -0.201277
+       }
+      },
+      "2023-01_2026-12": {
+       "cagr": 0.031191,
+       "vol": 0.173482,
+       "sharpe": 0.2635,
+       "max_drawdown": -0.225887,
+       "calmar": 0.1381,
+       "n_days": 951,
+       "win_rate_month": 0.5208,
+       "yearly_returns": {
+        "2023": -0.097461,
+        "2024": 0.179346,
+        "2025": 0.208959,
+        "2026": -0.1232
+       }
+      }
+     },
+     "avg_weights": {
+      "avg_cash": 0.0,
+      "avg_n": 1.0,
+      "avg_weights": {
+       "SHSE_510300": 1.0
+      },
+      "avg_class": {
+       "bond": 0.0,
+       "gold_commodity": 0.0,
+       "overseas": 0.0,
+       "domestic_equity": 1.0
+      },
+      "avg_active_class": {
+       "bond": 0.0,
+       "gold_commodity": 0.0,
+       "overseas": 0.0,
+       "domestic_equity": 1.0
+      }
+     },
+     "capacity": {
+      "cap_5pct_median_yi": 0.41,
+      "cap_5pct_p10_yi": 0.41,
+      "cap_1pct_median_yi": 0.08
+     }
+    },
+    "60_40": {
+     "cagr": 0.034831,
+     "vol": 0.108422,
+     "sharpe": 0.37,
+     "max_drawdown": -0.233353,
+     "calmar": 0.1493,
+     "n_days": 1782,
+     "annual_turnover": 0.135,
+     "win_rate_month": 0.5281,
+     "yearly_returns": {
+      "2019": 0.048611,
+      "2020": 0.180165,
+      "2021": 0.000905,
+      "2022": -0.11243,
+      "2023": -0.041444,
+      "2024": 0.14957,
+      "2025": 0.125511,
+      "2026": -0.056292
+     },
+     "subperiods": {
+      "2019-08_2022-12": {
+       "cagr": 0.027979,
+       "vol": 0.115308,
+       "sharpe": 0.297,
+       "max_drawdown": -0.214916,
+       "calmar": 0.1302,
+       "n_days": 831,
+       "win_rate_month": 0.5366,
+       "yearly_returns": {
+        "2019": 0.048611,
+        "2020": 0.180165,
+        "2021": 0.000905,
+        "2022": -0.11243
+       }
+      },
+      "2023-01_2026-12": {
+       "cagr": 0.040856,
+       "vol": 0.102085,
+       "sharpe": 0.4432,
+       "max_drawdown": -0.132093,
+       "calmar": 0.3093,
+       "n_days": 951,
+       "win_rate_month": 0.5208,
+       "yearly_returns": {
+        "2023": -0.041444,
+        "2024": 0.14957,
+        "2025": 0.125511,
+        "2026": -0.056292
+       }
+      }
+     },
+     "avg_weights": {
+      "avg_cash": 0.0,
+      "avg_n": 2.0,
+      "avg_weights": {
+       "SHSE_510300": 0.6,
+       "SHSE_511260": 0.4
+      },
+      "avg_class": {
+       "bond": 0.4,
+       "gold_commodity": 0.0,
+       "overseas": 0.0,
+       "domestic_equity": 0.6
+      },
+      "avg_active_class": {
+       "bond": 1.0,
+       "gold_commodity": 0.0,
+       "overseas": 0.0,
+       "domestic_equity": 1.0
+      }
+     },
+     "capacity": {
+      "cap_5pct_median_yi": 0.01,
+      "cap_5pct_p10_yi": 0.01,
+      "cap_1pct_median_yi": 0.0
+     }
+    },
+    "EW": {
+     "cagr": 0.055579,
+     "vol": 0.165265,
+     "sharpe": 0.41,
+     "max_drawdown": -0.288076,
+     "calmar": 0.1929,
+     "n_days": 1782,
+     "annual_turnover": 1.616,
+     "win_rate_month": 0.5618,
+     "yearly_returns": {
+      "2019": 0.089414,
+      "2020": 0.301709,
+      "2021": 0.037332,
+      "2022": -0.153303,
+      "2023": -0.045681,
+      "2024": 0.158168,
+      "2025": 0.232131,
+      "2026": -0.121985
+     },
+     "subperiods": {
+      "2019-08_2022-12": {
+       "cagr": 0.066027,
+       "vol": 0.170085,
+       "sharpe": 0.4613,
+       "max_drawdown": -0.232426,
+       "calmar": 0.2841,
+       "n_days": 831,
+       "win_rate_month": 0.6341,
+       "yearly_returns": {
+        "2019": 0.089414,
+        "2020": 0.301709,
+        "2021": 0.037332,
+        "2022": -0.153303
+       }
+      },
+      "2023-01_2026-12": {
+       "cagr": 0.046533,
+       "vol": 0.161023,
+       "sharpe": 0.3628,
+       "max_drawdown": -0.212346,
+       "calmar": 0.2191,
+       "n_days": 951,
+       "win_rate_month": 0.5,
+       "yearly_returns": {
+        "2023": -0.045681,
+        "2024": 0.158168,
+        "2025": 0.232131,
+        "2026": -0.121985
+       }
+      }
+     },
+     "avg_weights": {
+      "avg_cash": 0.0,
+      "avg_n": 78.74,
+      "avg_weights": {
+       "SHSE_510050": 0.0132,
+       "SHSE_510180": 0.0132,
+       "SHSE_510300": 0.0132,
+       "SHSE_510310": 0.0132,
+       "SHSE_510330": 0.0132
+      },
+      "avg_class": {
+       "bond": 0.0651,
+       "gold_commodity": 0.063,
+       "overseas": 0.1114,
+       "domestic_equity": 0.7604
+      },
+      "avg_active_class": {
+       "bond": 5.25,
+       "gold_commodity": 4.83,
+       "overseas": 8.93,
+       "domestic_equity": 59.73
+      }
+     },
+     "capacity": {
+      "cap_5pct_median_yi": 0.29,
+      "cap_5pct_p10_yi": 0.15,
+      "cap_1pct_median_yi": 0.06
+     }
+    },
+    "TREND": {
+     "cagr": 0.064038,
+     "vol": 0.15263,
+     "sharpe": 0.4834,
+     "max_drawdown": -0.236986,
+     "calmar": 0.2702,
+     "n_days": 1782,
+     "annual_turnover": 6.133,
+     "win_rate_month": 0.5618,
+     "yearly_returns": {
+      "2019": 0.0792,
+      "2020": 0.334959,
+      "2021": 0.079196,
+      "2022": -0.185057,
+      "2023": -0.005584,
+      "2024": 0.099743,
+      "2025": 0.228316,
+      "2026": -0.072028
+     },
+     "subperiods": {
+      "2019-08_2022-12": {
+       "cagr": 0.071362,
+       "vol": 0.161747,
+       "sharpe": 0.5074,
+       "max_drawdown": -0.213579,
+       "calmar": 0.3341,
+       "n_days": 831,
+       "win_rate_month": 0.5366,
+       "yearly_returns": {
+        "2019": 0.0792,
+        "2020": 0.334959,
+        "2021": 0.079196,
+        "2022": -0.185057
+       }
+      },
+      "2023-01_2026-12": {
+       "cagr": 0.057679,
+       "vol": 0.144277,
+       "sharpe": 0.4612,
+       "max_drawdown": -0.180208,
+       "calmar": 0.3201,
+       "n_days": 951,
+       "win_rate_month": 0.5833,
+       "yearly_returns": {
+        "2023": -0.005584,
+        "2024": 0.099743,
+        "2025": 0.228316,
+        "2026": -0.072028
+       }
+      }
+     },
+     "avg_weights": {
+      "avg_cash": 0.0,
+      "avg_n": 44.82,
+      "avg_weights": {
+       "SHSE_511880": 0.0311,
+       "SHSE_511010": 0.0296,
+       "SHSE_511260": 0.0269,
+       "SHSE_518800": 0.0224,
+       "SZSE_159930": 0.0222
+      },
+      "avg_class": {
+       "bond": 0.1325,
+       "gold_commodity": 0.1093,
+       "overseas": 0.1102,
+       "domestic_equity": 0.6479
+      },
+      "avg_active_class": {
+       "bond": 4.46,
+       "gold_commodity": 3.61,
+       "overseas": 5.02,
+       "domestic_equity": 31.73
+      }
+     },
+     "capacity": {
+      "cap_5pct_median_yi": 0.18,
+      "cap_5pct_p10_yi": 0.08,
+      "cap_1pct_median_yi": 0.04
+     }
+    },
+    "MOM3": {
+     "cagr": -0.005415,
+     "vol": 0.294516,
+     "sharpe": 0.1299,
+     "max_drawdown": -0.627758,
+     "calmar": -0.0086,
+     "n_days": 1782,
+     "annual_turnover": 9.753,
+     "win_rate_month": 0.5169,
+     "yearly_returns": {
+      "2019": 0.07381,
+      "2020": 0.604741,
+      "2021": 0.090129,
+      "2022": 0.023043,
+      "2023": -0.206322,
+      "2024": 0.0321,
+      "2025": 0.043933,
+      "2026": -0.415355
+     },
+     "subperiods": {
+      "2019-08_2022-12": {
+       "cagr": 0.209536,
+       "vol": 0.294608,
+       "sharpe": 0.7941,
+       "max_drawdown": -0.330961,
+       "calmar": 0.6331,
+       "n_days": 831,
+       "win_rate_month": 0.561,
+       "yearly_returns": {
+        "2019": 0.07381,
+        "2020": 0.604741,
+        "2021": 0.090129,
+        "2022": 0.023043
+       }
+      },
+      "2023-01_2026-12": {
+       "cagr": -0.161724,
+       "vol": 0.29415,
+       "sharpe": -0.4513,
+       "max_drawdown": -0.604519,
+       "calmar": -0.2675,
+       "n_days": 951,
+       "win_rate_month": 0.4792,
+       "yearly_returns": {
+        "2023": -0.206322,
+        "2024": 0.0321,
+        "2025": 0.043933,
+        "2026": -0.415355
+       }
+      }
+     },
+     "avg_weights": {
+      "avg_cash": 0.0,
+      "avg_n": 3.0,
+      "avg_weights": {
+       "SHSE_512480": 0.0637,
+       "SHSE_515220": 0.0637,
+       "SZSE_159949": 0.0599,
+       "SZSE_159930": 0.0599,
+       "SHSE_512760": 0.0562
+      },
+      "avg_class": {
+       "bond": 0.0,
+       "gold_commodity": 0.1049,
+       "overseas": 0.161,
+       "domestic_equity": 0.7341
+      },
+      "avg_active_class": {
+       "bond": 0.0,
+       "gold_commodity": 0.31,
+       "overseas": 0.48,
+       "domestic_equity": 2.2
+      }
+     },
+     "capacity": {
+      "cap_5pct_median_yi": 0.04,
+      "cap_5pct_p10_yi": 0.02,
+      "cap_1pct_median_yi": 0.01
+     }
+    },
+    "DUALMOM": {
+     "cagr": -0.005415,
+     "vol": 0.294516,
+     "sharpe": 0.1299,
+     "max_drawdown": -0.627758,
+     "calmar": -0.0086,
+     "n_days": 1782,
+     "annual_turnover": 9.753,
+     "win_rate_month": 0.5169,
+     "yearly_returns": {
+      "2019": 0.07381,
+      "2020": 0.604741,
+      "2021": 0.090129,
+      "2022": 0.023043,
+      "2023": -0.206322,
+      "2024": 0.0321,
+      "2025": 0.043933,
+      "2026": -0.415355
+     },
+     "subperiods": {
+      "2019-08_2022-12": {
+       "cagr": 0.209536,
+       "vol": 0.294608,
+       "sharpe": 0.7941,
+       "max_drawdown": -0.330961,
+       "calmar": 0.6331,
+       "n_days": 831,
+       "win_rate_month": 0.561,
+       "yearly_returns": {
+        "2019": 0.07381,
+        "2020": 0.604741,
+        "2021": 0.090129,
+        "2022": 0.023043
+       }
+      },
+      "2023-01_2026-12": {
+       "cagr": -0.161724,
+       "vol": 0.29415,
+       "sharpe": -0.4513,
+       "max_drawdown": -0.604519,
+       "calmar": -0.2675,
+       "n_days": 951,
+       "win_rate_month": 0.4792,
+       "yearly_returns": {
+        "2023": -0.206322,
+        "2024": 0.0321,
+        "2025": 0.043933,
+        "2026": -0.415355
+       }
+      }
+     },
+     "avg_weights": {
+      "avg_cash": 0.0,
+      "avg_n": 3.0,
+      "avg_weights": {
+       "SHSE_512480": 0.0637,
+       "SHSE_515220": 0.0637,
+       "SZSE_159949": 0.0599,
+       "SZSE_159930": 0.0599,
+       "SHSE_512760": 0.0562
+      },
+      "avg_class": {
+       "bond": 0.0,
+       "gold_commodity": 0.1049,
+       "overseas": 0.161,
+       "domestic_equity": 0.7341
+      },
+      "avg_active_class": {
+       "bond": 0.0,
+       "gold_commodity": 0.31,
+       "overseas": 0.48,
+       "domestic_equity": 2.2
+      }
+     },
+     "capacity": {
+      "cap_5pct_median_yi": 0.04,
+      "cap_5pct_p10_yi": 0.02,
+      "cap_1pct_median_yi": 0.01
+     }
+    },
+    "VOLRP": {
+     "cagr": 0.03488,
+     "vol": 0.052228,
+     "sharpe": 0.6826,
+     "max_drawdown": -0.084756,
+     "calmar": 0.4115,
+     "n_days": 1782,
+     "annual_turnover": 2.716,
+     "win_rate_month": 0.618,
+     "yearly_returns": {
+      "2019": 0.034099,
+      "2020": 0.092421,
+      "2021": 0.020726,
+      "2022": -0.050341,
+      "2023": 0.007061,
+      "2024": 0.076143,
+      "2025": 0.088892,
+      "2026": -0.003895
+     },
+     "subperiods": {
+      "2019-08_2022-12": {
+       "cagr": 0.026792,
+       "vol": 0.055303,
+       "sharpe": 0.5058,
+       "max_drawdown": -0.084756,
+       "calmar": 0.3161,
+       "n_days": 831,
+       "win_rate_month": 0.6341,
+       "yearly_returns": {
+        "2019": 0.034099,
+        "2020": 0.092421,
+        "2021": 0.020726,
+        "2022": -0.050341
+       }
+      },
+      "2023-01_2026-12": {
+       "cagr": 0.042,
+       "vol": 0.049411,
+       "sharpe": 0.8574,
+       "max_drawdown": -0.05427,
+       "calmar": 0.7739,
+       "n_days": 951,
+       "win_rate_month": 0.6042,
+       "yearly_returns": {
+        "2023": 0.007061,
+        "2024": 0.076143,
+        "2025": 0.088892,
+        "2026": -0.003895
+       }
+      }
+     },
+     "avg_weights": {
+      "avg_cash": 0.0,
+      "avg_n": 78.74,
+      "avg_weights": {
+       "SHSE_511880": 0.4699,
+       "SHSE_511010": 0.062,
+       "SHSE_511260": 0.0401,
+       "SHSE_511220": 0.0378,
+       "SHSE_511020": 0.0306
+      },
+      "avg_class": {
+       "bond": 0.6805,
+       "gold_commodity": 0.0318,
+       "overseas": 0.0373,
+       "domestic_equity": 0.2504
+      },
+      "avg_active_class": {
+       "bond": 5.25,
+       "gold_commodity": 4.83,
+       "overseas": 8.93,
+       "domestic_equity": 59.73
+      }
+     },
+     "capacity": {
+      "cap_5pct_median_yi": 0.6,
+      "cap_5pct_p10_yi": 0.08,
+      "cap_1pct_median_yi": 0.12
+     }
+    },
+    "VT_EW": {
+     "cagr": 0.052498,
+     "vol": 0.15111,
+     "sharpe": 0.4141,
+     "max_drawdown": -0.304681,
+     "calmar": 0.1723,
+     "n_days": 1782,
+     "annual_turnover": 2.024,
+     "win_rate_month": 0.573,
+     "yearly_returns": {
+      "2019": 0.088972,
+      "2020": 0.264076,
+      "2021": 0.028813,
+      "2022": -0.16287,
+      "2023": -0.049527,
+      "2024": 0.191199,
+      "2025": 0.212937,
+      "2026": -0.104744
+     },
+     "subperiods": {
+      "2019-08_2022-12": {
+       "cagr": 0.050815,
+       "vol": 0.153025,
+       "sharpe": 0.4007,
+       "max_drawdown": -0.245947,
+       "calmar": 0.2066,
+       "n_days": 831,
+       "win_rate_month": 0.6341,
+       "yearly_returns": {
+        "2019": 0.088972,
+        "2020": 0.264076,
+        "2021": 0.028813,
+        "2022": -0.16287
+       }
+      },
+      "2023-01_2026-12": {
+       "cagr": 0.05397,
+       "vol": 0.149496,
+       "sharpe": 0.426,
+       "max_drawdown": -0.194673,
+       "calmar": 0.2772,
+       "n_days": 951,
+       "win_rate_month": 0.5208,
+       "yearly_returns": {
+        "2023": -0.049527,
+        "2024": 0.191199,
+        "2025": 0.212937,
+        "2026": -0.104744
+       }
+      }
+     },
+     "avg_weights": {
+      "avg_cash": 0.0955,
+      "avg_n": 78.74,
+      "avg_weights": {
+       "SHSE_510050": 0.012,
+       "SHSE_510180": 0.012,
+       "SHSE_510300": 0.012,
+       "SHSE_510310": 0.012,
+       "SHSE_510330": 0.012
+      },
+      "avg_class": {
+       "bond": 0.0591,
+       "gold_commodity": 0.0572,
+       "overseas": 0.1006,
+       "domestic_equity": 0.6876
+      },
+      "avg_active_class": {
+       "bond": 5.25,
+       "gold_commodity": 4.83,
+       "overseas": 8.93,
+       "domestic_equity": 59.73
+      }
+     },
+     "capacity": {
+      "cap_5pct_median_yi": 0.32,
+      "cap_5pct_p10_yi": 0.17,
+      "cap_1pct_median_yi": 0.06
+     }
+    },
+    "TREND_VT": {
+     "cagr": 0.064996,
+     "vol": 0.134351,
+     "sharpe": 0.5363,
+     "max_drawdown": -0.239823,
+     "calmar": 0.271,
+     "n_days": 1782,
+     "annual_turnover": 5.785,
+     "win_rate_month": 0.5618,
+     "yearly_returns": {
+      "2019": 0.078739,
+      "2020": 0.292117,
+      "2021": 0.06927,
+      "2022": -0.182343,
+      "2023": -0.013528,
+      "2024": 0.137795,
+      "2025": 0.212915,
+      "2026": -0.041647
+     },
+     "subperiods": {
+      "2019-08_2022-12": {
+       "cagr": 0.059275,
+       "vol": 0.145001,
+       "sharpe": 0.47,
+       "max_drawdown": -0.210194,
+       "calmar": 0.282,
+       "n_days": 831,
+       "win_rate_month": 0.5366,
+       "yearly_returns": {
+        "2019": 0.078739,
+        "2020": 0.292117,
+        "2021": 0.06927,
+        "2022": -0.182343
+       }
+      },
+      "2023-01_2026-12": {
+       "cagr": 0.070021,
+       "vol": 0.124378,
+       "sharpe": 0.6067,
+       "max_drawdown": -0.135067,
+       "calmar": 0.5184,
+       "n_days": 951,
+       "win_rate_month": 0.5833,
+       "yearly_returns": {
+        "2023": -0.013528,
+        "2024": 0.137795,
+        "2025": 0.212915,
+        "2026": -0.041647
+       }
+      }
+     },
+     "avg_weights": {
+      "avg_cash": 0.0886,
+      "avg_n": 44.82,
+      "avg_weights": {
+       "SHSE_511880": 0.0292,
+       "SHSE_511010": 0.028,
+       "SHSE_511260": 0.0255,
+       "SZSE_159930": 0.0216,
+       "SHSE_518800": 0.0211
+      },
+      "avg_class": {
+       "bond": 0.125,
+       "gold_commodity": 0.1034,
+       "overseas": 0.102,
+       "domestic_equity": 0.581
+      },
+      "avg_active_class": {
+       "bond": 4.46,
+       "gold_commodity": 3.61,
+       "overseas": 5.02,
+       "domestic_equity": 31.73
+      }
+     },
+     "capacity": {
+      "cap_5pct_median_yi": 0.22,
+      "cap_5pct_p10_yi": 0.08,
+      "cap_1pct_median_yi": 0.04
+     }
+    },
+    "TREND_RP": {
+     "cagr": 0.035738,
+     "vol": 0.040232,
+     "sharpe": 0.893,
+     "max_drawdown": -0.048364,
+     "calmar": 0.7389,
+     "n_days": 1782,
+     "annual_turnover": 3.371,
+     "win_rate_month": 0.6854,
+     "yearly_returns": {
+      "2019": 0.028746,
+      "2020": 0.079598,
+      "2021": 0.028516,
+      "2022": -0.018121,
+      "2023": 0.012918,
+      "2024": 0.034897,
+      "2025": 0.084764,
+      "2026": 0.015426
+     },
+     "subperiods": {
+      "2019-08_2022-12": {
+       "cagr": 0.033984,
+       "vol": 0.042687,
+       "sharpe": 0.8043,
+       "max_drawdown": -0.048364,
+       "calmar": 0.7027,
+       "n_days": 831,
+       "win_rate_month": 0.6829,
+       "yearly_returns": {
+        "2019": 0.028746,
+        "2020": 0.079598,
+        "2021": 0.028516,
+        "2022": -0.018121
+       }
+      },
+      "2023-01_2026-12": {
+       "cagr": 0.037272,
+       "vol": 0.037979,
+       "sharpe": 0.9826,
+       "max_drawdown": -0.035827,
+       "calmar": 1.0403,
+       "n_days": 951,
+       "win_rate_month": 0.6875,
+       "yearly_returns": {
+        "2023": 0.012918,
+        "2024": 0.034897,
+        "2025": 0.084764,
+        "2026": 0.015426
+       }
+      }
+     },
+     "avg_weights": {
+      "avg_cash": 0.0,
+      "avg_n": 44.82,
+      "avg_weights": {
+       "SHSE_511880": 0.5708,
+       "SHSE_511010": 0.0703,
+       "SHSE_511260": 0.0442,
+       "SHSE_511220": 0.044,
+       "SHSE_511020": 0.0264
+      },
+      "avg_class": {
+       "bond": 0.7853,
+       "gold_commodity": 0.0299,
+       "overseas": 0.0266,
+       "domestic_equity": 0.1581
+      },
+      "avg_active_class": {
+       "bond": 4.46,
+       "gold_commodity": 3.61,
+       "overseas": 5.02,
+       "domestic_equity": 31.73
+      }
+     },
+     "capacity": {
+      "cap_5pct_median_yi": 0.62,
+      "cap_5pct_p10_yi": 0.07,
+      "cap_1pct_median_yi": 0.12
+     }
+    },
+    "TREND_RP_CAP": {
+     "cagr": 0.073522,
+     "vol": 0.101618,
+     "sharpe": 0.7492,
+     "max_drawdown": -0.117625,
+     "calmar": 0.6251,
+     "n_days": 1782,
+     "annual_turnover": 4.771,
+     "win_rate_month": 0.6517,
+     "yearly_returns": {
+      "2019": 0.068309,
+      "2020": 0.255389,
+      "2021": 0.061986,
+      "2022": -0.101315,
+      "2023": 0.027659,
+      "2024": 0.112323,
+      "2025": 0.141316,
+      "2026": 0.009702
+     },
+     "subperiods": {
+      "2019-08_2022-12": {
+       "cagr": 0.074531,
+       "vol": 0.124952,
+       "sharpe": 0.638,
+       "max_drawdown": -0.117625,
+       "calmar": 0.6336,
+       "n_days": 831,
+       "win_rate_month": 0.6341,
+       "yearly_returns": {
+        "2019": 0.068309,
+        "2020": 0.255389,
+        "2021": 0.061986,
+        "2022": -0.101315
+       }
+      },
+      "2023-01_2026-12": {
+       "cagr": 0.072642,
+       "vol": 0.075617,
+       "sharpe": 0.9654,
+       "max_drawdown": -0.070625,
+       "calmar": 1.0286,
+       "n_days": 951,
+       "win_rate_month": 0.6667,
+       "yearly_returns": {
+        "2023": 0.027659,
+        "2024": 0.112323,
+        "2025": 0.141316,
+        "2026": 0.009702
+       }
+      }
+     },
+     "avg_weights": {
+      "avg_cash": 0.0011,
+      "avg_n": 44.82,
+      "avg_weights": {
+       "SHSE_511880": 0.1,
+       "SHSE_511010": 0.0908,
+       "SHSE_511260": 0.073,
+       "SHSE_511220": 0.0491,
+       "SHSE_511020": 0.0403
+      },
+      "avg_class": {
+       "bond": 0.3872,
+       "gold_commodity": 0.1091,
+       "overseas": 0.0716,
+       "domestic_equity": 0.4309
+      },
+      "avg_active_class": {
+       "bond": 4.46,
+       "gold_commodity": 3.61,
+       "overseas": 5.02,
+       "domestic_equity": 31.73
+      }
+     },
+     "capacity": {
+      "cap_5pct_median_yi": 0.26,
+      "cap_5pct_p10_yi": 0.07,
+      "cap_1pct_median_yi": 0.05
+     }
+    },
+    "TREND_RP_CLASS50": {
+     "cagr": 0.061917,
+     "vol": 0.077169,
+     "sharpe": 0.8172,
+     "max_drawdown": -0.085555,
+     "calmar": 0.7237,
+     "n_days": 1782,
+     "annual_turnover": 4.617,
+     "win_rate_month": 0.6517,
+     "yearly_returns": {
+      "2019": 0.04626,
+      "2020": 0.183485,
+      "2021": 0.052995,
+      "2022": -0.064012,
+      "2023": 0.022652,
+      "2024": 0.114468,
+      "2025": 0.134103,
+      "2026": -0.013323
+     },
+     "subperiods": {
+      "2019-08_2022-12": {
+       "cagr": 0.059717,
+       "vol": 0.081811,
+       "sharpe": 0.75,
+       "max_drawdown": -0.076313,
+       "calmar": 0.7825,
+       "n_days": 831,
+       "win_rate_month": 0.6341,
+       "yearly_returns": {
+        "2019": 0.04626,
+        "2020": 0.183485,
+        "2021": 0.052995,
+        "2022": -0.064012
+       }
+      },
+      "2023-01_2026-12": {
+       "cagr": 0.063843,
+       "vol": 0.072915,
+       "sharpe": 0.8854,
+       "max_drawdown": -0.085555,
+       "calmar": 0.7462,
+       "n_days": 951,
+       "win_rate_month": 0.6667,
+       "yearly_returns": {
+        "2023": 0.022652,
+        "2024": 0.114468,
+        "2025": 0.134103,
+        "2026": -0.013323
+       }
+      }
+     },
+     "avg_weights": {
+      "avg_cash": 0.0,
+      "avg_n": 44.82,
+      "avg_weights": {
+       "SHSE_511880": 0.3658,
+       "SHSE_511010": 0.045,
+       "SHSE_511260": 0.0277,
+       "SHSE_511220": 0.0276,
+       "SHSE_518800": 0.0203
+      },
+      "avg_class": {
+       "bond": 0.5,
+       "gold_commodity": 0.0926,
+       "overseas": 0.0629,
+       "domestic_equity": 0.3446
+      },
+      "avg_active_class": {
+       "bond": 4.46,
+       "gold_commodity": 3.61,
+       "overseas": 5.02,
+       "domestic_equity": 31.73
+      }
+     },
+     "capacity": {
+      "cap_5pct_median_yi": 0.3,
+      "cap_5pct_p10_yi": 0.08,
+      "cap_1pct_median_yi": 0.06
+     }
+    },
+    "TREND_RP_CLASSEQ": {
+     "cagr": 0.093655,
+     "vol": 0.099782,
+     "sharpe": 0.9474,
+     "max_drawdown": -0.105392,
+     "calmar": 0.8886,
+     "n_days": 1782,
+     "annual_turnover": 5.045,
+     "win_rate_month": 0.6404,
+     "yearly_returns": {
+      "2019": 0.071801,
+      "2020": 0.212321,
+      "2021": 0.042499,
+      "2022": -0.095835,
+      "2023": 0.059143,
+      "2024": 0.205283,
+      "2025": 0.236392,
+      "2026": 0.000103
+     },
+     "subperiods": {
+      "2019-08_2022-12": {
+       "cagr": 0.060823,
+       "vol": 0.100336,
+       "sharpe": 0.6387,
+       "max_drawdown": -0.105392,
+       "calmar": 0.5771,
+       "n_days": 831,
+       "win_rate_month": 0.5854,
+       "yearly_returns": {
+        "2019": 0.071801,
+        "2020": 0.212321,
+        "2021": 0.042499,
+        "2022": -0.095835
+       }
+      },
+      "2023-01_2026-12": {
+       "cagr": 0.123174,
+       "vol": 0.099316,
+       "sharpe": 1.2197,
+       "max_drawdown": -0.104999,
+       "calmar": 1.1731,
+       "n_days": 951,
+       "win_rate_month": 0.6875,
+       "yearly_returns": {
+        "2023": 0.059143,
+        "2024": 0.205283,
+        "2025": 0.236392,
+        "2026": 0.000103
+       }
+      }
+     },
+     "avg_weights": {
+      "avg_cash": 0.0,
+      "avg_n": 44.82,
+      "avg_weights": {
+       "SHSE_511880": 0.1934,
+       "SZSE_159985": 0.0668,
+       "SHSE_513500": 0.0567,
+       "SHSE_518800": 0.0464,
+       "SZSE_159937": 0.0447
+      },
+      "avg_class": {
+       "bond": 0.264,
+       "gold_commodity": 0.2453,
+       "overseas": 0.2266,
+       "domestic_equity": 0.264
+      },
+      "avg_active_class": {
+       "bond": 4.46,
+       "gold_commodity": 3.61,
+       "overseas": 5.02,
+       "domestic_equity": 31.73
+      }
+     },
+     "capacity": {
+      "cap_5pct_median_yi": 0.25,
+      "cap_5pct_p10_yi": 0.04,
+      "cap_1pct_median_yi": 0.05
+     }
+    }
+   },
+   "bootstrap": {
+    "TREND_RP-EW": {
+     "diff": 0.7118,
+     "lo": 0.2332,
+     "hi": 1.134
+    },
+    "TREND_RP-BH300": {
+     "diff": 0.9072,
+     "lo": 0.4101,
+     "hi": 1.3807
+    },
+    "TREND_RP-TREND": {
+     "diff": 0.6142,
+     "lo": 0.2757,
+     "hi": 0.9167
+    },
+    "TREND_RP-MOM3": {
+     "diff": 0.9991,
+     "lo": 0.4001,
+     "hi": 1.4979
+    },
+    "VOLRP-EW": {
+     "diff": 0.328,
+     "lo": 0.1277,
+     "hi": 0.5166
+    },
+    "TREND_RP_CLASSEQ-EW": {
+     "diff": 0.575,
+     "lo": 0.1536,
+     "hi": 1.0501
+    },
+    "TREND_RP_CLASSEQ-TREND_RP": {
+     "diff": -0.1368,
+     "lo": -0.464,
+     "hi": 0.3175
+    }
+   },
+   "cost_sensitivity": {
+    "TREND_RP": {
+     "0.0": {
+      "cagr": 0.037496,
+      "sharpe": 0.9345,
+      "max_drawdown": -0.048226
+     },
+     "0.0005": {
+      "cagr": 0.035738,
+      "sharpe": 0.893,
+      "max_drawdown": -0.048364
+     },
+     "0.001": {
+      "cagr": 0.033982,
+      "sharpe": 0.8512,
+      "max_drawdown": -0.048502
+     },
+     "0.002": {
+      "cagr": 0.030478,
+      "sharpe": 0.767,
+      "max_drawdown": -0.048777
+     }
+    },
+    "TREND_RP_CLASSEQ": {
+     "0.0": {
+      "cagr": 0.096428,
+      "sharpe": 0.9722,
+      "max_drawdown": -0.10529
+     },
+     "0.0005": {
+      "cagr": 0.093655,
+      "sharpe": 0.9474,
+      "max_drawdown": -0.105392
+     },
+     "0.001": {
+      "cagr": 0.090887,
+      "sharpe": 0.9225,
+      "max_drawdown": -0.10914
+     },
+     "0.002": {
+      "cagr": 0.085371,
+      "sharpe": 0.8724,
+      "max_drawdown": -0.117803
+     }
+    },
+    "TREND": {
+     "0.0": {
+      "cagr": 0.067319,
+      "sharpe": 0.5035,
+      "max_drawdown": -0.229987
+     },
+     "0.0005": {
+      "cagr": 0.064038,
+      "sharpe": 0.4834,
+      "max_drawdown": -0.236986
+     },
+     "0.001": {
+      "cagr": 0.060765,
+      "sharpe": 0.4633,
+      "max_drawdown": -0.243924
+     },
+     "0.002": {
+      "cagr": 0.054247,
+      "sharpe": 0.4231,
+      "max_drawdown": -0.257623
+     }
+    },
+    "EW": {
+     "0.0": {
+      "cagr": 0.056436,
+      "sharpe": 0.4149,
+      "max_drawdown": -0.286629
+     },
+     "0.0005": {
+      "cagr": 0.055579,
+      "sharpe": 0.41,
+      "max_drawdown": -0.288076
+     },
+     "0.001": {
+      "cagr": 0.054722,
+      "sharpe": 0.4051,
+      "max_drawdown": -0.289519
+     },
+     "0.002": {
+      "cagr": 0.05301,
+      "sharpe": 0.3953,
+      "max_drawdown": -0.292398
+     }
+    },
+    "VOLRP": {
+     "0.0": {
+      "cagr": 0.036295,
+      "sharpe": 0.7084,
+      "max_drawdown": -0.083461
+     },
+     "0.0005": {
+      "cagr": 0.03488,
+      "sharpe": 0.6826,
+      "max_drawdown": -0.084756
+     },
+     "0.001": {
+      "cagr": 0.033467,
+      "sharpe": 0.6568,
+      "max_drawdown": -0.087434
+     },
+     "0.002": {
+      "cagr": 0.030645,
+      "sharpe": 0.6047,
+      "max_drawdown": -0.092771
+     }
+    },
+    "MOM3": {
+     "0.0": {
+      "cagr": -0.000515,
+      "sharpe": 0.1466,
+      "max_drawdown": -0.618424
+     },
+     "0.0005": {
+      "cagr": -0.005415,
+      "sharpe": 0.1299,
+      "max_drawdown": -0.627758
+     },
+     "0.001": {
+      "cagr": -0.010295,
+      "sharpe": 0.1132,
+      "max_drawdown": -0.636869
+     },
+     "0.002": {
+      "cagr": -0.019992,
+      "sharpe": 0.0798,
+      "max_drawdown": -0.654442
+     }
+    }
+   }
+  },
+  "broad_all_50m": {
+   "n_assets": 178,
+   "universe": {
+    "median": 58,
+    "min": 21,
+    "max": 82,
+    "ever_eligible": 93
+   },
+   "strategies": {
+    "BH300": {
+     "cagr": 0.024487,
+     "vol": 0.18439,
+     "sharpe": 0.2234,
+     "max_drawdown": -0.421717,
+     "calmar": 0.0581,
+     "n_days": 1782,
+     "annual_turnover": 0.135,
+     "win_rate_month": 0.5281,
+     "yearly_returns": {
+      "2019": 0.072243,
+      "2020": 0.288618,
+      "2021": -0.040305,
+      "2022": -0.201277,
+      "2023": -0.097461,
+      "2024": 0.179346,
+      "2025": 0.208959,
+      "2026": -0.1232
+     },
+     "subperiods": {
+      "2019-08_2022-12": {
+       "cagr": 0.016869,
+       "vol": 0.196237,
+       "sharpe": 0.1836,
+       "max_drawdown": -0.376407,
+       "calmar": 0.0448,
+       "n_days": 831,
+       "win_rate_month": 0.5366,
+       "yearly_returns": {
+        "2019": 0.072243,
+        "2020": 0.288618,
+        "2021": -0.040305,
+        "2022": -0.201277
+       }
+      },
+      "2023-01_2026-12": {
+       "cagr": 0.031191,
+       "vol": 0.173482,
+       "sharpe": 0.2635,
+       "max_drawdown": -0.225887,
+       "calmar": 0.1381,
+       "n_days": 951,
+       "win_rate_month": 0.5208,
+       "yearly_returns": {
+        "2023": -0.097461,
+        "2024": 0.179346,
+        "2025": 0.208959,
+        "2026": -0.1232
+       }
+      }
+     },
+     "avg_weights": {
+      "avg_cash": 0.0,
+      "avg_n": 1.0,
+      "avg_weights": {
+       "SHSE_510300": 1.0
+      },
+      "avg_class": {
+       "bond": 0.0,
+       "gold_commodity": 0.0,
+       "overseas": 0.0,
+       "domestic_equity": 1.0
+      },
+      "avg_active_class": {
+       "bond": 0.0,
+       "gold_commodity": 0.0,
+       "overseas": 0.0,
+       "domestic_equity": 1.0
+      }
+     },
+     "capacity": {
+      "cap_5pct_median_yi": 0.41,
+      "cap_5pct_p10_yi": 0.41,
+      "cap_1pct_median_yi": 0.08
+     }
+    },
+    "60_40": {
+     "cagr": 0.034831,
+     "vol": 0.108422,
+     "sharpe": 0.37,
+     "max_drawdown": -0.233353,
+     "calmar": 0.1493,
+     "n_days": 1782,
+     "annual_turnover": 0.135,
+     "win_rate_month": 0.5281,
+     "yearly_returns": {
+      "2019": 0.048611,
+      "2020": 0.180165,
+      "2021": 0.000905,
+      "2022": -0.11243,
+      "2023": -0.041444,
+      "2024": 0.14957,
+      "2025": 0.125511,
+      "2026": -0.056292
+     },
+     "subperiods": {
+      "2019-08_2022-12": {
+       "cagr": 0.027979,
+       "vol": 0.115308,
+       "sharpe": 0.297,
+       "max_drawdown": -0.214916,
+       "calmar": 0.1302,
+       "n_days": 831,
+       "win_rate_month": 0.5366,
+       "yearly_returns": {
+        "2019": 0.048611,
+        "2020": 0.180165,
+        "2021": 0.000905,
+        "2022": -0.11243
+       }
+      },
+      "2023-01_2026-12": {
+       "cagr": 0.040856,
+       "vol": 0.102085,
+       "sharpe": 0.4432,
+       "max_drawdown": -0.132093,
+       "calmar": 0.3093,
+       "n_days": 951,
+       "win_rate_month": 0.5208,
+       "yearly_returns": {
+        "2023": -0.041444,
+        "2024": 0.14957,
+        "2025": 0.125511,
+        "2026": -0.056292
+       }
+      }
+     },
+     "avg_weights": {
+      "avg_cash": 0.0,
+      "avg_n": 2.0,
+      "avg_weights": {
+       "SHSE_510300": 0.6,
+       "SHSE_511260": 0.4
+      },
+      "avg_class": {
+       "bond": 0.4,
+       "gold_commodity": 0.0,
+       "overseas": 0.0,
+       "domestic_equity": 0.6
+      },
+      "avg_active_class": {
+       "bond": 1.0,
+       "gold_commodity": 0.0,
+       "overseas": 0.0,
+       "domestic_equity": 1.0
+      }
+     },
+     "capacity": {
+      "cap_5pct_median_yi": 0.01,
+      "cap_5pct_p10_yi": 0.01,
+      "cap_1pct_median_yi": 0.0
+     }
+    },
+    "EW": {
+     "cagr": 0.044779,
+     "vol": 0.15789,
+     "sharpe": 0.3564,
+     "max_drawdown": -0.28209,
+     "calmar": 0.1587,
+     "n_days": 1782,
+     "annual_turnover": 1.756,
+     "win_rate_month": 0.5281,
+     "yearly_returns": {
+      "2019": 0.0768,
+      "2020": 0.245355,
+      "2021": 0.029152,
+      "2022": -0.156689,
+      "2023": -0.041436,
+      "2024": 0.15374,
+      "2025": 0.220116,
+      "2026": -0.120852
+     },
+     "subperiods": {
+      "2019-08_2022-12": {
+       "cagr": 0.045177,
+       "vol": 0.163115,
+       "sharpe": 0.3526,
+       "max_drawdown": -0.232566,
+       "calmar": 0.1943,
+       "n_days": 831,
+       "win_rate_month": 0.561,
+       "yearly_returns": {
+        "2019": 0.0768,
+        "2020": 0.245355,
+        "2021": 0.029152,
+        "2022": -0.156689
+       }
+      },
+      "2023-01_2026-12": {
+       "cagr": 0.044431,
+       "vol": 0.153265,
+       "sharpe": 0.3602,
+       "max_drawdown": -0.204394,
+       "calmar": 0.2174,
+       "n_days": 951,
+       "win_rate_month": 0.5,
+       "yearly_returns": {
+        "2023": -0.041436,
+        "2024": 0.15374,
+        "2025": 0.220116,
+        "2026": -0.120852
+       }
+      }
+     },
+     "avg_weights": {
+      "avg_cash": 0.0,
+      "avg_n": 53.87,
+      "avg_weights": {
+       "SHSE_510050": 0.0209,
+       "SHSE_510300": 0.0209,
+       "SHSE_510310": 0.0209,
+       "SHSE_510330": 0.0209,
+       "SHSE_510500": 0.0209
+      },
+      "avg_class": {
+       "bond": 0.0914,
+       "gold_commodity": 0.0912,
+       "overseas": 0.1125,
+       "domestic_equity": 0.7049
+      },
+      "avg_active_class": {
+       "bond": 5.03,
+       "gold_commodity": 4.51,
+       "overseas": 6.52,
+       "domestic_equity": 37.81
+      }
+     },
+     "capacity": {
+      "cap_5pct_median_yi": 1.15,
+      "cap_5pct_p10_yi": 0.49,
+      "cap_1pct_median_yi": 0.23
+     }
+    },
+    "TREND": {
+     "cagr": 0.052378,
+     "vol": 0.145323,
+     "sharpe": 0.4243,
+     "max_drawdown": -0.229012,
+     "calmar": 0.2287,
+     "n_days": 1782,
+     "annual_turnover": 6.075,
+     "win_rate_month": 0.5393,
+     "yearly_returns": {
+      "2019": 0.061368,
+      "2020": 0.265092,
+      "2021": 0.050774,
+      "2022": -0.179833,
+      "2023": 0.015705,
+      "2024": 0.095265,
+      "2025": 0.212241,
+      "2026": -0.066768
+     },
+     "subperiods": {
+      "2019-08_2022-12": {
+       "cagr": 0.043429,
+       "vol": 0.154855,
+       "sharpe": 0.3521,
+       "max_drawdown": -0.223829,
+       "calmar": 0.194,
+       "n_days": 831,
+       "win_rate_month": 0.5122,
+       "yearly_returns": {
+        "2019": 0.061368,
+        "2020": 0.265092,
+        "2021": 0.050774,
+        "2022": -0.179833
+       }
+      },
+      "2023-01_2026-12": {
+       "cagr": 0.06026,
+       "vol": 0.136531,
+       "sharpe": 0.4972,
+       "max_drawdown": -0.15933,
+       "calmar": 0.3782,
+       "n_days": 951,
+       "win_rate_month": 0.5625,
+       "yearly_returns": {
+        "2023": 0.015705,
+        "2024": 0.095265,
+        "2025": 0.212241,
+        "2026": -0.066768
+       }
+      }
+     },
+     "avg_weights": {
+      "avg_cash": 0.0,
+      "avg_n": 30.55,
+      "avg_weights": {
+       "SHSE_511880": 0.0474,
+       "SHSE_511010": 0.0403,
+       "SHSE_511260": 0.0379,
+       "SHSE_518800": 0.0323,
+       "SHSE_518880": 0.0318
+      },
+      "avg_class": {
+       "bond": 0.1792,
+       "gold_commodity": 0.1383,
+       "overseas": 0.1063,
+       "domestic_equity": 0.5763
+      },
+      "avg_active_class": {
+       "bond": 4.28,
+       "gold_commodity": 3.33,
+       "overseas": 3.73,
+       "domestic_equity": 19.21
+      }
+     },
+     "capacity": {
+      "cap_5pct_median_yi": 0.67,
+      "cap_5pct_p10_yi": 0.27,
+      "cap_1pct_median_yi": 0.13
+     }
+    },
+    "MOM3": {
+     "cagr": -0.025224,
+     "vol": 0.289446,
+     "sharpe": 0.0574,
+     "max_drawdown": -0.647431,
+     "calmar": -0.039,
+     "n_days": 1782,
+     "annual_turnover": 10.742,
+     "win_rate_month": 0.4831,
+     "yearly_returns": {
+      "2019": 0.040094,
+      "2020": 0.543577,
+      "2021": 0.032038,
+      "2022": -0.127764,
+      "2023": -0.114917,
+      "2024": 0.049367,
+      "2025": 0.130152,
+      "2026": -0.45384
+     },
+     "subperiods": {
+      "2019-08_2022-12": {
+       "cagr": 0.113203,
+       "vol": 0.283996,
+       "sharpe": 0.5201,
+       "max_drawdown": -0.413333,
+       "calmar": 0.2739,
+       "n_days": 831,
+       "win_rate_month": 0.5122,
+       "yearly_returns": {
+        "2019": 0.040094,
+        "2020": 0.543577,
+        "2021": 0.032038,
+        "2022": -0.127764
+       }
+      },
+      "2023-01_2026-12": {
+       "cagr": -0.132015,
+       "vol": 0.294076,
+       "sharpe": -0.3331,
+       "max_drawdown": -0.630552,
+       "calmar": -0.2094,
+       "n_days": 951,
+       "win_rate_month": 0.4583,
+       "yearly_returns": {
+        "2023": -0.114917,
+        "2024": 0.049367,
+        "2025": 0.130152,
+        "2026": -0.45384
+       }
+      }
+     },
+     "avg_weights": {
+      "avg_cash": 0.0,
+      "avg_n": 3.0,
+      "avg_weights": {
+       "SZSE_159949": 0.0787,
+       "SHSE_512480": 0.0712,
+       "SHSE_515220": 0.0674,
+       "SHSE_512760": 0.0637,
+       "SZSE_159869": 0.0487
+      },
+      "avg_class": {
+       "bond": 0.03,
+       "gold_commodity": 0.1236,
+       "overseas": 0.1685,
+       "domestic_equity": 0.6779
+      },
+      "avg_active_class": {
+       "bond": 0.09,
+       "gold_commodity": 0.37,
+       "overseas": 0.51,
+       "domestic_equity": 2.03
+      }
+     },
+     "capacity": {
+      "cap_5pct_median_yi": 0.18,
+      "cap_5pct_p10_yi": 0.08,
+      "cap_1pct_median_yi": 0.04
+     }
+    },
+    "DUALMOM": {
+     "cagr": -0.025224,
+     "vol": 0.289446,
+     "sharpe": 0.0574,
+     "max_drawdown": -0.647431,
+     "calmar": -0.039,
+     "n_days": 1782,
+     "annual_turnover": 10.742,
+     "win_rate_month": 0.4831,
+     "yearly_returns": {
+      "2019": 0.040094,
+      "2020": 0.543577,
+      "2021": 0.032038,
+      "2022": -0.127764,
+      "2023": -0.114917,
+      "2024": 0.049367,
+      "2025": 0.130152,
+      "2026": -0.45384
+     },
+     "subperiods": {
+      "2019-08_2022-12": {
+       "cagr": 0.113203,
+       "vol": 0.283996,
+       "sharpe": 0.5201,
+       "max_drawdown": -0.413333,
+       "calmar": 0.2739,
+       "n_days": 831,
+       "win_rate_month": 0.5122,
+       "yearly_returns": {
+        "2019": 0.040094,
+        "2020": 0.543577,
+        "2021": 0.032038,
+        "2022": -0.127764
+       }
+      },
+      "2023-01_2026-12": {
+       "cagr": -0.132015,
+       "vol": 0.294076,
+       "sharpe": -0.3331,
+       "max_drawdown": -0.630552,
+       "calmar": -0.2094,
+       "n_days": 951,
+       "win_rate_month": 0.4583,
+       "yearly_returns": {
+        "2023": -0.114917,
+        "2024": 0.049367,
+        "2025": 0.130152,
+        "2026": -0.45384
+       }
+      }
+     },
+     "avg_weights": {
+      "avg_cash": 0.0,
+      "avg_n": 3.0,
+      "avg_weights": {
+       "SZSE_159949": 0.0787,
+       "SHSE_512480": 0.0712,
+       "SHSE_515220": 0.0674,
+       "SHSE_512760": 0.0637,
+       "SZSE_159869": 0.0487
+      },
+      "avg_class": {
+       "bond": 0.03,
+       "gold_commodity": 0.1236,
+       "overseas": 0.1685,
+       "domestic_equity": 0.6779
+      },
+      "avg_active_class": {
+       "bond": 0.09,
+       "gold_commodity": 0.37,
+       "overseas": 0.51,
+       "domestic_equity": 2.03
+      }
+     },
+     "capacity": {
+      "cap_5pct_median_yi": 0.18,
+      "cap_5pct_p10_yi": 0.08,
+      "cap_1pct_median_yi": 0.04
+     }
+    },
+    "VOLRP": {
+     "cagr": 0.029787,
+     "vol": 0.037588,
+     "sharpe": 0.7997,
+     "max_drawdown": -0.060599,
+     "calmar": 0.4915,
+     "n_days": 1782,
+     "annual_turnover": 1.784,
+     "win_rate_month": 0.6292,
+     "yearly_returns": {
+      "2019": 0.025422,
+      "2020": 0.054718,
+      "2021": 0.021988,
+      "2022": -0.031956,
+      "2023": 0.014413,
+      "2024": 0.067719,
+      "2025": 0.07298,
+      "2026": -0.001788
+     },
+     "subperiods": {
+      "2019-08_2022-12": {
+       "cagr": 0.019896,
+       "vol": 0.036415,
+       "sharpe": 0.5592,
+       "max_drawdown": -0.060599,
+       "calmar": 0.3283,
+       "n_days": 831,
+       "win_rate_month": 0.6585,
+       "yearly_returns": {
+        "2019": 0.025422,
+        "2020": 0.054718,
+        "2021": 0.021988,
+        "2022": -0.031956
+       }
+      },
+      "2023-01_2026-12": {
+       "cagr": 0.038508,
+       "vol": 0.038594,
+       "sharpe": 0.9984,
+       "max_drawdown": -0.039471,
+       "calmar": 0.9756,
+       "n_days": 951,
+       "win_rate_month": 0.6042,
+       "yearly_returns": {
+        "2023": 0.014413,
+        "2024": 0.067719,
+        "2025": 0.07298,
+        "2026": -0.001788
+       }
+      }
+     },
+     "avg_weights": {
+      "avg_cash": 0.0,
+      "avg_n": 53.87,
+      "avg_weights": {
+       "SHSE_511880": 0.5557,
+       "SHSE_511010": 0.0696,
+       "SHSE_511260": 0.0455,
+       "SHSE_511220": 0.0402,
+       "SHSE_511020": 0.0332
+      },
+      "avg_class": {
+       "bond": 0.7572,
+       "gold_commodity": 0.0357,
+       "overseas": 0.0292,
+       "domestic_equity": 0.1779
+      },
+      "avg_active_class": {
+       "bond": 5.03,
+       "gold_commodity": 4.51,
+       "overseas": 6.52,
+       "domestic_equity": 37.81
+      }
+     },
+     "capacity": {
+      "cap_5pct_median_yi": 3.58,
+      "cap_5pct_p10_yi": 1.15,
+      "cap_1pct_median_yi": 0.72
+     }
+    },
+    "VT_EW": {
+     "cagr": 0.042749,
+     "vol": 0.146003,
+     "sharpe": 0.3597,
+     "max_drawdown": -0.299447,
+     "calmar": 0.1428,
+     "n_days": 1782,
+     "annual_turnover": 2.019,
+     "win_rate_month": 0.5393,
+     "yearly_returns": {
+      "2019": 0.0768,
+      "2020": 0.229608,
+      "2021": 0.017904,
+      "2022": -0.16641,
+      "2023": -0.044295,
+      "2024": 0.178726,
+      "2025": 0.206918,
+      "2026": -0.108964
+     },
+     "subperiods": {
+      "2019-08_2022-12": {
+       "cagr": 0.034485,
+       "vol": 0.148049,
+       "sharpe": 0.3031,
+       "max_drawdown": -0.24756,
+       "calmar": 0.1393,
+       "n_days": 831,
+       "win_rate_month": 0.561,
+       "yearly_returns": {
+        "2019": 0.0768,
+        "2020": 0.229608,
+        "2021": 0.017904,
+        "2022": -0.16641
+       }
+      },
+      "2023-01_2026-12": {
+       "cagr": 0.050025,
+       "vol": 0.144268,
+       "sharpe": 0.4103,
+       "max_drawdown": -0.194467,
+       "calmar": 0.2572,
+       "n_days": 951,
+       "win_rate_month": 0.5208,
+       "yearly_returns": {
+        "2023": -0.044295,
+        "2024": 0.178726,
+        "2025": 0.206918,
+        "2026": -0.108964
+       }
+      }
+     },
+     "avg_weights": {
+      "avg_cash": 0.0821,
+      "avg_n": 53.87,
+      "avg_weights": {
+       "SHSE_510050": 0.0191,
+       "SHSE_510300": 0.0191,
+       "SHSE_510310": 0.0191,
+       "SHSE_510330": 0.0191,
+       "SHSE_510500": 0.0191
+      },
+      "avg_class": {
+       "bond": 0.0841,
+       "gold_commodity": 0.0836,
+       "overseas": 0.1027,
+       "domestic_equity": 0.6474
+      },
+      "avg_active_class": {
+       "bond": 5.03,
+       "gold_commodity": 4.51,
+       "overseas": 6.52,
+       "domestic_equity": 37.81
+      }
+     },
+     "capacity": {
+      "cap_5pct_median_yi": 1.23,
+      "cap_5pct_p10_yi": 0.53,
+      "cap_1pct_median_yi": 0.25
+     }
+    },
+    "TREND_VT": {
+     "cagr": 0.05699,
+     "vol": 0.128705,
+     "sharpe": 0.4953,
+     "max_drawdown": -0.228279,
+     "calmar": 0.2497,
+     "n_days": 1782,
+     "annual_turnover": 5.778,
+     "win_rate_month": 0.5393,
+     "yearly_returns": {
+      "2019": 0.061368,
+      "2020": 0.259511,
+      "2021": 0.046326,
+      "2022": -0.179196,
+      "2023": 0.009713,
+      "2024": 0.124093,
+      "2025": 0.204368,
+      "2026": -0.041667
+     },
+     "subperiods": {
+      "2019-08_2022-12": {
+       "cagr": 0.041035,
+       "vol": 0.136844,
+       "sharpe": 0.3624,
+       "max_drawdown": -0.21848,
+       "calmar": 0.1878,
+       "n_days": 831,
+       "win_rate_month": 0.5122,
+       "yearly_returns": {
+        "2019": 0.061368,
+        "2020": 0.259511,
+        "2021": 0.046326,
+        "2022": -0.179196
+       }
+      },
+      "2023-01_2026-12": {
+       "cagr": 0.071132,
+       "vol": 0.121214,
+       "sharpe": 0.6279,
+       "max_drawdown": -0.122206,
+       "calmar": 0.5821,
+       "n_days": 951,
+       "win_rate_month": 0.5625,
+       "yearly_returns": {
+        "2023": 0.009713,
+        "2024": 0.124093,
+        "2025": 0.204368,
+        "2026": -0.041667
+       }
+      }
+     },
+     "avg_weights": {
+      "avg_cash": 0.0784,
+      "avg_n": 30.55,
+      "avg_weights": {
+       "SHSE_511880": 0.0446,
+       "SHSE_511010": 0.0382,
+       "SHSE_511260": 0.0364,
+       "SHSE_518800": 0.0306,
+       "SHSE_518880": 0.0301
+      },
+      "avg_class": {
+       "bond": 0.17,
+       "gold_commodity": 0.1313,
+       "overseas": 0.0999,
+       "domestic_equity": 0.5205
+      },
+      "avg_active_class": {
+       "bond": 4.28,
+       "gold_commodity": 3.33,
+       "overseas": 3.73,
+       "domestic_equity": 19.21
+      }
+     },
+     "capacity": {
+      "cap_5pct_median_yi": 0.71,
+      "cap_5pct_p10_yi": 0.32,
+      "cap_1pct_median_yi": 0.14
+     }
+    },
+    "TREND_RP": {
+     "cagr": 0.031405,
+     "vol": 0.027687,
+     "sharpe": 1.1308,
+     "max_drawdown": -0.030158,
+     "calmar": 1.0413,
+     "n_days": 1782,
+     "annual_turnover": 2.282,
+     "win_rate_month": 0.7528,
+     "yearly_returns": {
+      "2019": 0.020068,
+      "2020": 0.046222,
+      "2021": 0.023863,
+      "2022": -0.001998,
+      "2023": 0.022904,
+      "2024": 0.039284,
+      "2025": 0.068605,
+      "2026": 0.013623
+     },
+     "subperiods": {
+      "2019-08_2022-12": {
+       "cagr": 0.025551,
+       "vol": 0.024795,
+       "sharpe": 1.03,
+       "max_drawdown": -0.030158,
+       "calmar": 0.8472,
+       "n_days": 831,
+       "win_rate_month": 0.7317,
+       "yearly_returns": {
+        "2019": 0.020068,
+        "2020": 0.046222,
+        "2021": 0.023863,
+        "2022": -0.001998
+       }
+      },
+      "2023-01_2026-12": {
+       "cagr": 0.036548,
+       "vol": 0.029995,
+       "sharpe": 1.2118,
+       "max_drawdown": -0.027505,
+       "calmar": 1.3288,
+       "n_days": 951,
+       "win_rate_month": 0.7708,
+       "yearly_returns": {
+        "2023": 0.022904,
+        "2024": 0.039284,
+        "2025": 0.068605,
+        "2026": 0.013623
+       }
+      }
+     },
+     "avg_weights": {
+      "avg_cash": 0.0,
+      "avg_n": 30.55,
+      "avg_weights": {
+       "SHSE_511880": 0.6421,
+       "SHSE_511010": 0.0747,
+       "SHSE_511260": 0.0474,
+       "SHSE_511220": 0.0446,
+       "SHSE_511020": 0.0268
+      },
+      "avg_class": {
+       "bond": 0.8452,
+       "gold_commodity": 0.0309,
+       "overseas": 0.0201,
+       "domestic_equity": 0.1038
+      },
+      "avg_active_class": {
+       "bond": 4.28,
+       "gold_commodity": 3.33,
+       "overseas": 3.73,
+       "domestic_equity": 19.21
+      }
+     },
+     "capacity": {
+      "cap_5pct_median_yi": 3.49,
+      "cap_5pct_p10_yi": 1.06,
+      "cap_1pct_median_yi": 0.7
+     }
+    },
+    "TREND_RP_CAP": {
+     "cagr": 0.059826,
+     "vol": 0.099172,
+     "sharpe": 0.6356,
+     "max_drawdown": -0.165508,
+     "calmar": 0.3615,
+     "n_days": 1782,
+     "annual_turnover": 4.504,
+     "win_rate_month": 0.573,
+     "yearly_returns": {
+      "2019": 0.059782,
+      "2020": 0.213615,
+      "2021": 0.041233,
+      "2022": -0.135308,
+      "2023": 0.047116,
+      "2024": 0.116652,
+      "2025": 0.126815,
+      "2026": 0.005415
+     },
+     "subperiods": {
+      "2019-08_2022-12": {
+       "cagr": 0.043644,
+       "vol": 0.1243,
+       "sharpe": 0.4059,
+       "max_drawdown": -0.165508,
+       "calmar": 0.2637,
+       "n_days": 831,
+       "win_rate_month": 0.4878,
+       "yearly_returns": {
+        "2019": 0.059782,
+        "2020": 0.213615,
+        "2021": 0.041233,
+        "2022": -0.135308
+       }
+      },
+      "2023-01_2026-12": {
+       "cagr": 0.074171,
+       "vol": 0.070273,
+       "sharpe": 1.0535,
+       "max_drawdown": -0.061955,
+       "calmar": 1.1972,
+       "n_days": 951,
+       "win_rate_month": 0.6458,
+       "yearly_returns": {
+        "2023": 0.047116,
+        "2024": 0.116652,
+        "2025": 0.126815,
+        "2026": 0.005415
+       }
+      }
+     },
+     "avg_weights": {
+      "avg_cash": 0.0169,
+      "avg_n": 30.55,
+      "avg_weights": {
+       "SHSE_511880": 0.1,
+       "SHSE_511010": 0.0886,
+       "SHSE_511260": 0.0748,
+       "SHSE_511220": 0.0479,
+       "SHSE_511020": 0.0415
+      },
+      "avg_class": {
+       "bond": 0.3873,
+       "gold_commodity": 0.1354,
+       "overseas": 0.0637,
+       "domestic_equity": 0.3968
+      },
+      "avg_active_class": {
+       "bond": 4.28,
+       "gold_commodity": 3.33,
+       "overseas": 3.73,
+       "domestic_equity": 19.21
+      }
+     },
+     "capacity": {
+      "cap_5pct_median_yi": 1.01,
+      "cap_5pct_p10_yi": 0.29,
+      "cap_1pct_median_yi": 0.2
+     }
+    },
+    "TREND_RP_CLASS50": {
+     "cagr": 0.062984,
+     "vol": 0.078219,
+     "sharpe": 0.8201,
+     "max_drawdown": -0.077782,
+     "calmar": 0.8098,
+     "n_days": 1782,
+     "annual_turnover": 4.131,
+     "win_rate_month": 0.573,
+     "yearly_returns": {
+      "2019": 0.042207,
+      "2020": 0.156209,
+      "2021": 0.040067,
+      "2022": -0.029047,
+      "2023": 0.037015,
+      "2024": 0.112531,
+      "2025": 0.130132,
+      "2026": -0.011773
+     },
+     "subperiods": {
+      "2019-08_2022-12": {
+       "cagr": 0.05883,
+       "vol": 0.086763,
+       "sharpe": 0.7023,
+       "max_drawdown": -0.073792,
+       "calmar": 0.7972,
+       "n_days": 831,
+       "win_rate_month": 0.4878,
+       "yearly_returns": {
+        "2019": 0.042207,
+        "2020": 0.156209,
+        "2021": 0.040067,
+        "2022": -0.029047
+       }
+      },
+      "2023-01_2026-12": {
+       "cagr": 0.066628,
+       "vol": 0.069951,
+       "sharpe": 0.9573,
+       "max_drawdown": -0.077782,
+       "calmar": 0.8566,
+       "n_days": 951,
+       "win_rate_month": 0.6458,
+       "yearly_returns": {
+        "2023": 0.037015,
+        "2024": 0.112531,
+        "2025": 0.130132,
+        "2026": -0.011773
+       }
+      }
+     },
+     "avg_weights": {
+      "avg_cash": 0.0,
+      "avg_n": 30.55,
+      "avg_weights": {
+       "SHSE_511880": 0.3786,
+       "SHSE_511010": 0.0447,
+       "SHSE_518800": 0.0285,
+       "SZSE_159937": 0.0281,
+       "SHSE_511260": 0.028
+      },
+      "avg_class": {
+       "bond": 0.5,
+       "gold_commodity": 0.1178,
+       "overseas": 0.0598,
+       "domestic_equity": 0.3223
+      },
+      "avg_active_class": {
+       "bond": 4.28,
+       "gold_commodity": 3.33,
+       "overseas": 3.73,
+       "domestic_equity": 19.21
+      }
+     },
+     "capacity": {
+      "cap_5pct_median_yi": 1.12,
+      "cap_5pct_p10_yi": 0.46,
+      "cap_1pct_median_yi": 0.22
+     }
+    },
+    "TREND_RP_CLASSEQ": {
+     "cagr": 0.075686,
+     "vol": 0.103028,
+     "sharpe": 0.7599,
+     "max_drawdown": -0.181267,
+     "calmar": 0.4175,
+     "n_days": 1782,
+     "annual_turnover": 4.989,
+     "win_rate_month": 0.618,
+     "yearly_returns": {
+      "2019": 0.033666,
+      "2020": 0.189781,
+      "2021": 0.008784,
+      "2022": -0.130128,
+      "2023": 0.077109,
+      "2024": 0.201873,
+      "2025": 0.222908,
+      "2026": 0.001631
+     },
+     "subperiods": {
+      "2019-08_2022-12": {
+       "cagr": 0.022444,
+       "vol": 0.107542,
+       "sharpe": 0.2602,
+       "max_drawdown": -0.181267,
+       "calmar": 0.1238,
+       "n_days": 831,
+       "win_rate_month": 0.5122,
+       "yearly_returns": {
+        "2019": 0.033666,
+        "2020": 0.189781,
+        "2021": 0.008784,
+        "2022": -0.130128
+       }
+      },
+      "2023-01_2026-12": {
+       "cagr": 0.124475,
+       "vol": 0.098885,
+       "sharpe": 1.2363,
+       "max_drawdown": -0.101472,
+       "calmar": 1.2267,
+       "n_days": 951,
+       "win_rate_month": 0.7083,
+       "yearly_returns": {
+        "2023": 0.077109,
+        "2024": 0.201873,
+        "2025": 0.222908,
+        "2026": 0.001631
+       }
+      }
+     },
+     "avg_weights": {
+      "avg_cash": 0.0,
+      "avg_n": 30.55,
+      "avg_weights": {
+       "SHSE_511880": 0.2263,
+       "SHSE_518800": 0.0501,
+       "SZSE_159937": 0.0474,
+       "SHSE_518880": 0.047,
+       "SZSE_159934": 0.0458
+      },
+      "avg_class": {
+       "bond": 0.2931,
+       "gold_commodity": 0.2182,
+       "overseas": 0.1957,
+       "domestic_equity": 0.2931
+      },
+      "avg_active_class": {
+       "bond": 4.28,
+       "gold_commodity": 3.33,
+       "overseas": 3.73,
+       "domestic_equity": 19.21
+      }
+     },
+     "capacity": {
+      "cap_5pct_median_yi": 0.8,
+      "cap_5pct_p10_yi": 0.2,
+      "cap_1pct_median_yi": 0.16
+     }
+    }
+   },
+   "bootstrap": {
+    "TREND_RP-EW": {
+     "diff": 1.0713,
+     "lo": 0.4979,
+     "hi": 1.6286
+    },
+    "TREND_RP-BH300": {
+     "diff": 1.2126,
+     "lo": 0.6041,
+     "hi": 1.8405
+    },
+    "TREND_RP-TREND": {
+     "diff": 0.9773,
+     "lo": 0.5722,
+     "hi": 1.4082
+    },
+    "TREND_RP-MOM3": {
+     "diff": 1.3887,
+     "lo": 0.7668,
+     "hi": 1.9172
+    },
+    "VOLRP-EW": {
+     "diff": 0.5188,
+     "lo": 0.2827,
+     "hi": 0.744
+    },
+    "TREND_RP_CLASSEQ-EW": {
+     "diff": 0.4459,
+     "lo": -0.1001,
+     "hi": 1.0086
+    },
+    "TREND_RP_CLASSEQ-TREND_RP": {
+     "diff": -0.6255,
+     "lo": -1.19,
+     "hi": -0.0456
+    }
+   },
+   "cost_sensitivity": {
+    "TREND_RP": {
+     "0.0": {
+      "cagr": 0.032591,
+      "sharpe": 1.1714,
+      "max_drawdown": -0.030012
+     },
+     "0.0005": {
+      "cagr": 0.031405,
+      "sharpe": 1.1308,
+      "max_drawdown": -0.030158
+     },
+     "0.001": {
+      "cagr": 0.030221,
+      "sharpe": 1.0899,
+      "max_drawdown": -0.030305
+     },
+     "0.002": {
+      "cagr": 0.027856,
+      "sharpe": 1.0072,
+      "max_drawdown": -0.030599
+     }
+    },
+    "TREND_RP_CLASSEQ": {
+     "0.0": {
+      "cagr": 0.078384,
+      "sharpe": 0.7838,
+      "max_drawdown": -0.176421
+     },
+     "0.0005": {
+      "cagr": 0.075686,
+      "sharpe": 0.7599,
+      "max_drawdown": -0.181267
+     },
+     "0.001": {
+      "cagr": 0.072994,
+      "sharpe": 0.7359,
+      "max_drawdown": -0.186087
+     },
+     "0.002": {
+      "cagr": 0.067627,
+      "sharpe": 0.6877,
+      "max_drawdown": -0.195645
+     }
+    },
+    "TREND": {
+     "0.0": {
+      "cagr": 0.055593,
+      "sharpe": 0.4451,
+      "max_drawdown": -0.2223
+     },
+     "0.0005": {
+      "cagr": 0.052378,
+      "sharpe": 0.4243,
+      "max_drawdown": -0.229012
+     },
+     "0.001": {
+      "cagr": 0.049172,
+      "sharpe": 0.4034,
+      "max_drawdown": -0.235669
+     },
+     "0.002": {
+      "cagr": 0.042784,
+      "sharpe": 0.3614,
+      "max_drawdown": -0.248821
+     }
+    },
+    "EW": {
+     "0.0": {
+      "cagr": 0.0457,
+      "sharpe": 0.362,
+      "max_drawdown": -0.280871
+     },
+     "0.0005": {
+      "cagr": 0.044779,
+      "sharpe": 0.3564,
+      "max_drawdown": -0.28209
+     },
+     "0.001": {
+      "cagr": 0.043857,
+      "sharpe": 0.3509,
+      "max_drawdown": -0.283307
+     },
+     "0.002": {
+      "cagr": 0.042017,
+      "sharpe": 0.3397,
+      "max_drawdown": -0.286566
+     }
+    },
+    "VOLRP": {
+     "0.0": {
+      "cagr": 0.030712,
+      "sharpe": 0.8232,
+      "max_drawdown": -0.06035
+     },
+     "0.0005": {
+      "cagr": 0.029787,
+      "sharpe": 0.7997,
+      "max_drawdown": -0.060599
+     },
+     "0.001": {
+      "cagr": 0.028863,
+      "sharpe": 0.7761,
+      "max_drawdown": -0.060847
+     },
+     "0.002": {
+      "cagr": 0.027016,
+      "sharpe": 0.7288,
+      "max_drawdown": -0.061343
+     }
+    },
+    "MOM3": {
+     "0.0": {
+      "cagr": -0.019939,
+      "sharpe": 0.0761,
+      "max_drawdown": -0.637385
+     },
+     "0.0005": {
+      "cagr": -0.025224,
+      "sharpe": 0.0574,
+      "max_drawdown": -0.647431
+     },
+     "0.001": {
+      "cagr": -0.030484,
+      "sharpe": 0.0387,
+      "max_drawdown": -0.657204
+     },
+     "0.002": {
+      "cagr": -0.040928,
+      "sharpe": 0.0013,
+      "max_drawdown": -0.675962
+     }
+    }
+   }
+  },
+  "v37_16": {
+   "n_assets": 16,
+   "universe": {
+    "median": 16,
+    "min": 11,
+    "max": 16,
+    "ever_eligible": 16
+   },
+   "strategies": {
+    "BH300": {
+     "cagr": 0.024487,
+     "vol": 0.18439,
+     "sharpe": 0.2234,
+     "max_drawdown": -0.421717,
+     "calmar": 0.0581,
+     "n_days": 1782,
+     "annual_turnover": 0.135,
+     "win_rate_month": 0.5281,
+     "yearly_returns": {
+      "2019": 0.072243,
+      "2020": 0.288618,
+      "2021": -0.040305,
+      "2022": -0.201277,
+      "2023": -0.097461,
+      "2024": 0.179346,
+      "2025": 0.208959,
+      "2026": -0.1232
+     },
+     "subperiods": {
+      "2019-08_2022-12": {
+       "cagr": 0.016869,
+       "vol": 0.196237,
+       "sharpe": 0.1836,
+       "max_drawdown": -0.376407,
+       "calmar": 0.0448,
+       "n_days": 831,
+       "win_rate_month": 0.5366,
+       "yearly_returns": {
+        "2019": 0.072243,
+        "2020": 0.288618,
+        "2021": -0.040305,
+        "2022": -0.201277
+       }
+      },
+      "2023-01_2026-12": {
+       "cagr": 0.031191,
+       "vol": 0.173482,
+       "sharpe": 0.2635,
+       "max_drawdown": -0.225887,
+       "calmar": 0.1381,
+       "n_days": 951,
+       "win_rate_month": 0.5208,
+       "yearly_returns": {
+        "2023": -0.097461,
+        "2024": 0.179346,
+        "2025": 0.208959,
+        "2026": -0.1232
+       }
+      }
+     },
+     "avg_weights": {
+      "avg_cash": 0.0,
+      "avg_n": 1.0,
+      "avg_weights": {
+       "SHSE_510300": 1.0
+      },
+      "avg_class": {
+       "bond": 0.0,
+       "gold_commodity": 0.0,
+       "overseas": 0.0,
+       "domestic_equity": 1.0
+      },
+      "avg_active_class": {
+       "bond": 0.0,
+       "gold_commodity": 0.0,
+       "overseas": 0.0,
+       "domestic_equity": 1.0
+      }
+     },
+     "capacity": {
+      "cap_5pct_median_yi": 0.41,
+      "cap_5pct_p10_yi": 0.41,
+      "cap_1pct_median_yi": 0.08
+     }
+    },
+    "60_40": {
+     "cagr": 0.034831,
+     "vol": 0.108422,
+     "sharpe": 0.37,
+     "max_drawdown": -0.233353,
+     "calmar": 0.1493,
+     "n_days": 1782,
+     "annual_turnover": 0.135,
+     "win_rate_month": 0.5281,
+     "yearly_returns": {
+      "2019": 0.048611,
+      "2020": 0.180165,
+      "2021": 0.000905,
+      "2022": -0.11243,
+      "2023": -0.041444,
+      "2024": 0.14957,
+      "2025": 0.125511,
+      "2026": -0.056292
+     },
+     "subperiods": {
+      "2019-08_2022-12": {
+       "cagr": 0.027979,
+       "vol": 0.115308,
+       "sharpe": 0.297,
+       "max_drawdown": -0.214916,
+       "calmar": 0.1302,
+       "n_days": 831,
+       "win_rate_month": 0.5366,
+       "yearly_returns": {
+        "2019": 0.048611,
+        "2020": 0.180165,
+        "2021": 0.000905,
+        "2022": -0.11243
+       }
+      },
+      "2023-01_2026-12": {
+       "cagr": 0.040856,
+       "vol": 0.102085,
+       "sharpe": 0.4432,
+       "max_drawdown": -0.132093,
+       "calmar": 0.3093,
+       "n_days": 951,
+       "win_rate_month": 0.5208,
+       "yearly_returns": {
+        "2023": -0.041444,
+        "2024": 0.14957,
+        "2025": 0.125511,
+        "2026": -0.056292
+       }
+      }
+     },
+     "avg_weights": {
+      "avg_cash": 0.0,
+      "avg_n": 2.0,
+      "avg_weights": {
+       "SHSE_510300": 0.6,
+       "SHSE_511260": 0.4
+      },
+      "avg_class": {
+       "bond": 0.4,
+       "gold_commodity": 0.0,
+       "overseas": 0.0,
+       "domestic_equity": 0.6
+      },
+      "avg_active_class": {
+       "bond": 1.0,
+       "gold_commodity": 0.0,
+       "overseas": 0.0,
+       "domestic_equity": 1.0
+      }
+     },
+     "capacity": {
+      "cap_5pct_median_yi": 0.01,
+      "cap_5pct_p10_yi": 0.01,
+      "cap_1pct_median_yi": 0.0
+     }
+    },
+    "EW": {
+     "cagr": 0.072633,
+     "vol": 0.16449,
+     "sharpe": 0.5085,
+     "max_drawdown": -0.287874,
+     "calmar": 0.2523,
+     "n_days": 1782,
+     "annual_turnover": 0.232,
+     "win_rate_month": 0.5506,
+     "yearly_returns": {
+      "2019": 0.100591,
+      "2020": 0.320465,
+      "2021": 0.054629,
+      "2022": -0.165049,
+      "2023": -0.016622,
+      "2024": 0.184889,
+      "2025": 0.237593,
+      "2026": -0.091881
+     },
+     "subperiods": {
+      "2019-08_2022-12": {
+       "cagr": 0.074467,
+       "vol": 0.164074,
+       "sharpe": 0.5199,
+       "max_drawdown": -0.248034,
+       "calmar": 0.3002,
+       "n_days": 831,
+       "win_rate_month": 0.6098,
+       "yearly_returns": {
+        "2019": 0.100591,
+        "2020": 0.320465,
+        "2021": 0.054629,
+        "2022": -0.165049
+       }
+      },
+      "2023-01_2026-12": {
+       "cagr": 0.071034,
+       "vol": 0.164939,
+       "sharpe": 0.4983,
+       "max_drawdown": -0.187974,
+       "calmar": 0.3779,
+       "n_days": 951,
+       "win_rate_month": 0.5,
+       "yearly_returns": {
+        "2023": -0.016622,
+        "2024": 0.184889,
+        "2025": 0.237593,
+        "2026": -0.091881
+       }
+      }
+     },
+     "avg_weights": {
+      "avg_cash": 0.0,
+      "avg_n": 15.29,
+      "avg_weights": {
+       "SHSE_510300": 0.066,
+       "SHSE_510500": 0.066,
+       "SZSE_159915": 0.066,
+       "SHSE_512880": 0.066,
+       "SHSE_513050": 0.066
+      },
+      "avg_class": {
+       "bond": 0.066,
+       "gold_commodity": 0.066,
+       "overseas": 0.2641,
+       "domestic_equity": 0.6038
+      },
+      "avg_active_class": {
+       "bond": 1.0,
+       "gold_commodity": 1.0,
+       "overseas": 4.0,
+       "domestic_equity": 9.29
+      }
+     },
+     "capacity": {
+      "cap_5pct_median_yi": 0.04,
+      "cap_5pct_p10_yi": 0.01,
+      "cap_1pct_median_yi": 0.01
+     }
+    },
+    "TREND": {
+     "cagr": 0.092198,
+     "vol": 0.148219,
+     "sharpe": 0.6695,
+     "max_drawdown": -0.216188,
+     "calmar": 0.4265,
+     "n_days": 1782,
+     "annual_turnover": 4.741,
+     "win_rate_month": 0.5618,
+     "yearly_returns": {
+      "2019": 0.091128,
+      "2020": 0.364222,
+      "2021": 0.15006,
+      "2022": -0.182085,
+      "2023": 0.044248,
+      "2024": 0.15184,
+      "2025": 0.216057,
+      "2026": -0.065243
+     },
+     "subperiods": {
+      "2019-08_2022-12": {
+       "cagr": 0.102993,
+       "vol": 0.143184,
+       "sharpe": 0.7565,
+       "max_drawdown": -0.213722,
+       "calmar": 0.4819,
+       "n_days": 831,
+       "win_rate_month": 0.6098,
+       "yearly_returns": {
+        "2019": 0.091128,
+        "2020": 0.364222,
+        "2021": 0.15006,
+        "2022": -0.182085
+       }
+      },
+      "2023-01_2026-12": {
+       "cagr": 0.082852,
+       "vol": 0.152557,
+       "sharpe": 0.5984,
+       "max_drawdown": -0.204278,
+       "calmar": 0.4056,
+       "n_days": 951,
+       "win_rate_month": 0.5208,
+       "yearly_returns": {
+        "2023": 0.044248,
+        "2024": 0.15184,
+        "2025": 0.216057,
+        "2026": -0.065243
+       }
+      }
+     },
+     "avg_weights": {
+      "avg_cash": 0.0,
+      "avg_n": 8.87,
+      "avg_weights": {
+       "SHSE_511260": 0.1485,
+       "SHSE_518880": 0.1131,
+       "SHSE_513100": 0.0956,
+       "SHSE_513500": 0.0905,
+       "SHSE_512890": 0.0848
+      },
+      "avg_class": {
+       "bond": 0.1485,
+       "gold_commodity": 0.1131,
+       "overseas": 0.2726,
+       "domestic_equity": 0.4658
+      },
+      "avg_active_class": {
+       "bond": 0.88,
+       "gold_commodity": 0.75,
+       "overseas": 2.52,
+       "domestic_equity": 4.72
+      }
+     },
+     "capacity": {
+      "cap_5pct_median_yi": 0.52,
+      "cap_5pct_p10_yi": 0.01,
+      "cap_1pct_median_yi": 0.1
+     }
+    },
+    "MOM3": {
+     "cagr": 0.072266,
+     "vol": 0.23722,
+     "sharpe": 0.4134,
+     "max_drawdown": -0.471548,
+     "calmar": 0.1533,
+     "n_days": 1782,
+     "annual_turnover": 6.607,
+     "win_rate_month": 0.573,
+     "yearly_returns": {
+      "2019": 0.061354,
+      "2020": 0.52161,
+      "2021": 0.125872,
+      "2022": -0.252415,
+      "2023": 0.094316,
+      "2024": 0.337429,
+      "2025": 0.163414,
+      "2026": -0.27777
+     },
+     "subperiods": {
+      "2019-08_2022-12": {
+       "cagr": 0.093511,
+       "vol": 0.237659,
+       "sharpe": 0.4954,
+       "max_drawdown": -0.358561,
+       "calmar": 0.2608,
+       "n_days": 831,
+       "win_rate_month": 0.5122,
+       "yearly_returns": {
+        "2019": 0.061354,
+        "2020": 0.52161,
+        "2021": 0.125872,
+        "2022": -0.252415
+       }
+      },
+      "2023-01_2026-12": {
+       "cagr": 0.05404,
+       "vol": 0.236955,
+       "sharpe": 0.3413,
+       "max_drawdown": -0.471548,
+       "calmar": 0.1146,
+       "n_days": 951,
+       "win_rate_month": 0.625,
+       "yearly_returns": {
+        "2023": 0.094316,
+        "2024": 0.337429,
+        "2025": 0.163414,
+        "2026": -0.27777
+       }
+      }
+     },
+     "avg_weights": {
+      "avg_cash": 0.0,
+      "avg_n": 3.0,
+      "avg_weights": {
+       "SHSE_518880": 0.1573,
+       "SHSE_513100": 0.1236,
+       "SHSE_512480": 0.1199,
+       "SZSE_159915": 0.1124,
+       "SHSE_515030": 0.0787
+      },
+      "avg_class": {
+       "bond": 0.0412,
+       "gold_commodity": 0.1573,
+       "overseas": 0.2434,
+       "domestic_equity": 0.5581
+      },
+      "avg_active_class": {
+       "bond": 0.12,
+       "gold_commodity": 0.47,
+       "overseas": 0.73,
+       "domestic_equity": 1.67
+      }
+     },
+     "capacity": {
+      "cap_5pct_median_yi": 0.22,
+      "cap_5pct_p10_yi": 0.02,
+      "cap_1pct_median_yi": 0.04
+     }
+    },
+    "DUALMOM": {
+     "cagr": 0.070712,
+     "vol": 0.237178,
+     "sharpe": 0.4073,
+     "max_drawdown": -0.471548,
+     "calmar": 0.15,
+     "n_days": 1782,
+     "annual_turnover": 6.697,
+     "win_rate_month": 0.5618,
+     "yearly_returns": {
+      "2019": 0.061354,
+      "2020": 0.52161,
+      "2021": 0.125872,
+      "2022": -0.252415,
+      "2023": 0.082688,
+      "2024": 0.337429,
+      "2025": 0.163414,
+      "2026": -0.27777
+     },
+     "subperiods": {
+      "2019-08_2022-12": {
+       "cagr": 0.093511,
+       "vol": 0.237659,
+       "sharpe": 0.4954,
+       "max_drawdown": -0.358561,
+       "calmar": 0.2608,
+       "n_days": 831,
+       "win_rate_month": 0.5122,
+       "yearly_returns": {
+        "2019": 0.061354,
+        "2020": 0.52161,
+        "2021": 0.125872,
+        "2022": -0.252415
+       }
+      },
+      "2023-01_2026-12": {
+       "cagr": 0.051179,
+       "vol": 0.236875,
+       "sharpe": 0.3299,
+       "max_drawdown": -0.471548,
+       "calmar": 0.1085,
+       "n_days": 951,
+       "win_rate_month": 0.6042,
+       "yearly_returns": {
+        "2023": 0.082688,
+        "2024": 0.337429,
+        "2025": 0.163414,
+        "2026": -0.27777
+       }
+      }
+     },
+     "avg_weights": {
+      "avg_cash": 0.0,
+      "avg_n": 2.99,
+      "avg_weights": {
+       "SHSE_518880": 0.1573,
+       "SHSE_513100": 0.1236,
+       "SHSE_512480": 0.1199,
+       "SZSE_159915": 0.1124,
+       "SHSE_515030": 0.0787
+      },
+      "avg_class": {
+       "bond": 0.0449,
+       "gold_commodity": 0.1573,
+       "overseas": 0.2434,
+       "domestic_equity": 0.5543
+      },
+      "avg_active_class": {
+       "bond": 0.12,
+       "gold_commodity": 0.47,
+       "overseas": 0.73,
+       "domestic_equity": 1.66
+      }
+     },
+     "capacity": {
+      "cap_5pct_median_yi": 0.23,
+      "cap_5pct_p10_yi": 0.02,
+      "cap_1pct_median_yi": 0.05
+     }
+    },
+    "VOLRP": {
+     "cagr": 0.088948,
+     "vol": 0.092803,
+     "sharpe": 0.9647,
+     "max_drawdown": -0.134684,
+     "calmar": 0.6604,
+     "n_days": 1782,
+     "annual_turnover": 1.411,
+     "win_rate_month": 0.5955,
+     "yearly_returns": {
+      "2019": 0.063705,
+      "2020": 0.24285,
+      "2021": 0.062941,
+      "2022": -0.09103,
+      "2023": 0.027478,
+      "2024": 0.219795,
+      "2025": 0.161756,
+      "2026": 0.007014
+     },
+     "subperiods": {
+      "2019-08_2022-12": {
+       "cagr": 0.07388,
+       "vol": 0.095834,
+       "sharpe": 0.7918,
+       "max_drawdown": -0.134684,
+       "calmar": 0.5485,
+       "n_days": 831,
+       "win_rate_month": 0.6341,
+       "yearly_returns": {
+        "2019": 0.063705,
+        "2020": 0.24285,
+        "2021": 0.062941,
+        "2022": -0.09103
+       }
+      },
+      "2023-01_2026-12": {
+       "cagr": 0.102288,
+       "vol": 0.090115,
+       "sharpe": 1.1258,
+       "max_drawdown": -0.082049,
+       "calmar": 1.2467,
+       "n_days": 951,
+       "win_rate_month": 0.5625,
+       "yearly_returns": {
+        "2023": 0.027478,
+        "2024": 0.219795,
+        "2025": 0.161756,
+        "2026": 0.007014
+       }
+      }
+     },
+     "avg_weights": {
+      "avg_cash": 0.0,
+      "avg_n": 15.29,
+      "avg_weights": {
+       "SHSE_511260": 0.4178,
+       "SHSE_518880": 0.064,
+       "SHSE_512890": 0.0554,
+       "SHSE_513500": 0.0535,
+       "SHSE_510300": 0.0517
+      },
+      "avg_class": {
+       "bond": 0.4178,
+       "gold_commodity": 0.064,
+       "overseas": 0.1706,
+       "domestic_equity": 0.3476
+      },
+      "avg_active_class": {
+       "bond": 1.0,
+       "gold_commodity": 1.0,
+       "overseas": 4.0,
+       "domestic_equity": 9.29
+      }
+     },
+     "capacity": {
+      "cap_5pct_median_yi": 2.97,
+      "cap_5pct_p10_yi": 0.03,
+      "cap_1pct_median_yi": 0.59
+     }
+    },
+    "VT_EW": {
+     "cagr": 0.063124,
+     "vol": 0.151252,
+     "sharpe": 0.4802,
+     "max_drawdown": -0.298745,
+     "calmar": 0.2113,
+     "n_days": 1782,
+     "annual_turnover": 0.956,
+     "win_rate_month": 0.5506,
+     "yearly_returns": {
+      "2019": 0.100591,
+      "2020": 0.255871,
+      "2021": 0.036298,
+      "2022": -0.173245,
+      "2023": -0.02202,
+      "2024": 0.206028,
+      "2025": 0.214875,
+      "2026": -0.075084
+     },
+     "subperiods": {
+      "2019-08_2022-12": {
+       "cagr": 0.050472,
+       "vol": 0.149117,
+       "sharpe": 0.4049,
+       "max_drawdown": -0.255465,
+       "calmar": 0.1976,
+       "n_days": 831,
+       "win_rate_month": 0.6098,
+       "yearly_returns": {
+        "2019": 0.100591,
+        "2020": 0.255871,
+        "2021": 0.036298,
+        "2022": -0.173245
+       }
+      },
+      "2023-01_2026-12": {
+       "cagr": 0.074303,
+       "vol": 0.153168,
+       "sharpe": 0.5442,
+       "max_drawdown": -0.182679,
+       "calmar": 0.4067,
+       "n_days": 951,
+       "win_rate_month": 0.5,
+       "yearly_returns": {
+        "2023": -0.02202,
+        "2024": 0.206028,
+        "2025": 0.214875,
+        "2026": -0.075084
+       }
+      }
+     },
+     "avg_weights": {
+      "avg_cash": 0.0964,
+      "avg_n": 15.29,
+      "avg_weights": {
+       "SHSE_510300": 0.0597,
+       "SHSE_510500": 0.0597,
+       "SZSE_159915": 0.0597,
+       "SHSE_512880": 0.0597,
+       "SHSE_513050": 0.0597
+      },
+      "avg_class": {
+       "bond": 0.0597,
+       "gold_commodity": 0.0597,
+       "overseas": 0.2389,
+       "domestic_equity": 0.5452
+      },
+      "avg_active_class": {
+       "bond": 1.0,
+       "gold_commodity": 1.0,
+       "overseas": 4.0,
+       "domestic_equity": 9.29
+      }
+     },
+     "capacity": {
+      "cap_5pct_median_yi": 2.81,
+      "cap_5pct_p10_yi": 0.03,
+      "cap_1pct_median_yi": 0.56
+     }
+    },
+    "TREND_VT": {
+     "cagr": 0.084114,
+     "vol": 0.128845,
+     "sharpe": 0.6916,
+     "max_drawdown": -0.22047,
+     "calmar": 0.3815,
+     "n_days": 1782,
+     "annual_turnover": 4.552,
+     "win_rate_month": 0.5618,
+     "yearly_returns": {
+      "2019": 0.091128,
+      "2020": 0.284868,
+      "2021": 0.135092,
+      "2022": -0.177182,
+      "2023": 0.032354,
+      "2024": 0.177605,
+      "2025": 0.200656,
+      "2026": -0.051662
+     },
+     "subperiods": {
+      "2019-08_2022-12": {
+       "cagr": 0.081664,
+       "vol": 0.129331,
+       "sharpe": 0.6719,
+       "max_drawdown": -0.209009,
+       "calmar": 0.3907,
+       "n_days": 831,
+       "win_rate_month": 0.6098,
+       "yearly_returns": {
+        "2019": 0.091128,
+        "2020": 0.284868,
+        "2021": 0.135092,
+        "2022": -0.177182
+       }
+      },
+      "2023-01_2026-12": {
+       "cagr": 0.086259,
+       "vol": 0.128486,
+       "sharpe": 0.7085,
+       "max_drawdown": -0.15723,
+       "calmar": 0.5486,
+       "n_days": 951,
+       "win_rate_month": 0.5208,
+       "yearly_returns": {
+        "2023": 0.032354,
+        "2024": 0.177605,
+        "2025": 0.200656,
+        "2026": -0.051662
+       }
+      }
+     },
+     "avg_weights": {
+      "avg_cash": 0.091,
+      "avg_n": 8.87,
+      "avg_weights": {
+       "SHSE_511260": 0.1411,
+       "SHSE_518880": 0.1063,
+       "SHSE_513100": 0.088,
+       "SHSE_513500": 0.0843,
+       "SHSE_512890": 0.0793
+      },
+      "avg_class": {
+       "bond": 0.1411,
+       "gold_commodity": 0.1063,
+       "overseas": 0.2502,
+       "domestic_equity": 0.4114
+      },
+      "avg_active_class": {
+       "bond": 0.88,
+       "gold_commodity": 0.75,
+       "overseas": 2.52,
+       "domestic_equity": 4.72
+      }
+     },
+     "capacity": {
+      "cap_5pct_median_yi": 0.53,
+      "cap_5pct_p10_yi": 0.01,
+      "cap_1pct_median_yi": 0.11
+     }
+    },
+    "TREND_RP": {
+     "cagr": 0.095739,
+     "vol": 0.084319,
+     "sharpe": 1.1268,
+     "max_drawdown": -0.090575,
+     "calmar": 1.057,
+     "n_days": 1782,
+     "annual_turnover": 3.7,
+     "win_rate_month": 0.7303,
+     "yearly_returns": {
+      "2019": 0.057368,
+      "2020": 0.267718,
+      "2021": 0.09774,
+      "2022": -0.041939,
+      "2023": 0.042702,
+      "2024": 0.126208,
+      "2025": 0.143674,
+      "2026": 0.035537
+     },
+     "subperiods": {
+      "2019-08_2022-12": {
+       "cagr": 0.105178,
+       "vol": 0.096628,
+       "sharpe": 1.0835,
+       "max_drawdown": -0.090575,
+       "calmar": 1.1612,
+       "n_days": 831,
+       "win_rate_month": 0.7073,
+       "yearly_returns": {
+        "2019": 0.057368,
+        "2020": 0.267718,
+        "2021": 0.09774,
+        "2022": -0.041939
+       }
+      },
+      "2023-01_2026-12": {
+       "cagr": 0.087557,
+       "vol": 0.071907,
+       "sharpe": 1.2035,
+       "max_drawdown": -0.070948,
+       "calmar": 1.2341,
+       "n_days": 951,
+       "win_rate_month": 0.75,
+       "yearly_returns": {
+        "2023": 0.042702,
+        "2024": 0.126208,
+        "2025": 0.143674,
+        "2026": 0.035537
+       }
+      }
+     },
+     "avg_weights": {
+      "avg_cash": 0.0,
+      "avg_n": 8.87,
+      "avg_weights": {
+       "SHSE_511260": 0.5123,
+       "SHSE_518880": 0.0711,
+       "SHSE_513500": 0.0618,
+       "SHSE_512890": 0.057,
+       "SHSE_513100": 0.0495
+      },
+      "avg_class": {
+       "bond": 0.5123,
+       "gold_commodity": 0.0711,
+       "overseas": 0.1609,
+       "domestic_equity": 0.2558
+      },
+      "avg_active_class": {
+       "bond": 0.88,
+       "gold_commodity": 0.75,
+       "overseas": 2.52,
+       "domestic_equity": 4.72
+      }
+     },
+     "capacity": {
+      "cap_5pct_median_yi": 1.14,
+      "cap_5pct_p10_yi": 0.01,
+      "cap_1pct_median_yi": 0.23
+     }
+    },
+    "TREND_RP_CAP": {
+     "cagr": 0.089489,
+     "vol": 0.127245,
+     "sharpe": 0.7375,
+     "max_drawdown": -0.151754,
+     "calmar": 0.5897,
+     "n_days": 1782,
+     "annual_turnover": 2.741,
+     "win_rate_month": 0.5843,
+     "yearly_returns": {
+      "2019": 0.084407,
+      "2020": 0.325192,
+      "2021": 0.129325,
+      "2022": -0.093796,
+      "2023": 0.002408,
+      "2024": 0.088219,
+      "2025": 0.210284,
+      "2026": -0.031876
+     },
+     "subperiods": {
+      "2019-08_2022-12": {
+       "cagr": 0.118879,
+       "vol": 0.126821,
+       "sharpe": 0.9495,
+       "max_drawdown": -0.132219,
+       "calmar": 0.8991,
+       "n_days": 831,
+       "win_rate_month": 0.6098,
+       "yearly_returns": {
+        "2019": 0.084407,
+        "2020": 0.325192,
+        "2021": 0.129325,
+        "2022": -0.093796
+       }
+      },
+      "2023-01_2026-12": {
+       "cagr": 0.06444,
+       "vol": 0.127663,
+       "sharpe": 0.5533,
+       "max_drawdown": -0.151754,
+       "calmar": 0.4246,
+       "n_days": 951,
+       "win_rate_month": 0.5625,
+       "yearly_returns": {
+        "2023": 0.002408,
+        "2024": 0.088219,
+        "2025": 0.210284,
+        "2026": -0.031876
+       }
+      }
+     },
+     "avg_weights": {
+      "avg_cash": 0.2247,
+      "avg_n": 8.87,
+      "avg_weights": {
+       "SHSE_511260": 0.0876,
+       "SHSE_513100": 0.076,
+       "SHSE_513500": 0.0752,
+       "SHSE_518880": 0.0722,
+       "SHSE_512890": 0.0675
+      },
+      "avg_class": {
+       "bond": 0.0876,
+       "gold_commodity": 0.0722,
+       "overseas": 0.2263,
+       "domestic_equity": 0.3891
+      },
+      "avg_active_class": {
+       "bond": 0.88,
+       "gold_commodity": 0.75,
+       "overseas": 2.52,
+       "domestic_equity": 4.72
+      }
+     },
+     "capacity": {
+      "cap_5pct_median_yi": 1.98,
+      "cap_5pct_p10_yi": 0.08,
+      "cap_1pct_median_yi": 0.4
+     }
+    },
+    "TREND_RP_CLASS50": {
+     "cagr": 0.09024,
+     "vol": 0.091035,
+     "sharpe": 0.9949,
+     "max_drawdown": -0.087097,
+     "calmar": 1.0361,
+     "n_days": 1782,
+     "annual_turnover": 4.087,
+     "win_rate_month": 0.6517,
+     "yearly_returns": {
+      "2019": 0.057741,
+      "2020": 0.232797,
+      "2021": 0.118175,
+      "2022": -0.079677,
+      "2023": 0.061977,
+      "2024": 0.147437,
+      "2025": 0.143822,
+      "2026": 0.010127
+     },
+     "subperiods": {
+      "2019-08_2022-12": {
+       "cagr": 0.089417,
+       "vol": 0.099651,
+       "sharpe": 0.9095,
+       "max_drawdown": -0.087097,
+       "calmar": 1.0266,
+       "n_days": 831,
+       "win_rate_month": 0.6585,
+       "yearly_returns": {
+        "2019": 0.057741,
+        "2020": 0.232797,
+        "2021": 0.118175,
+        "2022": -0.079677
+       }
+      },
+      "2023-01_2026-12": {
+       "cagr": 0.090959,
+       "vol": 0.082828,
+       "sharpe": 1.0928,
+       "max_drawdown": -0.079679,
+       "calmar": 1.1416,
+       "n_days": 951,
+       "win_rate_month": 0.6458,
+       "yearly_returns": {
+        "2023": 0.061977,
+        "2024": 0.147437,
+        "2025": 0.143822,
+        "2026": 0.010127
+       }
+      }
+     },
+     "avg_weights": {
+      "avg_cash": 0.0,
+      "avg_n": 8.87,
+      "avg_weights": {
+       "SHSE_511260": 0.4203,
+       "SHSE_518880": 0.11,
+       "SHSE_513500": 0.0779,
+       "SHSE_512890": 0.0685,
+       "SHSE_513100": 0.0625
+      },
+      "avg_class": {
+       "bond": 0.4203,
+       "gold_commodity": 0.11,
+       "overseas": 0.1963,
+       "domestic_equity": 0.2733
+      },
+      "avg_active_class": {
+       "bond": 0.88,
+       "gold_commodity": 0.75,
+       "overseas": 2.52,
+       "domestic_equity": 4.72
+      }
+     },
+     "capacity": {
+      "cap_5pct_median_yi": 1.26,
+      "cap_5pct_p10_yi": 0.01,
+      "cap_1pct_median_yi": 0.25
+     }
+    },
+    "TREND_RP_CLASSEQ": {
+     "cagr": 0.097883,
+     "vol": 0.104976,
+     "sharpe": 0.9424,
+     "max_drawdown": -0.157607,
+     "calmar": 0.6211,
+     "n_days": 1782,
+     "annual_turnover": 4.077,
+     "win_rate_month": 0.6517,
+     "yearly_returns": {
+      "2019": 0.072421,
+      "2020": 0.226072,
+      "2021": 0.1332,
+      "2022": -0.145532,
+      "2023": 0.102021,
+      "2024": 0.211657,
+      "2025": 0.220762,
+      "2026": -0.041579
+     },
+     "subperiods": {
+      "2019-08_2022-12": {
+       "cagr": 0.072862,
+       "vol": 0.105146,
+       "sharpe": 0.7216,
+       "max_drawdown": -0.157607,
+       "calmar": 0.4623,
+       "n_days": 831,
+       "win_rate_month": 0.6098,
+       "yearly_returns": {
+        "2019": 0.072421,
+        "2020": 0.226072,
+        "2021": 0.1332,
+        "2022": -0.145532
+       }
+      },
+      "2023-01_2026-12": {
+       "cagr": 0.120225,
+       "vol": 0.104865,
+       "sharpe": 1.1355,
+       "max_drawdown": -0.151122,
+       "calmar": 0.7955,
+       "n_days": 951,
+       "win_rate_month": 0.6875,
+       "yearly_returns": {
+        "2023": 0.102021,
+        "2024": 0.211657,
+        "2025": 0.220762,
+        "2026": -0.041579
+       }
+      }
+     },
+     "avg_weights": {
+      "avg_cash": 0.0,
+      "avg_n": 8.87,
+      "avg_weights": {
+       "SHSE_511260": 0.2659,
+       "SHSE_518880": 0.2154,
+       "SHSE_513500": 0.0974,
+       "SHSE_512890": 0.0808,
+       "SHSE_513100": 0.0804
+      },
+      "avg_class": {
+       "bond": 0.2659,
+       "gold_commodity": 0.2154,
+       "overseas": 0.2509,
+       "domestic_equity": 0.2678
+      },
+      "avg_active_class": {
+       "bond": 0.88,
+       "gold_commodity": 0.75,
+       "overseas": 2.52,
+       "domestic_equity": 4.72
+      }
+     },
+     "capacity": {
+      "cap_5pct_median_yi": 0.56,
+      "cap_5pct_p10_yi": 0.01,
+      "cap_1pct_median_yi": 0.11
+     }
+    }
+   },
+   "bootstrap": {
+    "TREND_RP-EW": {
+     "diff": 0.7638,
+     "lo": 0.2844,
+     "hi": 1.295
+    },
+    "TREND_RP-BH300": {
+     "diff": 1.0603,
+     "lo": 0.5029,
+     "hi": 1.7322
+    },
+    "TREND_RP-TREND": {
+     "diff": 0.5922,
+     "lo": 0.1566,
+     "hi": 0.9811
+    },
+    "TREND_RP-MOM3": {
+     "diff": 0.8514,
+     "lo": 0.1393,
+     "hi": 1.3401
+    },
+    "VOLRP-EW": {
+     "diff": 0.4308,
+     "lo": 0.2493,
+     "hi": 0.615
+    },
+    "TREND_RP_CLASSEQ-EW": {
+     "diff": 0.4949,
+     "lo": -0.0369,
+     "hi": 1.1134
+    },
+    "TREND_RP_CLASSEQ-TREND_RP": {
+     "diff": -0.2689,
+     "lo": -0.6972,
+     "hi": 0.1804
+    }
+   },
+   "cost_sensitivity": {
+    "TREND_RP": {
+     "0.0": {
+      "cagr": 0.097776,
+      "sharpe": 1.148,
+      "max_drawdown": -0.090457
+     },
+     "0.0005": {
+      "cagr": 0.095739,
+      "sharpe": 1.1268,
+      "max_drawdown": -0.090575
+     },
+     "0.001": {
+      "cagr": 0.093705,
+      "sharpe": 1.1054,
+      "max_drawdown": -0.090693
+     },
+     "0.002": {
+      "cagr": 0.089647,
+      "sharpe": 1.0624,
+      "max_drawdown": -0.090928
+     }
+    },
+    "TREND_RP_CLASSEQ": {
+     "0.0": {
+      "cagr": 0.100133,
+      "sharpe": 0.9615,
+      "max_drawdown": -0.154525
+     },
+     "0.0005": {
+      "cagr": 0.097883,
+      "sharpe": 0.9424,
+      "max_drawdown": -0.157607
+     },
+     "0.001": {
+      "cagr": 0.095638,
+      "sharpe": 0.9233,
+      "max_drawdown": -0.160678
+     },
+     "0.002": {
+      "cagr": 0.091158,
+      "sharpe": 0.8849,
+      "max_drawdown": -0.166791
+     }
+    },
+    "TREND": {
+     "0.0": {
+      "cagr": 0.094798,
+      "sharpe": 0.6853,
+      "max_drawdown": -0.210293
+     },
+     "0.0005": {
+      "cagr": 0.092198,
+      "sharpe": 0.6695,
+      "max_drawdown": -0.216188
+     },
+     "0.001": {
+      "cagr": 0.089603,
+      "sharpe": 0.6536,
+      "max_drawdown": -0.222152
+     },
+     "0.002": {
+      "cagr": 0.084429,
+      "sharpe": 0.6218,
+      "max_drawdown": -0.233951
+     }
+    },
+    "EW": {
+     "0.0": {
+      "cagr": 0.072758,
+      "sharpe": 0.5092,
+      "max_drawdown": -0.287829
+     },
+     "0.0005": {
+      "cagr": 0.072633,
+      "sharpe": 0.5085,
+      "max_drawdown": -0.287874
+     },
+     "0.001": {
+      "cagr": 0.072508,
+      "sharpe": 0.5078,
+      "max_drawdown": -0.287918
+     },
+     "0.002": {
+      "cagr": 0.072258,
+      "sharpe": 0.5064,
+      "max_drawdown": -0.288007
+     }
+    },
+    "VOLRP": {
+     "0.0": {
+      "cagr": 0.08972,
+      "sharpe": 0.9721,
+      "max_drawdown": -0.134523
+     },
+     "0.0005": {
+      "cagr": 0.088948,
+      "sharpe": 0.9647,
+      "max_drawdown": -0.134684
+     },
+     "0.001": {
+      "cagr": 0.088177,
+      "sharpe": 0.9572,
+      "max_drawdown": -0.134845
+     },
+     "0.002": {
+      "cagr": 0.086636,
+      "sharpe": 0.9423,
+      "max_drawdown": -0.135174
+     }
+    },
+    "MOM3": {
+     "0.0": {
+      "cagr": 0.075826,
+      "sharpe": 0.4273,
+      "max_drawdown": -0.471012
+     },
+     "0.0005": {
+      "cagr": 0.072266,
+      "sharpe": 0.4134,
+      "max_drawdown": -0.471548
+     },
+     "0.001": {
+      "cagr": 0.068716,
+      "sharpe": 0.3995,
+      "max_drawdown": -0.472084
+     },
+     "0.002": {
+      "cagr": 0.061646,
+      "sharpe": 0.3715,
+      "max_drawdown": -0.473154
+     }
+    }
+   }
+  }
+ }
+}
