@@ -123,4 +123,4 @@ export CB_STOCK_MAP=/path/to/research/v35/cb_stock_map.csv
 python lab/anchor_elasticity_v36.py
 ```
 
-全部脚本的合成/实测参数边界见各自输出 JSON 与 `research/v27`、`research/v28`、`research/v29`、`research/v30`、`research/v31`、`research/v32`、`research/v33`、`research/v34`、`research/v35`、`research/v36` 说明；均不构成投资建议，也不修改生产参数。
+全部脚本的合成/实测参数边界见各自输出 JSON 与 `research/v27`、`research/v28`、`research/v29`、`research/v30`、`research/v31`、`research/v32`、`research/v33`、`research/v34`、`research/v35`、`research/v36`、`research/v37` 说明；均不构成投资建议，也不修改生产参数。

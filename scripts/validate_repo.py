@@ -31,6 +31,7 @@ REQUIRED = [
     'theory/流动性角色与锚定价差理论_v2.4_20261221.md',
     'theory/流动性角色与锚定价差理论_v2.5_20261222.md',
     'theory/流动性角色与锚定价差理论_v2.6_20261223.md',
+    'theory/流动性角色与锚定价差理论_v2.9_20261224.md',
     'theory/投资思想综合与市场认识论_v2.7_20261223.md',
     'theory/投资思想综合与市场认识论_v2.8_20261223.md',
     'theory/理论精要_v1.0_20261220.md',
@@ -50,9 +51,11 @@ REQUIRED = [
     'theory/理论精要_v2.6_20261223.md',
     'theory/理论精要_v2.7_20261223.md',
     'theory/理论精要_v2.8_20261223.md',
+    'theory/理论精要_v2.9_20261224.md',
     'reading/书目索引_v1.0_20261223.md',
     'docs/公开审阅与复现指南.md',
     'docs/全面检查核验记录_v1.2.2.md',
+    'docs/研究方法与经验总结_v1.0_20261224.md',
     'research/v22/anchor_theory_tests.json',
     'research/v23/execution_boundary_tests.json',
     'research/v23/execution_aware_gap_tests.json',
@@ -846,6 +849,71 @@ def check_v36(errors):
                 errors.append('%s missing v36 key figure %s' % (rel, token))
 
 
+def check_v29(errors):
+    """校验 v2.9 组合执行边界、容量判据、经验总结与目录索引一致。"""
+    v29_path = os.path.join(ROOT, 'theory', '流动性角色与锚定价差理论_v2.9_20261224.md')
+    if not os.path.isfile(v29_path):
+        errors.append('missing v2.9 theory document')
+        return
+    doc = io.open(v29_path, encoding='utf-8').read()
+    for token in ('v2.9.0', '命题 26（组合层执行楔子聚合，C 级）',
+                  '命题 27（静态容量盈亏平衡，C 级）', 'R_{\\mathrm{net}}^{P}',
+                  'q^\\ast', 'H33，容量衰减', 'H34，组合层楔子解释力',
+                  '不新增实证样本', '不授权修改生产参数'):
+        if token not in doc:
+            errors.append('v2.9 theory document missing token: %s' % token)
+    brief_path = os.path.join(ROOT, 'theory', '理论精要_v2.9_20261224.md')
+    if not os.path.isfile(brief_path):
+        errors.append('missing v2.9 brief')
+    else:
+        brief = io.open(brief_path, encoding='utf-8').read()
+        for token in ('命题 26', '命题 27', '证据门槛', '容量门槛', '退出条件', 'H33', 'H34'):
+            if token not in brief:
+                errors.append('v2.9 brief missing token: %s' % token)
+    exp_path = os.path.join(ROOT, 'docs', '研究方法与经验总结_v1.0_20261224.md')
+    if not os.path.isfile(exp_path):
+        errors.append('missing research experience summary')
+    else:
+        exp = io.open(exp_path, encoding='utf-8').read()
+        for token in ('大样本不等于独立样本', '代理变量决定结论的边界',
+                      '负结果比成功故事更能约束理论', '预注册与版本管理', '一页检查清单'):
+            if token not in exp:
+                errors.append('research experience summary missing token: %s' % token)
+    readme = io.open(os.path.join(ROOT, 'README.md'), encoding='utf-8').read()
+    for token in ('v2.9.0', '理论精要_v2.9_20261224.md',
+                  '流动性角色与锚定价差理论_v2.9_20261224.md',
+                  '研究方法与经验总结_v1.0_20261224.md', 'v2.8.4', 'v37'):
+        if token not in readme:
+            errors.append('README missing v2.9 token: %s' % token)
+    theory_index = io.open(os.path.join(ROOT, 'theory', 'README.md'), encoding='utf-8').read()
+    for token in ('v2.9.0', '理论精要_v2.9_20261224.md',
+                  '流动性角色与锚定价差理论_v2.9_20261224.md',
+                  '研究方法与经验总结_v1.0_20261224.md', 'v2.8.4', 'research/v37'):
+        if token not in theory_index:
+            errors.append('theory/README.md missing v2.9 token: %s' % token)
+    # 阅读顺序必须从 1 连续编号，防止再次出现 5、6 重复。
+    lines = theory_index.splitlines()
+    try:
+        start = lines.index('## 阅读顺序')
+        end = lines.index('## 版本关系')
+    except ValueError:
+        errors.append('theory/README.md missing reading-order section')
+    else:
+        nums = []
+        for line in lines[start + 1:end]:
+            m = re.match(r'^(\d+)\.\s', line)
+            if m:
+                nums.append(int(m.group(1)))
+        if nums != list(range(1, len(nums) + 1)):
+            errors.append('theory/README.md reading-order numbering is not contiguous: %r' % nums[:12])
+    research_index = io.open(os.path.join(ROOT, 'research', 'README.md'), encoding='utf-8').read()
+    for token in ('预注册后的独立样本外确认', '本仓库当前没有 A 级确认性结论'):
+        if token not in research_index:
+            errors.append('research/README.md missing unified evidence token: %s' % token)
+    if 'A（可复算历史样本）' in research_index:
+        errors.append('research/README.md still labels reproducible historical samples as A-level')
+
+
 def check_v16_shadow(errors):
     """v1.6 影子检验：冻结预注册文件不得改动；修正案 01 与采集记录约定存在。"""
     prereg = os.path.join(ROOT, 'research', 'v30', 'PREREGISTRATION_v1_6.md')
@@ -894,6 +962,7 @@ def main():
     check_v26(errors)
     check_v27(errors)
     check_v28(errors)
+    check_v29(errors)
     check_v36(errors)
     check_v16_shadow(errors)
     files = sorted(walk_files())
