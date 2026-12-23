@@ -30,6 +30,7 @@ REQUIRED = [
     'theory/流动性角色与锚定价差理论_v2.3_20261220.md',
     'theory/流动性角色与锚定价差理论_v2.4_20261221.md',
     'theory/流动性角色与锚定价差理论_v2.5_20261222.md',
+    'theory/流动性角色与锚定价差理论_v2.6_20261223.md',
     'theory/理论精要_v1.0_20261220.md',
     'theory/理论精要_v1.1_20261220.md',
     'theory/理论精要_v1.2_20261220.md',
@@ -44,6 +45,7 @@ REQUIRED = [
     'theory/理论精要_v2.3_20261220.md',
     'theory/理论精要_v2.4_20261221.md',
     'theory/理论精要_v2.5_20261222.md',
+    'theory/理论精要_v2.6_20261223.md',
     'docs/公开审阅与复现指南.md',
     'docs/全面检查核验记录_v1.2.2.md',
     'research/v22/anchor_theory_tests.json',
@@ -569,6 +571,32 @@ def check_v35(errors):
             errors.append('v35 cb_stock_map.csv unique cb codes mismatch')
 
 
+def check_v26(errors):
+    """校验 v2.6 统一表述：版本、关键定义、符号校正与 README 入口一致。"""
+    if not os.path.isfile(os.path.join(ROOT, 'theory', '流动性角色与锚定价差理论_v2.6_20261223.md')):
+        errors.append('missing v2.6 theory document')
+        return
+    doc = io.open(os.path.join(ROOT, 'theory', '流动性角色与锚定价差理论_v2.6_20261223.md'), encoding='utf-8').read()
+    for token in ('v2.6.0', '1+d=(1+h)(1+u)', 'R_\\tau=R_c+B_\\tau',
+                  'a=-g_C', 's=g_S', 'h=a/(1-a)', 'D-D^\\ast=(1-\\lambda)s',
+                  '低开不是折价', '收盘回测不是可执行收益'):
+        if token not in doc:
+            errors.append('v2.6 theory document missing token: %s' % token)
+    brief = io.open(os.path.join(ROOT, 'theory', '理论精要_v2.6_20261223.md'), encoding='utf-8').read()
+    for token in ('1+d=(1+h)(1+u)', 'R_\\tau=R_c+B_\\tau', 'H31b', '不修改生产参数'):
+        if token not in brief:
+            errors.append('v2.6 brief missing token: %s' % token)
+    readme = io.open(os.path.join(ROOT, 'README.md'), encoding='utf-8').read()
+    for token in ('v2.6.0', '理论精要_v2.6_20261223.md', '流动性角色与锚定价差理论_v2.6_20261223.md',
+                  '低开不是折价', '收盘回测不是可执行收益'):
+        if token not in readme:
+            errors.append('README missing v2.6 token: %s' % token)
+    theory_index = io.open(os.path.join(ROOT, 'theory', 'README.md'), encoding='utf-8').read()
+    for token in ('v2.6.0', '理论精要_v2.6_20261223.md', '流动性角色与锚定价差理论_v2.6_20261223.md'):
+        if token not in theory_index:
+            errors.append('theory/README.md missing v2.6 token: %s' % token)
+
+
 def check_v36(errors):
     """校验 v36 锚定弹性异质性 JSON 的关键统计量与 v2.5 文档引用一致。"""
     path = os.path.join(ROOT, 'research', 'v36', 'anchor_elasticity_v36.json')
@@ -725,6 +753,7 @@ def main():
     check_v33(errors)
     check_v34(errors)
     check_v35(errors)
+    check_v26(errors)
     check_v36(errors)
     check_v16_shadow(errors)
     files = sorted(walk_files())
