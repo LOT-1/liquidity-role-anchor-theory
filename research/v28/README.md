@@ -5,7 +5,7 @@
 ## 文件
 
 - `threshold_curves.json`：由 `lab/threshold_curves.py` 生成，包含：
-  - `full`：99 日 top5（476 笔、97 个交易日）11 个折价档的 $p$、$w_F$、$m$、$s$、$s^*$、差距 $g=w_F-\mu/p$ 与 $U(q)-\mu$；
+  - `full`：99 日 top5（476 笔、97 个交易日）11 个折价档的 $p$、 $w_F$、 $m$、 $s$、 $s^*$、差距 $g=w_F-\mu/p$ 与 $U(q)-\mu$；
   - `halves`：按 2026-09-22 切分的前后半结果与命题 16 三项分解；
   - `gap_quartiles_h`、`top_n`、`cost_sensitivity`：跳空四分位、top3/5/10 与 5/10/15bp 的描述性切分；
   - `bootstrap`：97 个交易日整群重采样 2000 次的 95% 区间与 $q=0$ 最优比例；
