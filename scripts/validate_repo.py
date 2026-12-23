@@ -31,6 +31,7 @@ REQUIRED = [
     'theory/流动性角色与锚定价差理论_v2.4_20261221.md',
     'theory/流动性角色与锚定价差理论_v2.5_20261222.md',
     'theory/流动性角色与锚定价差理论_v2.6_20261223.md',
+    'theory/投资思想综合与市场认识论_v2.7_20261223.md',
     'theory/理论精要_v1.0_20261220.md',
     'theory/理论精要_v1.1_20261220.md',
     'theory/理论精要_v1.2_20261220.md',
@@ -46,6 +47,8 @@ REQUIRED = [
     'theory/理论精要_v2.4_20261221.md',
     'theory/理论精要_v2.5_20261222.md',
     'theory/理论精要_v2.6_20261223.md',
+    'theory/理论精要_v2.7_20261223.md',
+    'reading/书目索引_v1.0_20261223.md',
     'docs/公开审阅与复现指南.md',
     'docs/全面检查核验记录_v1.2.2.md',
     'research/v22/anchor_theory_tests.json',
@@ -571,6 +574,38 @@ def check_v35(errors):
             errors.append('v35 cb_stock_map.csv unique cb codes mismatch')
 
 
+def check_v27(errors):
+    """校验 v2.7 投资思想综合：版本、核心主题、书目索引与 README 入口一致。"""
+    path = os.path.join(ROOT, 'theory', '投资思想综合与市场认识论_v2.7_20261223.md')
+    if not os.path.isfile(path):
+        errors.append('missing v2.7 synthesis document')
+        return
+    doc = io.open(path, encoding='utf-8').read()
+    for token in ('v2.7.0', '71 个 PDF', '64 部著作', '安全边际', '游资',
+                  'H31b', '不新增命题'):
+        if token not in doc:
+            errors.append('v2.7 synthesis missing token: %s' % token)
+    brief = io.open(os.path.join(ROOT, 'theory', '理论精要_v2.7_20261223.md'), encoding='utf-8').read()
+    for token in ('七条主线', '研究检查表', '不新增命题'):
+        if token not in brief:
+            errors.append('v2.7 brief missing token: %s' % token)
+    index = io.open(os.path.join(ROOT, 'reading', '书目索引_v1.0_20261223.md'), encoding='utf-8').read()
+    for token in ('71 个 PDF', '64 部著作', '重复文件对照'):
+        if token not in index:
+            errors.append('reading index missing token: %s' % token)
+    readme = io.open(os.path.join(ROOT, 'README.md'), encoding='utf-8').read()
+    for token in ('v2.7.0', '理论精要_v2.7_20261223.md',
+                  '投资思想综合与市场认识论_v2.7_20261223.md',
+                  '书目索引_v1.0_20261223.md'):
+        if token not in readme:
+            errors.append('README missing v2.7 token: %s' % token)
+    theory_index = io.open(os.path.join(ROOT, 'theory', 'README.md'), encoding='utf-8').read()
+    for token in ('v2.7.0', '理论精要_v2.7_20261223.md',
+                  '投资思想综合与市场认识论_v2.7_20261223.md'):
+        if token not in theory_index:
+            errors.append('theory/README.md missing v2.7 token: %s' % token)
+
+
 def check_v26(errors):
     """校验 v2.6 统一表述：版本、关键定义、符号校正与 README 入口一致。"""
     if not os.path.isfile(os.path.join(ROOT, 'theory', '流动性角色与锚定价差理论_v2.6_20261223.md')):
@@ -754,6 +789,7 @@ def main():
     check_v34(errors)
     check_v35(errors)
     check_v26(errors)
+    check_v27(errors)
     check_v36(errors)
     check_v16_shadow(errors)
     files = sorted(walk_files())
