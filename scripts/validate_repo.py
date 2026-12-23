@@ -35,6 +35,7 @@ REQUIRED = [
     'theory/流动性角色与锚定价差理论_v3.0_20261224.md',
     'theory/注意力溢价与T+1执行边界_v3.1_20261224.md',
     'theory/可见的价格与可取的收益_v3.1.1_20261224.md',
+    'theory/情绪的地形_状态依赖与执行边界_v3.2_20261224.md',
     'theory/投资思想综合与市场认识论_v2.7_20261223.md',
     'theory/投资思想综合与市场认识论_v2.8_20261223.md',
     'theory/理论精要_v1.0_20261220.md',
@@ -58,6 +59,7 @@ REQUIRED = [
     'theory/理论精要_v3.0_20261224.md',
     'theory/理论精要_v3.1_20261224.md',
     'theory/理论精要_v3.1.1_20261224.md',
+    'theory/理论精要_v3.2_20261224.md',
     'reading/书目索引_v1.0_20261223.md',
     'docs/公开审阅与复现指南.md',
     'docs/全面检查核验记录_v1.2.2.md',
@@ -107,6 +109,8 @@ REQUIRED = [
     'research/v38/etf_universe_v38.json',
     'research/v39/README.md',
     'research/v39/limit_up_execution_v39.json',
+    'research/v40/README.md',
+    'research/v40/limit_up_state_v40.json',
     'lab/README.md',
     'lab/frontier_lab.py',
     'lab/threshold_curves.py',
@@ -123,6 +127,7 @@ REQUIRED = [
     'lab/etf_factor_v37.py',
     'lab/etf_universe_v38.py',
     'lab/limit_up_execution_v39.py',
+    'lab/limit_up_state_v40.py',
     'desk/theory_v1_tests.py', 'desk/theory_v1_1_tests.py', 'desk/theory_v1_2_tests.py',
     'desk/theory_v1_2_robustness.py',
     'paper/README.md', 'paper/main.tex', 'paper/build_tables.py',
@@ -1093,6 +1098,106 @@ def check_v311(errors):
             errors.append('v39 README missing corrected citation: %s' % token)
 
 
+def check_v32(errors):
+    """校验 v3.2 状态依赖论文、精要、v40 结果与目录入口。"""
+    doc_path = os.path.join(ROOT, 'theory', '情绪的地形_状态依赖与执行边界_v3.2_20261224.md')
+    if not os.path.isfile(doc_path):
+        errors.append('missing v3.2 theory document')
+        return
+    doc = io.open(doc_path, encoding='utf-8').read()
+    for token in ('v3.2.0', '命题 32（缺口链恒等式，C 级）',
+                  '命题 33（事件等权—日度等权楔子，C 级）',
+                  '1+R^{oo}_{t+1}=(1+R^{cc}_{t+1})',
+                  '\\bar r_E-\\bar r_D=\\frac{\\operatorname{Cov}_D(n_d,\\bar r_d)}{\\bar n}',
+                  '注意力租金', '三只时钟', '4.4\\times10^{-16}',
+                  '+1.27%', '+0.32%', '69 个交易日',
+                  '滚动阈值', '4,936', '+0.87%', '-0.09%',
+                  'H41', 'H42', 'H43'):
+        if token not in doc:
+            errors.append('v3.2 theory document missing token: %s' % token)
+    for pat in (r'不是[^。；\n]{0,24}而是', r'并非[^。；\n]{0,24}而是', r'——'):
+        if re.search(pat, doc):
+            errors.append('v3.2 theory document has template pattern: %s' % pat)
+    brief_path = os.path.join(ROOT, 'theory', '理论精要_v3.2_20261224.md')
+    if not os.path.isfile(brief_path):
+        errors.append('missing v3.2 brief')
+    else:
+        brief = io.open(brief_path, encoding='utf-8').read()
+        for token in ('v3.2.0', '命题 32', '命题 33', '+1.27%', '+0.32%',
+                      '4,936', '+0.87%', '-0.09%', 'H41', 'H42', 'H43'):
+            if token not in brief:
+                errors.append('v3.2 brief missing token: %s' % token)
+    r40_path = os.path.join(ROOT, 'research', 'v40', 'README.md')
+    if not os.path.isfile(r40_path):
+        errors.append('missing v40 README')
+    else:
+        r40 = io.open(r40_path, encoding='utf-8').read()
+        for token in ('v40', '55,578', '45,130', '69 个交易日', '+1.27%',
+                      '+0.32%', 'H41', 'H42', '缺口链'):
+            if token not in r40:
+                errors.append('v40 README missing token: %s' % token)
+    j_path = os.path.join(ROOT, 'research', 'v40', 'limit_up_state_v40.json')
+    if not os.path.isfile(j_path):
+        errors.append('missing v40 JSON')
+    else:
+        try:
+            obj = json.loads(io.open(j_path, encoding='utf-8').read())
+            if obj.get('version') != 'v40.0':
+                errors.append('v40 JSON version mismatch')
+            if obj.get('evidence_grade') != 'B':
+                errors.append('v40 JSON evidence_grade mismatch')
+            sample = obj.get('sample', {})
+            checks = [('n_days', 1200), ('n_stocks', 5222), ('n_fill', 55578),
+                      ('n_first_board_fill', 45130)]
+            for key, want in checks:
+                if sample.get(key) != want:
+                    errors.append('v40 sample %s=%r expected %r' % (key, sample.get(key), want))
+            cand = obj.get('candidate_exception', {})
+            if cand.get('n') != 3326 or cand.get('n_days') != 69:
+                errors.append('v40 candidate n/n_days mismatch')
+            for key, want, tol in (('event_mean', 0.012657, 2e-4),
+                                   ('day_mean', 0.003206, 2e-4),
+                                   ('t_day', 0.7542, 0.05),
+                                   ('event_minus_day', 0.009451, 2e-4),
+                                   ('gap_next', -0.002109, 2e-4)):
+                if abs(cand.get(key, 0) - want) > tol:
+                    errors.append('v40 candidate %s mismatch' % key)
+            roll = obj.get('rolling_candidate', {})
+            if roll.get('n') != 4936 or roll.get('n_days') != 212:
+                errors.append('v40 rolling n/n_days mismatch')
+            for key, want, tol in (('event_mean', 0.008692, 2e-4),
+                                   ('day_mean', -0.000947, 2e-4),
+                                   ('t_day', -0.3736, 0.05),
+                                   ('event_minus_day', 0.009639, 2e-4)):
+                if abs(roll.get(key, 0) - want) > tol:
+                    errors.append('v40 rolling %s mismatch' % key)
+            ident = obj.get('identity_check', {})
+            if ident.get('max_abs_error', 1.0) > 1e-12:
+                errors.append('v40 identity max_abs_error too large')
+            grid = obj.get('first_board_pre20_x_breadth', [])
+            if len(grid) != 25:
+                errors.append('v40 first_board grid length mismatch')
+            pos = sum(1 for r in grid if r.get('exec_oo', 0) > 0)
+            if pos != 3:
+                errors.append('v40 positive grid cells mismatch: %r' % pos)
+        except (KeyError, TypeError, IndexError, ValueError) as exc:
+            errors.append('v40 JSON missing field: %s' % exc)
+    readme = io.open(os.path.join(ROOT, 'README.md'), encoding='utf-8').read()
+    for token in ('v3.2.0', '情绪的地形_状态依赖与执行边界_v3.2_20261224.md',
+                  '理论精要_v3.2_20261224.md', 'research/v40/README.md'):
+        if token not in readme:
+            errors.append('README missing v3.2 token: %s' % token)
+    theory_index = io.open(os.path.join(ROOT, 'theory', 'README.md'), encoding='utf-8').read()
+    for token in ('v3.2.0', '情绪的地形_状态依赖与执行边界_v3.2_20261224.md',
+                  '理论精要_v3.2_20261224.md', 'research/v40/README.md'):
+        if token not in theory_index:
+            errors.append('theory/README.md missing v3.2 token: %s' % token)
+    research_index = io.open(os.path.join(ROOT, 'research', 'README.md'), encoding='utf-8').read()
+    for token in ('v40/', 'limit_up_state_v40', 'B（探索性'):
+        if token not in research_index:
+            errors.append('research/README.md missing v3.2 token: %s' % token)
+
+
 def check_v29(errors):
     """校验 v2.9 组合执行边界、容量判据、经验总结与目录索引一致。"""
     v29_path = os.path.join(ROOT, 'theory', '流动性角色与锚定价差理论_v2.9_20261224.md')
@@ -1210,6 +1315,7 @@ def main():
     check_v30(errors)
     check_v31(errors)
     check_v311(errors)
+    check_v32(errors)
     check_v36(errors)
     check_v16_shadow(errors)
     files = sorted(walk_files())

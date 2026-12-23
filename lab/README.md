@@ -36,6 +36,17 @@ python lab/etf_universe_v38.py --data-dir "$ETF_DATA_DIR" --out research/v38/etf
 python lab/limit_up_execution_v39.py --data data/panel.parquet --out research/v39/limit_up_execution_v39.json
 ```
 
+## `limit_up_state_v40.py`
+
+- 读取与 v39 同源的 A 股日线面板（需要 `open`、`close`、`high`、`low`、`volume`、`amount`、`turnover`、`pct`、`isST`），默认 `data/panel.parquet`。
+- 在信号日收盘构造事前状态：`pre20`（前 20 日涨幅）、`dist_high60`（距前 60 日最高价）、信号日换手率、成交额/前 20 日均值、全市场涨停家数；按连板高度与六个状态维度统计 T+1 可执行收益的事件均值、日度均值、$t$ 值与事件—日度楔子。
+- 复算缺口链恒等式 $1+R^{oo}=(1+R^{cc})(1+G_{t+2})/(1+G_{t+1})$ 的数值误差；对首板 5×5 网格与候选角落报告年份、板块、成本敏感性、10 日块 bootstrap 与信号数—收益相关系数；另用过去 120 个交易日的信息确定 `pre20` 与 `n_lu` 阈值，给出滚动阈值诊断。
+- 写出 `research/v40/limit_up_state_v40.json`；依赖 Python 3.9+、NumPy、pandas、pyarrow。公开仓库不含原始行情；全部为 B 级探索性结果，不修改生产参数。
+
+```bash
+python lab/limit_up_state_v40.py --data data/panel.parquet --out research/v40/limit_up_state_v40.json
+```
+
 ## `frontier_lab.py`
 
 - 读取 `research/v26/execution_frontier.json`，按命题 14 重写 v1.2 执行前沿的阈值与差距，核对符号一致性。

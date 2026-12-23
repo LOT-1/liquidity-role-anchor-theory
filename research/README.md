@@ -22,6 +22,7 @@
 | `v37/` | v2.8 | 阅读经验到 ETF 实验：16 只 ETF、行情 2019-07 至 2026-12、收益 1,782 日、10 种配置/趋势/动量/风险预算规则、子区间、0–20bp 成本与次日开盘执行敏感性 | B（探索性；接口前复权未独立审计；当前存续 ETF 幸存者偏差；基准收盘调仓偏乐观） |
 | `v38/` | v3.0 | 宽基 ETF 稳健性与权重映射：178 只 ETF（143 只存活、35 只退市或停止交易）、2019-08 至 2026-12、1,782 日、动态流动性、次日开盘执行、5bp 成本、类别资本与活跃只数分解、退市样本与门槛敏感性、bootstrap 与静态容量 | B（探索性；非预注册；接口前复权未独立审计；容量为 5% 日均成交额代理） |
 | `v39/` | v3.1 / v3.1.1 | 涨停接力执行边界（v3.1.0 与 v3.1.1 共用；v3.1.1 只重述与订正文献，数字与 JSON 不变）：2022-01 至 2026-12、5,222 只股票、1,200 个交易日、67,375 次收盘封板、63,175 个完整信号；纸面收益、隔夜缺口、开盘后收益、T+1 开盘到开盘、连板高度、缺口分桶、年份与成本敏感性、bootstrap | B（探索性；非预注册；日线面板无法识别封单与盘中开板；开盘价成交为乐观假设；未独立审计分红与退市覆盖） |
+| `v40/` | v3.2 | 涨停接力状态条件：同一面板 55,578 个可买信号，连板、pre20、距 60 日高点、换手率、成交额/20 日均值、全市场涨停家数六个事前状态维度；首板 5×5 网格、候选角落（事件 +1.27%、日度 +0.32%，69 日）、过去 120 日滚动阈值诊断（事件 +0.87%、日度 -0.09%，212 日）、缺口链恒等式与事件—日度计数楔子 | B（探索性；非预注册；固定阈值取自全样本分位；25 个格子未做多重检验校正；日线无法识别封单与盘中开板；开盘价成交为乐观假设；结论限于 2022–2026 年单一市场制度期） |
 
 ## 证据等级
 
@@ -55,6 +56,7 @@ python lab/anchor_elasticity_v36.py
 ETF_DATA_DIR=/path/to/etf_csv_dir python lab/etf_factor_v37.py --data-dir "$ETF_DATA_DIR" --out research/v37/etf_factor_v37.json
 ETF_DATA_DIR=/path/to/etf_csv_dir python lab/etf_universe_v38.py --data-dir "$ETF_DATA_DIR" --out research/v38/etf_universe_v38.json
 python lab/limit_up_execution_v39.py --data data/panel.parquet --out research/v39/limit_up_execution_v39.json
+python lab/limit_up_state_v40.py --data data/panel.parquet --out research/v40/limit_up_state_v40.json
 ```
 
 `v24/live_auction_fills_sanitized.jsonl` 只保留 `t`、`symbol`、`fill_px`、`fill_vol` 四个字段，供缺少本机日志时回退。v22/v23 的脚本与 JSON 保留了原策略库口径；其中依赖本机路径的脚本已改为环境变量。若缺少原始数据，脚本会报错而不是伪造输出。
