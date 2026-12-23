@@ -34,6 +34,7 @@ REQUIRED = [
     'theory/流动性角色与锚定价差理论_v2.9_20261224.md',
     'theory/流动性角色与锚定价差理论_v3.0_20261224.md',
     'theory/注意力溢价与T+1执行边界_v3.1_20261224.md',
+    'theory/可见的价格与可取的收益_v3.1.1_20261224.md',
     'theory/投资思想综合与市场认识论_v2.7_20261223.md',
     'theory/投资思想综合与市场认识论_v2.8_20261223.md',
     'theory/理论精要_v1.0_20261220.md',
@@ -56,6 +57,7 @@ REQUIRED = [
     'theory/理论精要_v2.9_20261224.md',
     'theory/理论精要_v3.0_20261224.md',
     'theory/理论精要_v3.1_20261224.md',
+    'theory/理论精要_v3.1.1_20261224.md',
     'reading/书目索引_v1.0_20261223.md',
     'docs/公开审阅与复现指南.md',
     'docs/全面检查核验记录_v1.2.2.md',
@@ -1040,6 +1042,57 @@ def check_v31(errors):
             errors.append('research/README.md missing v3.1 token: %s' % token)
 
 
+def check_v311(errors):
+    """校验 v3.1.1 论述修订、制度不对称、文献订正与目录入口。"""
+    doc_path = os.path.join(ROOT, 'theory', '可见的价格与可取的收益_v3.1.1_20261224.md')
+    if not os.path.isfile(doc_path):
+        errors.append('missing v3.1.1 theory document')
+        return
+    doc = io.open(doc_path, encoding='utf-8').read()
+    for token in ('v3.1.1', '命题 31（收盘信号的可执行收益分解，C 级）',
+                  '1+R^{cc}_{t+1}=(1+G_{t+1})(1+R^{oc}_{t+1})',
+                  '注意力租金', '时间税', '两只时钟', '五个反驳', '大样本',
+                  'R^{co}_{t+1}', 'Jiang, H., and X. Li. 2026',
+                  '顾明、曾力、陈海强、倪博', '刘莉亚、金正轩、陈瑞华',
+                  '2.01%', '2.38%', '-0.32%', '-0.49%', '-0.69%',
+                  'H38', 'H39', 'H40'):
+        if token not in doc:
+            errors.append('v3.1.1 theory document missing token: %s' % token)
+    for pat in (r'不是[^。；\n]{0,24}而是', r'并非[^。；\n]{0,24}而是', r'——'):
+        if re.search(pat, doc):
+            errors.append('v3.1.1 theory document has template pattern: %s' % pat)
+    brief_path = os.path.join(ROOT, 'theory', '理论精要_v3.1.1_20261224.md')
+    if not os.path.isfile(brief_path):
+        errors.append('missing v3.1.1 brief')
+    else:
+        brief = io.open(brief_path, encoding='utf-8').read()
+        for token in ('v3.1.1', '命题 31', '两只时钟', '2.01%', '-0.49%', '-0.69%', 'H39', 'H40'):
+            if token not in brief:
+                errors.append('v3.1.1 brief missing token: %s' % token)
+    readme = io.open(os.path.join(ROOT, 'README.md'), encoding='utf-8').read()
+    for token in ('v3.1.1', '可见的价格与可取的收益_v3.1.1_20261224.md',
+                  '理论精要_v3.1.1_20261224.md', 'v3.1.0'):
+        if token not in readme:
+            errors.append('README missing v3.1.1 token: %s' % token)
+    theory_index = io.open(os.path.join(ROOT, 'theory', 'README.md'), encoding='utf-8').read()
+    for token in ('v3.1.1', '可见的价格与可取的收益_v3.1.1_20261224.md',
+                  '理论精要_v3.1.1_20261224.md', 'research/v39'):
+        if token not in theory_index:
+            errors.append('theory/README.md missing v3.1.1 token: %s' % token)
+    old_doc = io.open(os.path.join(ROOT, 'theory', '注意力溢价与T+1执行边界_v3.1_20261224.md'), encoding='utf-8').read()
+    r39 = io.open(os.path.join(ROOT, 'research', 'v39', 'README.md'), encoding='utf-8').read()
+    for name, text in (('v3.1.0 document', old_doc), ('v39 README', r39)):
+        for bad in ('北大光华', 'Li, D., and G. Hu'):
+            if bad in text:
+                errors.append('%s has uncorrected citation: %s' % (name, bad))
+    for token in ('北京大学经济学院', '顾明、曾力、陈海强、倪博', '刘莉亚、金正轩、陈瑞华'):
+        if token not in old_doc:
+            errors.append('v3.1.0 document missing corrected citation: %s' % token)
+    for token in ('Jiang 和 Li（2026，北京大学经济学院）', '顾明、曾力、陈海强、倪博', '刘莉亚、金正轩、陈瑞华'):
+        if token not in r39:
+            errors.append('v39 README missing corrected citation: %s' % token)
+
+
 def check_v29(errors):
     """校验 v2.9 组合执行边界、容量判据、经验总结与目录索引一致。"""
     v29_path = os.path.join(ROOT, 'theory', '流动性角色与锚定价差理论_v2.9_20261224.md')
@@ -1156,6 +1209,7 @@ def main():
     check_v29(errors)
     check_v30(errors)
     check_v31(errors)
+    check_v311(errors)
     check_v36(errors)
     check_v16_shadow(errors)
     files = sorted(walk_files())
