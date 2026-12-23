@@ -618,7 +618,7 @@ def check_v28(errors):
         errors.append('missing v2.8 synthesis document')
         return
     doc = io.open(doc_path, encoding='utf-8').read()
-    for token in ('v2.8.0', '16 只 ETF', '1,805', '1,782', 'TREND_RP', '51.2%',
+    for token in ('v2.8.1', '16 只 ETF', '1,805', '1,782', 'TREND_RP', '51.2%',
                   '次日开盘', '不新增命题'):
         if token not in doc:
             errors.append('v2.8 synthesis missing token: %s' % token)
@@ -670,12 +670,12 @@ def check_v28(errors):
         except Exception as exc:
             errors.append('v37 JSON check failed: %s' % exc)
     readme = io.open(os.path.join(ROOT, 'README.md'), encoding='utf-8').read()
-    for token in ('v2.8.0', '理论精要_v2.8_20261223.md',
+    for token in ('v2.8.1', '理论精要_v2.8_20261223.md',
                   '投资思想综合与市场认识论_v2.8_20261223.md', 'v37'):
         if token not in readme:
             errors.append('README missing v2.8 token: %s' % token)
     theory_index = io.open(os.path.join(ROOT, 'theory', 'README.md'), encoding='utf-8').read()
-    for token in ('v2.8.0', '理论精要_v2.8_20261223.md',
+    for token in ('v2.8.1', '理论精要_v2.8_20261223.md',
                   '投资思想综合与市场认识论_v2.8_20261223.md', 'research/v37'):
         if token not in theory_index:
             errors.append('theory/README.md missing v2.8 token: %s' % token)
