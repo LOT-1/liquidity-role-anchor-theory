@@ -32,6 +32,7 @@ REQUIRED = [
     'theory/流动性角色与锚定价差理论_v2.5_20261222.md',
     'theory/流动性角色与锚定价差理论_v2.6_20261223.md',
     'theory/投资思想综合与市场认识论_v2.7_20261223.md',
+    'theory/投资思想综合与市场认识论_v2.8_20261223.md',
     'theory/理论精要_v1.0_20261220.md',
     'theory/理论精要_v1.1_20261220.md',
     'theory/理论精要_v1.2_20261220.md',
@@ -48,6 +49,7 @@ REQUIRED = [
     'theory/理论精要_v2.5_20261222.md',
     'theory/理论精要_v2.6_20261223.md',
     'theory/理论精要_v2.7_20261223.md',
+    'theory/理论精要_v2.8_20261223.md',
     'reading/书目索引_v1.0_20261223.md',
     'docs/公开审阅与复现指南.md',
     'docs/全面检查核验记录_v1.2.2.md',
@@ -90,6 +92,8 @@ REQUIRED = [
     'research/v35/cb_stock_map.csv',
     'research/v36/README.md',
     'research/v36/anchor_elasticity_v36.json',
+    'research/v37/README.md',
+    'research/v37/etf_factor_v37.json',
     'lab/README.md',
     'lab/frontier_lab.py',
     'lab/threshold_curves.py',
@@ -103,6 +107,7 @@ REQUIRED = [
     'lab/fundamental_split_v34.py',
     'lab/disagreement_anchor_v35.py',
     'lab/anchor_elasticity_v36.py',
+    'lab/etf_factor_v37.py',
     'desk/theory_v1_tests.py', 'desk/theory_v1_1_tests.py', 'desk/theory_v1_2_tests.py',
     'desk/theory_v1_2_robustness.py',
     'paper/README.md', 'paper/main.tex', 'paper/build_tables.py',
@@ -594,7 +599,7 @@ def check_v27(errors):
         if token not in index:
             errors.append('reading index missing token: %s' % token)
     readme = io.open(os.path.join(ROOT, 'README.md'), encoding='utf-8').read()
-    for token in ('v2.7.0', '理论精要_v2.7_20261223.md',
+    for token in ('v2.7', '理论精要_v2.7_20261223.md',
                   '投资思想综合与市场认识论_v2.7_20261223.md',
                   '书目索引_v1.0_20261223.md'):
         if token not in readme:
@@ -604,6 +609,79 @@ def check_v27(errors):
                   '投资思想综合与市场认识论_v2.7_20261223.md'):
         if token not in theory_index:
             errors.append('theory/README.md missing v2.7 token: %s' % token)
+
+
+def check_v28(errors):
+    """校验 v2.8 阅读综合附录与 v37 ETF 实验：文档、关键词、JSON 数值与入口一致。"""
+    doc_path = os.path.join(ROOT, 'theory', '投资思想综合与市场认识论_v2.8_20261223.md')
+    if not os.path.isfile(doc_path):
+        errors.append('missing v2.8 synthesis document')
+        return
+    doc = io.open(doc_path, encoding='utf-8').read()
+    for token in ('v2.8.0', '16 只 ETF', '1,805', '1,782', 'TREND_RP', '51.2%',
+                  '次日开盘', '不新增命题'):
+        if token not in doc:
+            errors.append('v2.8 synthesis missing token: %s' % token)
+    brief_path = os.path.join(ROOT, 'theory', '理论精要_v2.8_20261223.md')
+    if os.path.isfile(brief_path):
+        brief = io.open(brief_path, encoding='utf-8').read()
+        for token in ('v37 初步检验', '16 只 ETF', '51.2%', '次日开盘', '不构成投资建议'):
+            if token not in brief:
+                errors.append('v2.8 brief missing token: %s' % token)
+    else:
+        errors.append('missing v2.8 brief')
+    r37_path = os.path.join(ROOT, 'research', 'v37', 'README.md')
+    if os.path.isfile(r37_path):
+        r37 = io.open(r37_path, encoding='utf-8').read()
+        for token in ('v37', '1,805', '1,782', '10.03%', '51.2%', '次日开盘', '幸存者偏差'):
+            if token not in r37:
+                errors.append('v37 README missing token: %s' % token)
+    else:
+        errors.append('missing v37 README')
+    j_path = os.path.join(ROOT, 'research', 'v37', 'etf_factor_v37.json')
+    if not os.path.isfile(j_path):
+        errors.append('missing v37 JSON')
+    else:
+        try:
+            obj = json.loads(io.open(j_path, encoding='utf-8').read())
+            if obj.get('version') != 'v37.0':
+                errors.append('v37 JSON version mismatch')
+            sample = obj.get('sample', {})
+            if sample.get('n_days') != 1805 or sample.get('n_assets') != 16:
+                errors.append('v37 sample metadata mismatch')
+            sts = obj.get('strategies', {})
+            if len(sts) != 10:
+                errors.append('v37 strategies count=%d expected 10' % len(sts))
+            trp = sts.get('TREND_RP', {})
+            if abs(trp.get('cagr', 0) - 0.1003) > 1e-4 or abs(trp.get('sharpe', 0) - 1.1691) > 1e-3:
+                errors.append('v37 TREND_RP metrics mismatch')
+            top = trp.get('avg_weights', {}).get('avg_weights_top', [])
+            if not top or top[0].get('code') != '511260' or abs(top[0].get('avg_weight', 0) - 0.5123) > 1e-4:
+                errors.append('v37 TREND_RP avg weight mismatch')
+            cs = obj.get('cost_sensitivity', {}).get('TREND_RP', {})
+            if len(cs) != 4:
+                errors.append('v37 TREND_RP cost sensitivity count mismatch')
+            es = obj.get('execution_sensitivity', {})
+            if len(es) != 10:
+                errors.append('v37 execution sensitivity count=%d expected 10' % len(es))
+            op = es.get('TREND_RP', {}).get('next_open', {})
+            if abs(op.get('cagr', 0) - 0.095739) > 1e-4 or abs(op.get('sharpe', 0) - 1.1268) > 1e-3:
+                errors.append('v37 TREND_RP next-open metrics mismatch')
+        except Exception as exc:
+            errors.append('v37 JSON check failed: %s' % exc)
+    readme = io.open(os.path.join(ROOT, 'README.md'), encoding='utf-8').read()
+    for token in ('v2.8.0', '理论精要_v2.8_20261223.md',
+                  '投资思想综合与市场认识论_v2.8_20261223.md', 'v37'):
+        if token not in readme:
+            errors.append('README missing v2.8 token: %s' % token)
+    theory_index = io.open(os.path.join(ROOT, 'theory', 'README.md'), encoding='utf-8').read()
+    for token in ('v2.8.0', '理论精要_v2.8_20261223.md',
+                  '投资思想综合与市场认识论_v2.8_20261223.md', 'research/v37'):
+        if token not in theory_index:
+            errors.append('theory/README.md missing v2.8 token: %s' % token)
+    lab_readme = io.open(os.path.join(ROOT, 'lab', 'README.md'), encoding='utf-8').read()
+    if 'etf_factor_v37.py' not in lab_readme:
+        errors.append('lab/README.md missing etf_factor_v37.py')
 
 
 def check_v26(errors):
@@ -790,6 +868,7 @@ def main():
     check_v35(errors)
     check_v26(errors)
     check_v27(errors)
+    check_v28(errors)
     check_v36(errors)
     check_v16_shadow(errors)
     files = sorted(walk_files())

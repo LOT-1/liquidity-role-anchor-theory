@@ -2,6 +2,17 @@
 
 本目录放解析/合成与实测实验脚本，用于检验理论命题的数值实现与机制边界。
 
+## `etf_factor_v37.py`
+
+- 读取 `ETF_DATA_DIR` 指向的 ETF 日线目录（`SHSE_`/`SZSE_` 前缀的 CSV）。
+- 在 16 只 ETF、2019-07 至 2026-12 上比较买入持有、60/40、等权、200 日均线趋势、12-1 动量、双动量、逆波动率、波动率目标与趋势风险平价；输出子区间、年度收益、平均持仓、0/5/10/20bp 成本敏感性与收盘调仓/次日开盘执行敏感性。
+- 写出 `research/v37/etf_factor_v37.json`；依赖 Python 3.9+、NumPy、pandas。公开仓库不含原始行情；全部为 B 级探索性结果，不修改生产参数。
+
+```bash
+export ETF_DATA_DIR=/path/to/etf_csv_dir
+python lab/etf_factor_v37.py --data-dir "$ETF_DATA_DIR" --out research/v37/etf_factor_v37.json
+```
+
 ## `frontier_lab.py`
 
 - 读取 `research/v26/execution_frontier.json`，按命题 14 重写 v1.2 执行前沿的阈值与差距，核对符号一致性。
