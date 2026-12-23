@@ -8,7 +8,7 @@
 
 - GitHub 页面在识别数学公式前会先处理 Markdown 强调语法，公式中的 `^*` 若在同一行出现两次，会被配对成斜体标签并截断公式；README 中 `\delta_o^\ast` 等四处因此显示为源码。
 - 全仓将数学公式（行内与块级）内的 319 个星号改为 `\ast`，涉及 23 个 Markdown 文档；同步修正 v2.6 表格中一处未转义的绝对值竖线为 `\lvert ... \rvert`，避免表格分列。
-- 冻结预注册文件 `research/v30/PREREGISTRATION_v1_6.md` 未改动；不新增命题，不修改任何数据、样本、系数或生产参数。
+- 冻结预注册文件 `research/v30/PREREGISTRATION_v1_6.md` 未改动；另增 `PREREGISTRATION_v1_6_阅读版.md`，仅将公式定界符转为 GitHub 语法并在 `research/v30/README.md` 添加入口。不新增命题，不修改任何数据、样本、系数或生产参数。
 
 ## v2.8.3 — 2026-12-23
 
