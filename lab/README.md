@@ -47,6 +47,16 @@ python lab/limit_up_execution_v39.py --data data/panel.parquet --out research/v3
 python lab/limit_up_state_v40.py --data data/panel.parquet --out research/v40/limit_up_state_v40.json
 ```
 
+## `limit_up_seal_v41.py`
+
+- 读取与 v39/v40 同源的 A 股日线面板，沿用同一信号与可买定义；用信号日 OHLC 识别一字板、开盘涨停后开板与盘中封板三种封板形态（阈值 0.999）。
+- 输出全样本、可买、不可买、首板全部与首板可买五组统计；计算成交条件选择恒等式 $\mathbb{E}[R\mid I=1]-\mathbb{E}[R]=\mathrm{Cov}(I,R)/P$ 的两端与误差；给出日内对照、10 日块 bootstrap 与 0.995/0.999/0.9995/1.0 阈值敏感性。
+- 写出 `research/v41/limit_up_seal_v41.json`；依赖 Python 3.9+、NumPy、pandas、pyarrow。公开仓库不含原始行情；全部为 B 级探索性结果，不修改生产参数。
+
+```bash
+python lab/limit_up_seal_v41.py --data data/panel.parquet --out research/v41/limit_up_seal_v41.json
+```
+
 ## `frontier_lab.py`
 
 - 读取 `research/v26/execution_frontier.json`，按命题 14 重写 v1.2 执行前沿的阈值与差距，核对符号一致性。
@@ -157,4 +167,4 @@ export CB_STOCK_MAP=/path/to/research/v35/cb_stock_map.csv
 python lab/anchor_elasticity_v36.py
 ```
 
-全部脚本的合成/实测参数边界见各自输出 JSON 与 `research/v27`、`research/v28`、`research/v29`、`research/v30`、`research/v31`、`research/v32`、`research/v33`、`research/v34`、`research/v35`、`research/v36`、`research/v37`、`research/v38`、`research/v39` 说明；均不构成投资建议，也不修改生产参数。
+全部脚本的合成/实测参数边界见各自输出 JSON 与 `research/v27`、`research/v28`、`research/v29`、`research/v30`、`research/v31`、`research/v32`、`research/v33`、`research/v34`、`research/v35`、`research/v36`、`research/v37`、`research/v38`、`research/v39`、`research/v40`、`research/v41` 说明；均不构成投资建议，也不修改生产参数。

@@ -36,6 +36,7 @@ REQUIRED = [
     'theory/注意力溢价与T+1执行边界_v3.1_20261224.md',
     'theory/可见的价格与可取的收益_v3.1.1_20261224.md',
     'theory/情绪的地形_状态依赖与执行边界_v3.2_20261224.md',
+    'theory/封板的形状_日线封板形态与成交选择_v3.3_20261224.md',
     'theory/投资思想综合与市场认识论_v2.7_20261223.md',
     'theory/投资思想综合与市场认识论_v2.8_20261223.md',
     'theory/理论精要_v1.0_20261220.md',
@@ -60,6 +61,7 @@ REQUIRED = [
     'theory/理论精要_v3.1_20261224.md',
     'theory/理论精要_v3.1.1_20261224.md',
     'theory/理论精要_v3.2_20261224.md',
+    'theory/理论精要_v3.3_20261224.md',
     'reading/书目索引_v1.0_20261223.md',
     'docs/公开审阅与复现指南.md',
     'docs/全面检查核验记录_v1.2.2.md',
@@ -111,6 +113,8 @@ REQUIRED = [
     'research/v39/limit_up_execution_v39.json',
     'research/v40/README.md',
     'research/v40/limit_up_state_v40.json',
+    'research/v41/README.md',
+    'research/v41/limit_up_seal_v41.json',
     'lab/README.md',
     'lab/frontier_lab.py',
     'lab/threshold_curves.py',
@@ -128,6 +132,7 @@ REQUIRED = [
     'lab/etf_universe_v38.py',
     'lab/limit_up_execution_v39.py',
     'lab/limit_up_state_v40.py',
+    'lab/limit_up_seal_v41.py',
     'desk/theory_v1_tests.py', 'desk/theory_v1_1_tests.py', 'desk/theory_v1_2_tests.py',
     'desk/theory_v1_2_robustness.py',
     'paper/README.md', 'paper/main.tex', 'paper/build_tables.py',
@@ -1201,6 +1206,144 @@ def check_v32(errors):
             errors.append('research/README.md missing v3.2 token: %s' % token)
 
 
+def check_v41(errors):
+    """校验 v3.3 封板形态论文、精要、v41 结果与目录入口。"""
+    doc_path = os.path.join(ROOT, 'theory', '封板的形状_日线封板形态与成交选择_v3.3_20261224.md')
+    if not os.path.isfile(doc_path):
+        errors.append('missing v3.3 theory document')
+        return
+    doc = io.open(doc_path, encoding='utf-8').read()
+    for token in ('v3.3.0', '命题 34（成交条件选择恒等式，C 级）',
+                  '\\mathbb{E}[R\\mid I=1]-\\mathbb{E}[R]',
+                  '\\frac{\\mathrm{Cov}(I,R)}{P}',
+                  'H44', 'H45', 'H46', '+6.16%', '-2.32%', '-2.28%',
+                  '-8.62', '42.1%', '6.9\\times10^{-18}', '2.989'):
+        if token not in doc:
+            errors.append('v3.3 theory document missing token: %s' % token)
+    for pat in (r'不是[^。；\n]{0,24}而是', r'并非[^。；\n]{0,24}而是', r'——'):
+        if re.search(pat, doc):
+            errors.append('v3.3 theory document has template pattern: %s' % pat)
+    brief_path = os.path.join(ROOT, 'theory', '理论精要_v3.3_20261224.md')
+    if not os.path.isfile(brief_path):
+        errors.append('missing v3.3 brief')
+    else:
+        brief = io.open(brief_path, encoding='utf-8').read()
+        for token in ('v3.3.0', '命题 34', '+6.16%', '-2.32%', '-2.28%',
+                      '42.09%', 'H44', 'H45', 'H46'):
+            if token not in brief:
+                errors.append('v3.3 brief missing token: %s' % token)
+    r41_path = os.path.join(ROOT, 'research', 'v41', 'README.md')
+    if not os.path.isfile(r41_path):
+        errors.append('missing v41 README')
+    else:
+        r41 = io.open(r41_path, encoding='utf-8').read()
+        for token in ('v41', '4,524', '3,107', '55,544', '+6.16%', '-2.32%',
+                      '-2.28%', 'H44', 'H45', 'H46', 'B 级探索'):
+            if token not in r41:
+                errors.append('v41 README missing token: %s' % token)
+    j_path = os.path.join(ROOT, 'research', 'v41', 'limit_up_seal_v41.json')
+    if not os.path.isfile(j_path):
+        errors.append('missing v41 JSON')
+    else:
+        try:
+            obj = json.loads(io.open(j_path, encoding='utf-8').read())
+            if obj.get('version') != 'v41.0':
+                errors.append('v41 JSON version mismatch')
+            if obj.get('evidence_grade') != 'B':
+                errors.append('v41 JSON evidence_grade mismatch')
+            sample = obj.get('sample', {})
+            for key, want in (('n_days', 1200), ('n_stocks', 5222),
+                              ('n_signals', 63175), ('n_fill', 55578)):
+                if sample.get(key) != want:
+                    errors.append('v41 sample %s=%r expected %r' % (key, sample.get(key), want))
+            tables = obj.get('tables', {})
+            for group, n in (('all', 3), ('fill', 3), ('nofill', 3),
+                             ('first_board_all', 3), ('first_board_fill', 3)):
+                if len(tables.get(group, [])) != n:
+                    errors.append('v41 tables %s length mismatch' % group)
+            by_type = {}
+            for group in ('all', 'fill', 'nofill', 'first_board_all', 'first_board_fill'):
+                by_type[group] = dict((row.get('seal_type'), row) for row in tables.get(group, []))
+            checks = [
+                ('all', 'one_word', 'n', 4524, 0),
+                ('all', 'one_word', 'paper', 0.06156, 1e-4),
+                ('all', 'one_word', 'exec_oo', 0.006649, 1e-4),
+                ('all', 'one_word', 'day_mean', 0.003213, 1e-4),
+                ('all', 'one_word', 't_day', 1.60, 0.02),
+                ('all', 'one_word', 'fill_rate', 0.4209, 1e-3),
+                ('fill', 'one_word', 'n', 1904, 0),
+                ('fill', 'one_word', 'paper', 0.02427, 1e-4),
+                ('fill', 'one_word', 'exec_oo', -0.023245, 1e-4),
+                ('fill', 'one_word', 'day_mean', -0.022815, 1e-4),
+                ('fill', 'one_word', 't_day', -8.62, 0.02),
+                ('fill', 'open_broken', 'exec_oo', -0.01210, 1e-4),
+                ('fill', 'intraday', 'exec_oo', -0.006015, 1e-4),
+                ('nofill', 'one_word', 'n', 2620, 0),
+                ('nofill', 'one_word', 'day_mean', 0.026114, 1e-4),
+                ('nofill', 'one_word', 't_day', 10.70, 0.02),
+                ('first_board_fill', 'one_word', 'n', 734, 0),
+                ('first_board_fill', 'one_word', 'day_mean', -0.024197, 1e-4),
+                ('first_board_fill', 'one_word', 't_day', -8.35, 0.02),
+            ]
+            for group, st, key, want, tol in checks:
+                got = by_type.get(group, {}).get(st, {}).get(key)
+                if got is None or abs(got - want) > tol:
+                    errors.append('v41 %s %s %s mismatch: %r vs %r' % (group, st, key, got, want))
+            ident = obj.get('selection_identity', {}).get('all_signals', {}).get('one_word', {})
+            if abs(ident.get('fill_minus_all', 0) - (-0.029894)) > 1e-4:
+                errors.append('v41 selection fill_minus_all mismatch')
+            if abs(ident.get('selection_identity_error', 1.0)) > 1e-15:
+                errors.append('v41 selection identity error too large')
+            wd = obj.get('within_day', {}).get('fill', {}).get('one_word', {})
+            if abs(wd.get('mean_diff', 0) - (-0.015175)) > 1e-4 or abs(wd.get('t', 0) - (-6.01)) > 0.02:
+                errors.append('v41 within-day fill one_word mismatch')
+            bs = obj.get('bootstrap', {})
+            ci = bs.get('one_word_fill_ci', [])
+            if len(ci) != 2 or abs(ci[0] - (-0.0268)) > 2e-4 or abs(ci[1] - (-0.0183)) > 2e-4:
+                errors.append('v41 bootstrap one_word_fill_ci mismatch')
+            fb_ci = bs.get('one_word_first_board_fill_ci', [])
+            if len(fb_ci) != 2 or abs(fb_ci[0] - (-0.0294)) > 2e-4 or abs(fb_ci[1] - (-0.0188)) > 2e-4:
+                errors.append('v41 bootstrap first_board_fill_ci mismatch')
+            ts = obj.get('threshold_sensitivity', [])
+            if len(ts) != 4:
+                errors.append('v41 threshold_sensitivity count=%d expected 4' % len(ts))
+            for row in ts:
+                dm = row.get('fill_day_mean', 0)
+                if dm > -0.022 or dm < -0.024:
+                    errors.append('v41 threshold %r day mean out of range: %r' % (row.get('tolerance'), dm))
+            yearly = obj.get('by_year_first_board_fill', {})
+            if len(yearly) != 5:
+                errors.append('v41 by_year_first_board_fill years=%d expected 5' % len(yearly))
+            neg_years = 0
+            for rows in yearly.values():
+                ow = [r for r in rows if r.get('seal_type') == 'one_word']
+                if ow and ow[0].get('day_mean', 1) < 0:
+                    neg_years += 1
+            if neg_years != 5:
+                errors.append('v41 first-board one_word negative years=%d expected 5' % neg_years)
+        except (KeyError, TypeError, IndexError, ValueError) as exc:
+            errors.append('v41 JSON missing field: %s' % exc)
+    readme = io.open(os.path.join(ROOT, 'README.md'), encoding='utf-8').read()
+    for token in ('v3.3.0', '封板的形状_日线封板形态与成交选择_v3.3_20261224.md',
+                  '理论精要_v3.3_20261224.md', 'research/v41/README.md',
+                  'v40/README.md'):
+        if token not in readme:
+            errors.append('README missing v3.3 token: %s' % token)
+    theory_index = io.open(os.path.join(ROOT, 'theory', 'README.md'), encoding='utf-8').read()
+    for token in ('v3.3.0', '封板的形状_日线封板形态与成交选择_v3.3_20261224.md',
+                  '理论精要_v3.3_20261224.md', 'research/v41/README.md'):
+        if token not in theory_index:
+            errors.append('theory/README.md missing v3.3 token: %s' % token)
+    research_index = io.open(os.path.join(ROOT, 'research', 'README.md'), encoding='utf-8').read()
+    for token in ('v41/', 'limit_up_seal_v41', 'B（探索性'):
+        if token not in research_index:
+            errors.append('research/README.md missing v3.3 token: %s' % token)
+    lab_readme = io.open(os.path.join(ROOT, 'lab', 'README.md'), encoding='utf-8').read()
+    for token in ('limit_up_seal_v41.py', 'limit_up_seal_v41.json'):
+        if token not in lab_readme:
+            errors.append('lab/README.md missing v3.3 token: %s' % token)
+
+
 def check_v29(errors):
     """校验 v2.9 组合执行边界、容量判据、经验总结与目录索引一致。"""
     v29_path = os.path.join(ROOT, 'theory', '流动性角色与锚定价差理论_v2.9_20261224.md')
@@ -1319,6 +1462,7 @@ def main():
     check_v31(errors)
     check_v311(errors)
     check_v32(errors)
+    check_v41(errors)
     check_v36(errors)
     check_v16_shadow(errors)
     files = sorted(walk_files())
