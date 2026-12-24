@@ -67,6 +67,17 @@ python lab/limit_up_seal_v41.py --data data/panel.parquet --out research/v41/lim
 python lab/limit_up_strength_v42.py --data data/panel.parquet --out research/v42/limit_up_strength_v42.json
 ```
 
+## `strategy_league_v43.py`
+
+- 读取与 v39–v42 同源的 A 股日线面板（需要 `open`、`close`、`high`、`low`、`volume`、`amount`、`pct`、`turnover`、`isST`），默认 `data/panel.parquet`；样本为 2022-01-01 至 2026-12-16，剔除 ST、停牌与上市未满 60 日的行。
+- 在 t 日收盘构造十三种常见战法信号：20 日动量前 5%、放量突破 20 日新高、5 日超跌前 5%、布林下轨回归、RSI14 超卖、MACD 金叉、缩量回踩 60 日线、首板打板、首板次日回调低吸、涨停后弱转强、爆量追涨、低波动前 20%、低换手前 20%。
+- 统一按 t+1 开盘买入、t+2 或 t+6 开盘卖出计算一日与五日可执行收益；t+1 开盘达到涨停价视为买不到；输出信号数、可买率、日度等权均值、日聚类 t 值、相对全市场等权超额、10 日块 bootstrap 与分年结果。
+- 写出 `research/v43/strategy_league_v43.json`；依赖 Python 3.9+、NumPy、pandas、pyarrow。公开仓库不含原始行情；全部为 B 级探索性结果，不修改生产参数。
+
+```bash
+python lab/strategy_league_v43.py --data data/panel.parquet --out research/v43/strategy_league_v43.json
+```
+
 ## `frontier_lab.py`
 
 - 读取 `research/v26/execution_frontier.json`，按命题 14 重写 v1.2 执行前沿的阈值与差距，核对符号一致性。
@@ -177,4 +188,4 @@ export CB_STOCK_MAP=/path/to/research/v35/cb_stock_map.csv
 python lab/anchor_elasticity_v36.py
 ```
 
-全部脚本的合成/实测参数边界见各自输出 JSON 与 `research/v27`、`research/v28`、`research/v29`、`research/v30`、`research/v31`、`research/v32`、`research/v33`、`research/v34`、`research/v35`、`research/v36`、`research/v37`、`research/v38`、`research/v39`、`research/v40`、`research/v41`、`research/v42` 说明；均不构成投资建议，也不修改生产参数。
+全部脚本的合成/实测参数边界见各自输出 JSON 与 `research/v27`、`research/v28`、`research/v29`、`research/v30`、`research/v31`、`research/v32`、`research/v33`、`research/v34`、`research/v35`、`research/v36`、`research/v37`、`research/v38`、`research/v39`、`research/v40`、`research/v41`、`research/v42`、`research/v43` 说明；均不构成投资建议，也不修改生产参数。

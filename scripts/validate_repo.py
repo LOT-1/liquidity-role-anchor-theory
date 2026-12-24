@@ -38,6 +38,7 @@ REQUIRED = [
     'theory/情绪的地形_状态依赖与执行边界_v3.2_20261224.md',
     'theory/封板的形状_日线封板形态与成交选择_v3.3_20261224.md',
     'theory/封板的强度_连续梯度与成交选择_v3.4_20261224.md',
+    'theory/流派理论与战法_可检验谱系_v3.5_20261224.md',
     'theory/投资思想综合与市场认识论_v2.7_20261223.md',
     'theory/投资思想综合与市场认识论_v2.8_20261223.md',
     'theory/理论精要_v1.0_20261220.md',
@@ -64,6 +65,7 @@ REQUIRED = [
     'theory/理论精要_v3.2_20261224.md',
     'theory/理论精要_v3.3_20261224.md',
     'theory/理论精要_v3.4_20261224.md',
+    'theory/理论精要_v3.5_20261224.md',
     'reading/书目索引_v1.0_20261223.md',
     'docs/公开审阅与复现指南.md',
     'docs/全面检查核验记录_v1.2.2.md',
@@ -119,6 +121,8 @@ REQUIRED = [
     'research/v41/limit_up_seal_v41.json',
     'research/v42/README.md',
     'research/v42/limit_up_strength_v42.json',
+    'research/v43/README.md',
+    'research/v43/strategy_league_v43.json',
     'lab/README.md',
     'lab/frontier_lab.py',
     'lab/threshold_curves.py',
@@ -138,6 +142,7 @@ REQUIRED = [
     'lab/limit_up_state_v40.py',
     'lab/limit_up_seal_v41.py',
     'lab/limit_up_strength_v42.py',
+    'lab/strategy_league_v43.py',
     'desk/theory_v1_tests.py', 'desk/theory_v1_1_tests.py', 'desk/theory_v1_2_tests.py',
     'desk/theory_v1_2_robustness.py',
     'paper/README.md', 'paper/main.tex', 'paper/build_tables.py',
@@ -1472,6 +1477,123 @@ def check_v42(errors):
             errors.append('lab/README.md missing v3.4 token: %s' % token)
 
 
+def check_v43(errors):
+    """校验 v3.5 流派谱系论文、精要、v43 结果与目录入口。"""
+    doc_path = os.path.join(ROOT, 'theory', '流派理论与战法_可检验谱系_v3.5_20261224.md')
+    if not os.path.isfile(doc_path):
+        errors.append('missing v3.5 theory document')
+        return
+    doc = io.open(doc_path, encoding='utf-8').read()
+    for token in ('v3.5.0', 'H51', 'H56', '5,210', '5,433,742',
+                  '-0.639%', '-8.93', '-1.049%', '-8.58', '-0.920%', '-6.63',
+                  '+0.308%', '+0.331%', '3.19', '4.08', '八种主持仓'):
+        if token not in doc:
+            errors.append('v3.5 theory document missing token: %s' % token)
+    for pat in (r'不是[^。；\n]{0,24}而是', r'并非[^。；\n]{0,24}而是', r'——'):
+        if re.search(pat, doc):
+            errors.append('v3.5 theory document has template pattern: %s' % pat)
+    brief_path = os.path.join(ROOT, 'theory', '理论精要_v3.5_20261224.md')
+    if not os.path.isfile(brief_path):
+        errors.append('missing v3.5 brief')
+    else:
+        brief = io.open(brief_path, encoding='utf-8').read()
+        for token in ('v3.5.0', 'H51', 'H56', '-0.639%', '-8.93', '0.308%', '0.331%',
+                      '主持仓均值为负的有八个'):
+            if token not in brief:
+                errors.append('v3.5 brief missing token: %s' % token)
+        for pat in (r'不是[^。；\n]{0,24}而是', r'并非[^。；\n]{0,24}而是', r'——'):
+            if re.search(pat, brief):
+                errors.append('v3.5 brief has template pattern: %s' % pat)
+    r43_path = os.path.join(ROOT, 'research', 'v43', 'README.md')
+    if not os.path.isfile(r43_path):
+        errors.append('missing v43 README')
+    else:
+        r43 = io.open(r43_path, encoding='utf-8').read()
+        for token in ('v43.0', '5,210', '5,433,742', '-0.639%', '-8.93', '-1.049%',
+                      '-8.58', '+0.308%', '+0.331%', 'B（可复算的探索性证据'):
+            if token not in r43:
+                errors.append('v43 README missing token: %s' % token)
+    j_path = os.path.join(ROOT, 'research', 'v43', 'strategy_league_v43.json')
+    if not os.path.isfile(j_path):
+        errors.append('missing v43 JSON')
+    else:
+        try:
+            obj = json.loads(io.open(j_path, encoding='utf-8').read())
+            if obj.get('version') != 'v43.0':
+                errors.append('v43 JSON version mismatch')
+            if obj.get('evidence_grade') != 'B':
+                errors.append('v43 JSON evidence_grade mismatch')
+            sample = obj.get('sample', {})
+            for key, want in (('n_days', 1200), ('n_stocks', 5210), ('n_rows', 5433742)):
+                if sample.get(key) != want:
+                    errors.append('v43 sample %s=%r expected %r' % (key, sample.get(key), want))
+            market = obj.get('market', {})
+            for h, m, t in (('h1', 0.000283, 0.56), ('h5', 0.001542, 1.34)):
+                if abs(market.get(h, {}).get('mean', 0) - m) > 1e-5:
+                    errors.append('v43 market %s mean mismatch' % h)
+                if abs(market.get(h, {}).get('t', 0) - t) > 0.03:
+                    errors.append('v43 market %s t mismatch' % h)
+            rows = obj.get('strategies', [])
+            if len(rows) != 13:
+                errors.append('v43 strategies length=%d expected 13' % len(rows))
+            by_key = dict((r.get('key'), r) for r in rows)
+            checks = [
+                ('first_limit_up', 1, 'mean', -0.006390, 1e-5),
+                ('first_limit_up', 1, 't', -8.934, 0.03),
+                ('first_limit_up', 1, 'excess_mean', -0.006673, 1e-5),
+                ('breakout20', 5, 'mean', -0.010492, 1e-5),
+                ('breakout20', 5, 't', -8.58, 0.05),
+                ('mom20_top5', 5, 'mean', -0.00920, 1e-5),
+                ('mom20_top5', 5, 't', -6.63, 0.05),
+                ('low_vol20', 5, 'mean', 0.00308, 1e-5),
+                ('low_vol20', 5, 'excess_mean', 0.00153, 1e-5),
+                ('low_vol20', 5, 'excess_t', 3.19, 0.05),
+                ('low_turn20', 5, 'mean', 0.00331, 1e-5),
+                ('low_turn20', 5, 'excess_mean', 0.00177, 1e-5),
+                ('low_turn20', 5, 'excess_t', 4.08, 0.05),
+            ]
+            for key, horizon, field, want, tol in checks:
+                got = by_key.get(key, {}).get('h%d' % horizon, {}).get(field)
+                if got is None or abs(got - want) > tol:
+                    errors.append('v43 %s h%d %s mismatch: %r vs %r' % (key, horizon, field, got, want))
+            if abs(by_key.get('first_limit_up', {}).get('fill_rate', 0) - 0.92878) > 1e-3:
+                errors.append('v43 first_limit_up fill_rate mismatch')
+            years = by_key.get('first_limit_up', {}).get('h1', {}).get('yearly', {})
+            if len(years) != 5:
+                errors.append('v43 first_limit_up yearly count=%d expected 5' % len(years))
+            for y, r in years.items():
+                if r.get('mean', 1) >= 0:
+                    errors.append('v43 first_limit_up %s not negative' % y)
+            summary = obj.get('summary', {})
+            for key, want in (('n_strategies', 13), ('n_negative_h1', 8), ('n_positive_excess_h_main', 3)):
+                if summary.get(key) != want:
+                    errors.append('v43 summary %s=%r expected %r' % (key, summary.get(key), want))
+            if summary.get('best_main', [None])[0] != 'low_turn20':
+                errors.append('v43 summary best_main mismatch')
+            if summary.get('worst_main', [None])[0] != 'breakout20':
+                errors.append('v43 summary worst_main mismatch')
+        except (KeyError, TypeError, IndexError, ValueError) as exc:
+            errors.append('v43 JSON missing field: %s' % exc)
+    readme = io.open(os.path.join(ROOT, 'README.md'), encoding='utf-8').read()
+    for token in ('v3.5.0', '流派理论与战法_可检验谱系_v3.5_20261224.md',
+                  '理论精要_v3.5_20261224.md', 'research/v43/README.md'):
+        if token not in readme:
+            errors.append('README missing v3.5 token: %s' % token)
+    theory_index = io.open(os.path.join(ROOT, 'theory', 'README.md'), encoding='utf-8').read()
+    for token in ('v3.5.0', '流派理论与战法_可检验谱系_v3.5_20261224.md',
+                  '理论精要_v3.5_20261224.md', 'research/v43/README.md'):
+        if token not in theory_index:
+            errors.append('theory/README.md missing v3.5 token: %s' % token)
+    research_index = io.open(os.path.join(ROOT, 'research', 'README.md'), encoding='utf-8').read()
+    for token in ('v43/', 'strategy_league_v43', 'B（探索性'):
+        if token not in research_index:
+            errors.append('research/README.md missing v3.5 token: %s' % token)
+    lab_readme = io.open(os.path.join(ROOT, 'lab', 'README.md'), encoding='utf-8').read()
+    for token in ('strategy_league_v43.py', 'strategy_league_v43.json'):
+        if token not in lab_readme:
+            errors.append('lab/README.md missing v3.5 token: %s' % token)
+
+
 def check_v29(errors):
     """校验 v2.9 组合执行边界、容量判据、经验总结与目录索引一致。"""
     v29_path = os.path.join(ROOT, 'theory', '流动性角色与锚定价差理论_v2.9_20261224.md')
@@ -1592,6 +1714,7 @@ def main():
     check_v32(errors)
     check_v41(errors)
     check_v42(errors)
+    check_v43(errors)
     check_v36(errors)
     check_v16_shadow(errors)
     files = sorted(walk_files())
