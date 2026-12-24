@@ -37,6 +37,7 @@ REQUIRED = [
     'theory/可见的价格与可取的收益_v3.1.1_20261224.md',
     'theory/情绪的地形_状态依赖与执行边界_v3.2_20261224.md',
     'theory/封板的形状_日线封板形态与成交选择_v3.3_20261224.md',
+    'theory/封板的强度_连续梯度与成交选择_v3.4_20261224.md',
     'theory/投资思想综合与市场认识论_v2.7_20261223.md',
     'theory/投资思想综合与市场认识论_v2.8_20261223.md',
     'theory/理论精要_v1.0_20261220.md',
@@ -62,6 +63,7 @@ REQUIRED = [
     'theory/理论精要_v3.1.1_20261224.md',
     'theory/理论精要_v3.2_20261224.md',
     'theory/理论精要_v3.3_20261224.md',
+    'theory/理论精要_v3.4_20261224.md',
     'reading/书目索引_v1.0_20261223.md',
     'docs/公开审阅与复现指南.md',
     'docs/全面检查核验记录_v1.2.2.md',
@@ -115,6 +117,8 @@ REQUIRED = [
     'research/v40/limit_up_state_v40.json',
     'research/v41/README.md',
     'research/v41/limit_up_seal_v41.json',
+    'research/v42/README.md',
+    'research/v42/limit_up_strength_v42.json',
     'lab/README.md',
     'lab/frontier_lab.py',
     'lab/threshold_curves.py',
@@ -133,6 +137,7 @@ REQUIRED = [
     'lab/limit_up_execution_v39.py',
     'lab/limit_up_state_v40.py',
     'lab/limit_up_seal_v41.py',
+    'lab/limit_up_strength_v42.py',
     'desk/theory_v1_tests.py', 'desk/theory_v1_1_tests.py', 'desk/theory_v1_2_tests.py',
     'desk/theory_v1_2_robustness.py',
     'paper/README.md', 'paper/main.tex', 'paper/build_tables.py',
@@ -1344,6 +1349,129 @@ def check_v41(errors):
             errors.append('lab/README.md missing v3.3 token: %s' % token)
 
 
+def check_v42(errors):
+    """校验 v3.4 封板强度论文、精要、v42 结果与目录入口。"""
+    doc_path = os.path.join(ROOT, 'theory', '封板的强度_连续梯度与成交选择_v3.4_20261224.md')
+    if not os.path.isfile(doc_path):
+        errors.append('missing v3.4 theory document')
+        return
+    doc = io.open(doc_path, encoding='utf-8').read()
+    for token in ('v3.4.0', 'H47', 'H48', 'H49', 'H50', '82.64%', '95.48%',
+                  '-1.11%', '-0.477', '-2.95', '-0.1047', '-14.89',
+                  '-0.317%', '-1.48', '-0.432', '-2.54', '79.15%', '-2.28%',
+                  '2.2\\times10^{-18}'):
+        if token not in doc:
+            errors.append('v3.4 theory document missing token: %s' % token)
+    for pat in (r'不是[^。；\n]{0,24}而是', r'并非[^。；\n]{0,24}而是', r'——'):
+        if re.search(pat, doc):
+            errors.append('v3.4 theory document has template pattern: %s' % pat)
+    brief_path = os.path.join(ROOT, 'theory', '理论精要_v3.4_20261224.md')
+    if not os.path.isfile(brief_path):
+        errors.append('missing v3.4 brief')
+    else:
+        brief = io.open(brief_path, encoding='utf-8').read()
+        for token in ('v3.4.0', '82.64%', '-1.11%', '-0.477', '-2.95',
+                      '-0.1047', '-14.89', '-0.317%', '-1.48', 'H47', 'H48', 'H49', 'H50'):
+            if token not in brief:
+                errors.append('v3.4 brief missing token: %s' % token)
+    r42_path = os.path.join(ROOT, 'research', 'v42', 'README.md')
+    if not os.path.isfile(r42_path):
+        errors.append('missing v42 README')
+    else:
+        r42 = io.open(r42_path, encoding='utf-8').read()
+        for token in ('v42', '55,544', '51,033', '82.64%', '95.48%', '-1.11%',
+                      '-0.477', '-2.95', '-0.1047', '-14.89', 'H47', 'H48', 'H49', 'H50',
+                      'B（可复算的探索性证据'):
+            if token not in r42:
+                errors.append('v42 README missing token: %s' % token)
+    j_path = os.path.join(ROOT, 'research', 'v42', 'limit_up_strength_v42.json')
+    if not os.path.isfile(j_path):
+        errors.append('missing v42 JSON')
+    else:
+        try:
+            obj = json.loads(io.open(j_path, encoding='utf-8').read())
+            if obj.get('version') != 'v42.0':
+                errors.append('v42 JSON version mismatch')
+            if obj.get('evidence_grade') != 'B':
+                errors.append('v42 JSON evidence_grade mismatch')
+            sample = obj.get('sample', {})
+            for key, want in (('n_days', 1200), ('n_stocks', 5222), ('n_signals', 63175),
+                              ('n_intraday', 55544), ('n_intraday_fill', 51033),
+                              ('n_first_board_intraday', 46781), ('n_open_broken', 3107)):
+                if sample.get(key) != want:
+                    errors.append('v42 sample %s=%r expected %r' % (key, sample.get(key), want))
+            rows = obj.get('quintiles_all', [])
+            if len(rows) != 5:
+                errors.append('v42 quintiles_all length=%d expected 5' % len(rows))
+            by_q = dict((r.get('group'), r) for r in rows)
+            checks = [
+                ('Q1', 'fill_rate', 0.9548, 1e-3), ('Q1', 'fill_day_mean', -0.0063, 1e-4),
+                ('Q1', 'fill_t_day', -4.78, 0.03), ('Q5', 'fill_rate', 0.8264, 1e-3),
+                ('Q5', 'paper', 0.0224, 1e-4), ('Q5', 'gap', 0.0298, 1e-4),
+                ('Q5', 'exec_all', -0.0075, 1e-4), ('Q5', 'fill_day_mean', -0.0111, 1e-4),
+                ('Q5', 'fill_t_day', -7.76, 0.03),
+            ]
+            for q, key, want, tol in checks:
+                got = by_q.get(q, {}).get(key)
+                if got is None or abs(got - want) > tol:
+                    errors.append('v42 %s %s mismatch: %r vs %r' % (q, key, got, want))
+            fb = obj.get('first_board_quintiles', [])
+            if len(fb) != 5 or abs(fb[4].get('fill_day_mean', 0) - (-0.0094)) > 1e-4:
+                errors.append('v42 first_board_quintiles mismatch')
+            ls = obj.get('long_short', {})
+            if abs(ls.get('fill_strength', {}).get('mean_diff', 0) - (-0.004769)) > 1e-4:
+                errors.append('v42 long_short fill_strength mean mismatch')
+            if abs(ls.get('fill_strength', {}).get('t', 0) - (-2.945)) > 0.03:
+                errors.append('v42 long_short fill_strength t mismatch')
+            if abs(ls.get('first_board_fill_strength', {}).get('t', 0) - (-2.542)) > 0.03:
+                errors.append('v42 long_short first_board t mismatch')
+            ci = obj.get('bootstrap', {}).get('q5_minus_q1_ci', [])
+            if len(ci) != 2 or abs(ci[0] - (-0.008324)) > 2e-4 or abs(ci[1] - (-0.001347)) > 2e-4:
+                errors.append('v42 bootstrap q5_minus_q1_ci mismatch')
+            fp = obj.get('fm_fill_probability', {}).get('m2_with_state_controls', {}).get('terms', {}).get('strength', {})
+            if abs(fp.get('mean', 0) - (-0.10469)) > 1e-3 or abs(fp.get('t', 0) - (-14.89)) > 0.1:
+                errors.append('v42 fm fill probability strength mismatch')
+            fs = obj.get('fm_fill_sample', {}).get('m2_with_state_controls', {}).get('terms', {}).get('strength', {})
+            if abs(fs.get('mean', 0) - (-0.00317)) > 5e-4 or abs(fs.get('t', 0) - (-1.48)) > 0.05:
+                errors.append('v42 fm fill sample strength mismatch')
+            years = obj.get('by_year_q5_fill', {})
+            if len(years) != 5:
+                errors.append('v42 by_year_q5_fill count=%d expected 5' % len(years))
+            for y, r in years.items():
+                if r.get('fill_day_mean', 1) >= 0:
+                    errors.append('v42 by_year_q5_fill %s not negative' % y)
+            ob = obj.get('open_broken_depth_quartiles', [])
+            if len(ob) != 4 or abs(ob[3].get('fill_day_mean', 0) - (-0.0228)) > 1e-4:
+                errors.append('v42 open_broken_depth_quartiles mismatch')
+            sel = obj.get('selection_identity', {})
+            if len(sel) != 5:
+                errors.append('v42 selection_identity count=%d expected 5' % len(sel))
+            for q, r in sel.items():
+                if abs(r.get('selection_identity_error', 1.0)) > 1e-15:
+                    errors.append('v42 selection identity error %s too large' % q)
+        except (KeyError, TypeError, IndexError, ValueError) as exc:
+            errors.append('v42 JSON missing field: %s' % exc)
+    readme = io.open(os.path.join(ROOT, 'README.md'), encoding='utf-8').read()
+    for token in ('v3.4.0', '封板的强度_连续梯度与成交选择_v3.4_20261224.md',
+                  '理论精要_v3.4_20261224.md', 'research/v42/README.md',
+                  'v41/README.md'):
+        if token not in readme:
+            errors.append('README missing v3.4 token: %s' % token)
+    theory_index = io.open(os.path.join(ROOT, 'theory', 'README.md'), encoding='utf-8').read()
+    for token in ('v3.4.0', '封板的强度_连续梯度与成交选择_v3.4_20261224.md',
+                  '理论精要_v3.4_20261224.md', 'research/v42/README.md'):
+        if token not in theory_index:
+            errors.append('theory/README.md missing v3.4 token: %s' % token)
+    research_index = io.open(os.path.join(ROOT, 'research', 'README.md'), encoding='utf-8').read()
+    for token in ('v42/', 'limit_up_strength_v42', 'B（探索性'):
+        if token not in research_index:
+            errors.append('research/README.md missing v3.4 token: %s' % token)
+    lab_readme = io.open(os.path.join(ROOT, 'lab', 'README.md'), encoding='utf-8').read()
+    for token in ('limit_up_strength_v42.py', 'limit_up_strength_v42.json'):
+        if token not in lab_readme:
+            errors.append('lab/README.md missing v3.4 token: %s' % token)
+
+
 def check_v29(errors):
     """校验 v2.9 组合执行边界、容量判据、经验总结与目录索引一致。"""
     v29_path = os.path.join(ROOT, 'theory', '流动性角色与锚定价差理论_v2.9_20261224.md')
@@ -1463,6 +1591,7 @@ def main():
     check_v311(errors)
     check_v32(errors)
     check_v41(errors)
+    check_v42(errors)
     check_v36(errors)
     check_v16_shadow(errors)
     files = sorted(walk_files())

@@ -57,6 +57,16 @@ python lab/limit_up_state_v40.py --data data/panel.parquet --out research/v40/li
 python lab/limit_up_seal_v41.py --data data/panel.parquet --out research/v41/limit_up_seal_v41.json
 ```
 
+## `limit_up_strength_v42.py`
+
+- 读取与 v39–v41 同源的 A 股日线面板，沿用同一信号与可买定义；在盘中封板样本内用低点深度、开盘到收盘涨幅与当日振幅的等权分位秩构造封板强度指数 $S\in[0,1]$（三个代理两两相关 0.90–0.996）。
+- 输出强度五分位与十分位的成交率、纸面收益、次日缺口、再下日缺口、事件均值与日度均值；给出首板切片、三个单代理多空差、10 日块 bootstrap、分年结果、开盘涨停后开板深度四分位、成交概率与 T+1 收益的日度截面回归，以及五个强度组的选择恒等式核对。
+- 写出 `research/v42/limit_up_strength_v42.json`；依赖 Python 3.9+、NumPy、pandas、pyarrow。公开仓库不含原始行情；全部为 B 级探索性结果，不修改生产参数。
+
+```bash
+python lab/limit_up_strength_v42.py --data data/panel.parquet --out research/v42/limit_up_strength_v42.json
+```
+
 ## `frontier_lab.py`
 
 - 读取 `research/v26/execution_frontier.json`，按命题 14 重写 v1.2 执行前沿的阈值与差距，核对符号一致性。
@@ -167,4 +177,4 @@ export CB_STOCK_MAP=/path/to/research/v35/cb_stock_map.csv
 python lab/anchor_elasticity_v36.py
 ```
 
-全部脚本的合成/实测参数边界见各自输出 JSON 与 `research/v27`、`research/v28`、`research/v29`、`research/v30`、`research/v31`、`research/v32`、`research/v33`、`research/v34`、`research/v35`、`research/v36`、`research/v37`、`research/v38`、`research/v39`、`research/v40`、`research/v41` 说明；均不构成投资建议，也不修改生产参数。
+全部脚本的合成/实测参数边界见各自输出 JSON 与 `research/v27`、`research/v28`、`research/v29`、`research/v30`、`research/v31`、`research/v32`、`research/v33`、`research/v34`、`research/v35`、`research/v36`、`research/v37`、`research/v38`、`research/v39`、`research/v40`、`research/v41`、`research/v42` 说明；均不构成投资建议，也不修改生产参数。
