@@ -4,7 +4,7 @@
 
 样本：bt_clear / v21.5 干净口径 99 个交易日（2026-07-15 ~ 2026-12-08），
 top5，等权 w=min(90%/n,45%)，10bp 成本，卖价 10:30 收盘。
-输出 research/v22/anchor_theory_tests.json；只读数据，不改生产。
+输出 research/v22/anchor_theory_tests.json。
 """
 from __future__ import print_function
 

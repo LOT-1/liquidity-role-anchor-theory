@@ -1,22 +1,9 @@
 # coding=utf-8
-"""v36 锚定弹性异质性检验：985 只转债 × 900 只正股，H31 的探索性日线代理检验。
+"""v36: H31 锚定弹性异质性检验。
 
-公开仓库不存原始行情。运行前设置：
-  CB_DAILY_DIR  —— 可转债日线 CSV 目录
-  CB_STOCK_DIR  —— 正股日线 CSV 目录（文件名六位代码）
-  CB_STOCK_MAP  —— 转债代码到正股代码映射（默认 research/v35/cb_stock_map.csv）
-
-核心对象：
-  lambda_i,t = 过去 60 个交易日的可转债日收益对正股日收益的滚动 Beta，
-               至少 40 个有效观测，整体滞后 1 日，截断到 [0, 1.5]。
-  A = -gap_CB > 0；u = gap_stock；D = A + u；B = |D|。
-  u_eff = lambda * u；D_eff = A + lambda * u；B_eff = |D_eff|。
-
-H31（全部 B 级探索性日线代理，不是因果识别，不修改生产）：
-  H31a 锚定加载：u 对盘中收益的斜率随 lambda 上升（u*lambda_c > 0）。
-  H31b 条件斜率：在控制 u 后，A 的斜率随 lambda 上升（A*lambda_c > 0）。
-  H31c 有效分歧：B 的负溢价集中在高 lambda 券（B*lambda_c < 0）；
-                 B_eff 比原始 B 有更高的横截面拟合度。
+环境变量：CB_DAILY_DIR、CB_STOCK_DIR、CB_STOCK_MAP。
+lambda 为过去 60 个交易日转债日收益对正股日收益的滚动 Beta，至少 40 个观测，
+滞后 1 日，截断到 [0, 1.5]。A=-gap_CB，u=gap_stock，D=A+u，B=|D|。
 """
 from __future__ import print_function
 

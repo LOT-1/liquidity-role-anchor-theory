@@ -7,7 +7,7 @@
   - 5 日 tick 面板中可由前一日收盘推出前收的 4 个交易日，作为执行前沿的探索性复核；
   - 实盘样本沿用 research/v24 的脱敏成交名义规模（6 笔），不读取账户或订单敏感字段。
 
-输出：research/v26/execution_frontier.json。只读数据，不修改生产文件。
+输出：research/v26/execution_frontier.json。
 """
 from __future__ import print_function
 

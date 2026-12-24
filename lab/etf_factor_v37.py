@@ -1,10 +1,7 @@
 # coding=utf-8
-"""v37: 从阅读到实验——16 只 ETF 的多资产趋势、动量与风险预算检验。
+"""v37: 16 只 ETF 的趋势、动量与风险预算检验。
 
-数据口径：本地 ETF 日线（date/open/close/high/low/volume），未复权收盘价。
-运行示例：
-    python lab/etf_factor_v37.py --data-dir data --out research/v37/etf_factor_v37.json
-本脚本只做探索性研究，不修改任何生产参数。
+数据为本地 ETF 日线（date/open/close/high/low/volume），未复权收盘价。
 """
 from __future__ import print_function
 

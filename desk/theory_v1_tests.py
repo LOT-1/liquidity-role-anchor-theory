@@ -6,7 +6,7 @@
   - 3 秒 tick 面板 cb_tick_5d.parquet（2026-12-04/07/08，60 只，5 档盘口）
   - 可用环境变量 CB_MIN_PATH / CB_TICK_PATH / CB_AUDIT_PATH 覆盖默认路径；
     缺少本机审计日志时自动回退到 research/v24/live_auction_fills_sanitized.jsonl。
-输出：research/v24/theory_extensions.json。只读，不改生产。
+输出：research/v24/theory_extensions.json。
 """
 from __future__ import print_function
 

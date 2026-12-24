@@ -3,7 +3,7 @@
 
 样本：v22/v23 的 99 日干净 top5 样本（97 个有成交日、476 笔）。
 口径：g=(prev/open-1)*100；毛收益 r_o=(c1030/open-1)*100（未扣 10bp）。
-输出：research/v25/comparative_statics.json。只读，不改生产。
+输出：research/v25/comparative_statics.json。
 """
 from __future__ import print_function
 

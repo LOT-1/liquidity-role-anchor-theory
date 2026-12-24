@@ -1,18 +1,7 @@
 # coding=utf-8
-"""v40: 涨停接力的状态条件——低位、突破、换手与市场情绪。
+"""v40: 涨停接力按连板高度、pre20、距 60 日高点、换手、成交额与市场情绪分组。
 
-在 v39 的 T+1 可执行收益口径上，增加信号日收盘即可观察的事前状态：
-  - 首板/连板高度（沿用 v39 的 streak）；
-  - 前 20 日涨幅（用 t-1 及更早收盘计算，不含信号日）；
-  - 距前 60 日最高价的距离（用信号日收盘，不含更晚信息）；
-  - 信号日换手率、成交额相对前 20 日均值；
-  - 全市场涨停家数（日度情绪，信号日收盘已知）。
-
-所有分组都在“次日开盘可买”子样本内描述；阈值使用全样本五分位或固定
-区间，仅用于探索性统计，不是可实施规则。输出只写研究 JSON，不修改生产参数。
-
-用法：
-  python lab/limit_up_state_v40.py --data data/panel.parquet
+输入 A 股日线面板，输出 research/v40/limit_up_state_v40.json。
 """
 from __future__ import print_function
 
@@ -123,7 +112,7 @@ def main():
         sig['v2'], sig['open2'] / sig['close1'] - 1.0, np.nan)
 
     fill = sig[sig['fill']].copy()
-    # 固定分位边界：仅用于描述性分组，不是交易规则。
+    # 全样本五分位，仅作分组
     pre_edges = pd.qcut(fill['pre20'], 5, retbins=True)[1]
     nlu_edges = pd.qcut(fill['n_lu'], 5, retbins=True)[1]
     fill['pre20_q'] = pd.qcut(
@@ -220,8 +209,7 @@ def main():
             grid.append(row)
     out['first_board_pre20_x_breadth'] = grid
 
-    # 事后看起来最强的格子：首板 + 前 20 日弱 + 高情绪。
-    # 仅作为“统计幻觉/待预注册候选”记录，不能直接升级为策略。
+    # 首板 + pre20 Q1 + 情绪 Q5
     ex = fb[(fb['pre20_q'] == 'Q1') & (fb['n_lu_q'] == 'Q5')].copy()
     day = ex.groupby('ci')['exec_oo'].mean()
     ex_row = _row(ex)
@@ -262,9 +250,7 @@ def main():
             'and is negative in 2022. Treat as a candidate for preregistration, '
             'not as evidence of an executable edge.').format(ex['ci'].nunique()))
 
-    # 滚动阈值诊断：阈值只取过去 120 个交易日，避免全样本分位的前视。
-    # pre20 的阈值来自过去 120 个交易日可买信号的 pooled 20% 分位；
-    # n_lu 的阈值来自过去 120 个交易日全市场涨停家数的 80% 分位。
+    # 滚动阈值：过去 120 个交易日的 pre20 20% 分位与 n_lu 80% 分位
     nlu_series = d.groupby('ci')['lu'].sum().reindex(range(len(cal))).fillna(0.0).values
     by_day = fill.groupby('ci')['pre20'].apply(list).to_dict()
     roll_th = {}

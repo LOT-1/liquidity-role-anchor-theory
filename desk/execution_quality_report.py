@@ -10,7 +10,6 @@
 用法：
   python execution_quality_report.py
   python execution_quality_report.py --out research/v23/live_execution_quality_latest.json
-只读审计日志，不改任何生产文件。
 """
 from __future__ import print_function
 

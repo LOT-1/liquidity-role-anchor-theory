@@ -4,7 +4,7 @@
 问题：当前 GAP_LO=-6%。理论 v0.2 指出执行楔子 δ=f·g 随 gap 深度线性放大，
 极端深跳空在纸面口径下收益高，但在 f>0 时最脆弱。本脚本扫描 GAP_LO，
 看削掉极端深跳空能否提高执行感知下的收益，并检验逐日差异显著性。
-输出：research/v23/execution_aware_gap_tests.json。只读。
+输出：research/v23/execution_aware_gap_tests.json。
 """
 from __future__ import print_function
 

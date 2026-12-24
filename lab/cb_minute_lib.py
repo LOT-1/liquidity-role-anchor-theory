@@ -1,8 +1,7 @@
 # coding=utf-8
-"""v30 公共库：99 日分钟面板、严格滞后特征与 RRST 打分的公开可复现镜像。
+"""v30 分钟面板公共库。
 
-仅用于复现论文 / research/v30 的派生结果，不连接交易接口，不含任何原始行情。
-运行前设置 CB_MIN_PATH 指向 cb_min_all.parquet（列：sym,date,hhmm,o,h,l,c,amt）。
+CB_MIN_PATH 指向 cb_min_all.parquet（列：sym,date,hhmm,o,h,l,c,amt）。
 """
 from __future__ import print_function
 import math, os

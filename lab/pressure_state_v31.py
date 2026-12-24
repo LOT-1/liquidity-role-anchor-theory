@@ -1,9 +1,7 @@
 # coding=utf-8
-"""v31：经济层 H26/H27 的首次代理检验——开盘卖压、后续修复与市场状态。
+"""v31: H26/H27 的开盘卖压、后续修复与市场状态检验。
 
-仅使用公开复现实验允许的派生数据；运行前设置 CB_MIN_PATH 指向 cb_min_all.parquet。
-输出 research/v31/pressure_state_v31.json。原始行情不随仓库公开。
-这是 B 级同源样本探索性检验，不是因果识别，也不授权修改生产参数。
+CB_MIN_PATH 指向 cb_min_all.parquet，输出 research/v31/pressure_state_v31.json。
 """
 from __future__ import print_function
 import os, sys, json, math
@@ -281,7 +279,7 @@ def main():
                                    ret5=('ret5','mean'), cont1=('cont1','mean'), cont5=('cont5','mean'),
                                    open1030=('open_1030','mean')).reset_index().to_dict('records')
 
-    # 生产 top5 篮子：按首分钟/前5分钟卖压分组的净收益（仅描述，不能直接作为入场条件）
+    # 生产 top5 篮子：按首分钟/前5分钟卖压分组的净收益
     picks, pdate = build_picks(t, R)
     pick_keys = set()
     for day, pp in zip(pdate, picks):
@@ -301,8 +299,7 @@ def main():
     state_tab = c.groupby(['stress_bin','neg_sign']).agg(n=('cont1','size'), cont1=('cont1','mean'),
                                                           cont5=('cont5','mean'), ret1030=('open_1030','mean')).reset_index().to_dict('records')
 
-    # 简单可执行性探针：09:35 收盘买入，10:30 卖出；仍按生产复合分选前5（不使用未来）
-    # 需要 09:35 之前的信息：用 gap/mom5/amt20 原生产分不变；这里只测“等 5 分钟再买”的时间成本
+    # 等 5 分钟再买的成本：base 按开盘买，delay 按 09:35 买
     base_daily = []
     delay_daily = []
     for day, pp in zip(pdate, picks):

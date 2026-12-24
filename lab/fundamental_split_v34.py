@@ -1,27 +1,8 @@
 # coding=utf-8
-"""v34 全样本复核：985 只转债 × 900 只正股，H25 对生存者偏差的检验。
+"""v34: H25 全样本复核。
 
-公开仓库不存原始行情。运行前设置：
-  CB_DAILY_DIR  —— 可转债日线 CSV 目录（字段 symbol,open,high,low,close,amount,pre_close,bob）
-  CB_STOCK_DIR  —— 正股日线 CSV 目录，文件名为六位股票代码；字段至少含 date,open,close，
-                   以及 pre_close 或 chg（二者之一）
-  CB_STOCK_MAP  —— 可转债代码到正股代码的映射 CSV（默认 research/v33/cb_stock_map.csv）
-
-方法（全部为收盘代理人 B 级探索性证据）：
-- 生产口径候选带：昨收 90--250、前 20 日均额 >= 2e7、昨日振幅 <= 20%、
-  前日收益 >= -5%、前 5 日动量存在，且当日跳空在 [-6%, -0.2%]。
-- A = -gap > 0 为低开深度；u = 正股开盘跳空（正股开盘/正股昨收 - 1）为隔夜基本面修正代理。
-- 仅保留 |u| <= 11% 的样本，剔除除权异常与极端数据错误。
-- Fama--MacBeth 日度横截面回归（每日候选数 >= 10，Newey--West(5)）：
-    M1: R ~ 1 + A
-    M2: R ~ 1 + A + u
-    M3: R ~ 1 + A + u + prev_mom5 + log(prev_amt20) + prev_range + pre_close
-    M4: R ~ 1 + A + u + A*u
-    M5: R ~ 1 + A + u + A*u + controls
-  检验 H25：先核对原 H25 强版本（控制 u 后 A 系数下降、A*u > 0）是否成立，
-  再用命题 24 的遗漏变量偏误恒等式解释系数变化，并以按 u 分组双排序区分
-  水平效应（H25a）与条件斜率/相对选择（H25b）。
-- 双排序：每日按 u 分五组，各组内按 A 取前 5 只，计算毛收益、同组候选带等权收益与相对超额。
+环境变量：CB_DAILY_DIR、CB_STOCK_DIR、CB_STOCK_MAP。
+候选带与回归设定同 v33；样本扩展为 985 只转债 × 900 只正股。
 """
 from __future__ import print_function
 

@@ -3,7 +3,7 @@
 
 样本：v21.5 干净口径 99 个交易日（2026-07-15 ~ 2026-12-08），top5，10bp 成本，
       10:30 收盘出场；另用 5 日 3 秒 tick（与分钟重叠 3 日、56 只、168 券日）验证执行楔子。
-输出：research/v23/execution_boundary_tests.json。只读数据，不改生产。
+输出：research/v23/execution_boundary_tests.json。
 """
 from __future__ import print_function
 

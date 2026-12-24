@@ -1,24 +1,9 @@
 # coding=utf-8
-"""v35 分歧锚边界检验：985 只转债 × 900 只正股，H30 的探索性日线代理检验。
+"""v35: H30 分歧锚边界检验。
 
-公开仓库不存原始行情。运行前设置：
-  CB_DAILY_DIR  —— 可转债日线 CSV 目录
-  CB_STOCK_DIR  —— 正股日线 CSV 目录
-  CB_STOCK_MAP  —— 可转债代码到正股代码的映射 CSV（默认 research/v35/cb_stock_map.csv）
-
-定义：
-  A = -gap_CB > 0（转债低开深度，百分点）
-  u = gap_stock（正股开盘跳空，百分点）
-  D = u + A = gap_stock - gap_CB（股债开盘分歧，百分点）
-  B = |D|（绝对分歧）
-
-检验 H30：
-  H30a 水平：控制 A 后，B 越高，收盘相对开盘收益越低。
-  H30b 条件斜率：A 的条件斜率随 B 呈单峰，在最高 B 组趋近于零。
-  H30c 选择溢价：按 B 五等分，组内取 A 前 5 只，相对同组候选带的超额随 B 收窄。
-
-方法沿用 v34：生产口径候选带，|u| <= 11%，每日至少 10 只候选，
-Fama--MacBeth 日度横截面回归，Newey--West(5)。全部为收盘锚定 B 级探索性证据。
+环境变量：CB_DAILY_DIR、CB_STOCK_DIR、CB_STOCK_MAP。
+A=-gap_CB，u=gap_stock，D=gap_stock-gap_CB，B=|D|。
+候选带：|u|<=11%，每日至少 10 只；Fama-MacBeth 日度横截面回归，Newey-West(5)。
 """
 from __future__ import print_function
 

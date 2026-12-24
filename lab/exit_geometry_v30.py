@@ -1,13 +1,9 @@
 # coding=utf-8
-"""v30 退出几何与权重稳健性：99 日分钟样本上的固定/路径依赖退出规则。
+"""v30: 99 日分钟样本上的固定与路径依赖退出规则。
 
-公开仓库不存原始行情。运行前设置 CB_MIN_PATH 指向 cb_min_all.parquet。
-输出：research/v30/exit_geometry_v30.json
-
-口径：与 v26/v28 一致，09:25 定盘 open 买，扣 10bp；选券为生产镜像
-（0.4*z(-gap)+0.4*z(mom5)+0.2*z(amt20)，RRST gamma=0.30, Lh=40, k=3）。
-1 分钟 bar 的 10:30 退出沿用 bt_clean 的严格早于 10:30 收盘口径，以便与
-v26/v28 的 0.5520%/日基线逐日对齐。
+CB_MIN_PATH 指向 cb_min_all.parquet，输出 research/v30/exit_geometry_v30.json。
+选券：0.4*z(-gap)+0.4*z(mom5)+0.2*z(amt20)，RRST gamma=0.30，Lh=40，k=3；
+09:25 开盘买入，扣 10bp。
 """
 from __future__ import print_function
 import os, sys, json, math

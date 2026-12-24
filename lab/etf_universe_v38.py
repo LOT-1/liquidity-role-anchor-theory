@@ -1,9 +1,7 @@
 # coding=utf-8
-"""v38: 宽基 ETF 样本、退市样本与多资产趋势鲁棒性检验（理论 v3.0 实证附录）。
+"""v38: 宽基 ETF 样本与趋势鲁棒性检验。
 
-数据：本地 ETF 日线缓存（eob/open/close/high/low/volume）。运行前设置：
-  ETF_DATA_DIR  —— ETF 日线 CSV 目录（默认 data 子目录，或通过 --data-dir 指定）
-本脚本只做 B 级探索性研究，不修改任何生产策略、参数、TAG 或账户。
+ETF_DATA_DIR 或 --data-dir 指向 ETF 日线 CSV 目录。
 """
 from __future__ import print_function
 

@@ -1,19 +1,8 @@
 # coding=utf-8
-"""v39: 涨停接力的可见收益与 T+1 可执行收益。
+"""v39: 涨停接力的纸面收益与 T+1 可执行收益。
 
-数据：A 股日线面板（code, date, open, close, high, low, volume, amount, pct, isST）。
-口径：
-  - 2022-01-01 至 2026-12-16；剔除价格、成交量为非正的行；
-  - 上市/面板内不足 60 个交易日的样本不进入信号；
-  - 涨停：pct 位于该板块涨停阈值附近且收盘等于最高价（封板到收盘）；
-  - 信号日为 t，纸面收益为 close_t -> close_{t+1}；
-  - 隔日为 open_{t+1}/close_t - 1，日内为 close_{t+1}/open_{t+1} - 1；
-  - T+1 可执行收益为 open_{t+1} -> open_{t+2}（t+1 开盘买入，t+2 开盘卖出）；
-  - 若 t+1 开盘已封涨停（gap >= 涨停阈值 - 0.6%），视为无法在开盘买入；
-  - 成本按单边/往返口径另列，不改变信号与成交价。
-
-用法：
-  python lab/limit_up_execution_v39.py --data data/panel.parquet
+样本为 2022-01-01 至 2026-12-16 的 A 股日线面板，剔除价格或成交量非正的行。
+信号日 t 收盘封板；纸面收益 close_t -> close_{t+1}，可执行收益 open_{t+1} -> open_{t+2}。
 """
 from __future__ import print_function
 

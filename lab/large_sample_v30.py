@@ -1,11 +1,7 @@
 # coding=utf-8
-"""v30 大样本复核：生产口径（昨收 90-250）+ 权重稳定性 + 随机选券安慰剂。
+"""v30: 生产昨收口径下的可转债日线复核、权重稳定性与随机选券安慰剂。
 
-公开仓库不存原始行情。运行前设置 CB_DAILY_DIR 指向可转债日线 CSV 目录：
-  symbol,open,high,low,close,amount,pre_close,bob
-
-与 v29 的口径差异：v29 用 open 90-250 过滤，生产 `_universe` 用昨收
-（日线 pre_close）90-250；本脚本改为生产口径。其余过滤与严格滞后特征不变。
+CB_DAILY_DIR 指向可转债日线 CSV 目录。与 v29 的差别是价格过滤改用昨收。
 """
 from __future__ import print_function
 import glob, json, os, sys

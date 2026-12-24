@@ -1,16 +1,8 @@
 # coding=utf-8
-"""v29 大样本检验：2019-2026 可转债日线面板 + 107 日分钟桥接。
+"""v29: 2019-2026 可转债日线面板与 107 日分钟桥接。
 
-公开仓库不包含原始行情。运行前设置：
-  CB_DAILY_DIR  —— 含 *.csv 的可转债日线目录（字段 symbol,open,high,low,close,volume,amount,pre_close,bob）
-  CB_MIN_PATH   —— cb_min_all.parquet（字段 sym,date,hhmm,o,c）
-
-输出：
-  research/v29/large_sample_daily.json
-  research/v29/minute_bridge.json
-
-所有特征严格滞后（shift 1 / 滚动窗口先 shift），不使用未来信息。
-日线代理只度量 open→close；10:30 真实执行窗口只在分钟重叠样本上单独度量。
+环境变量：CB_DAILY_DIR（可转债日线 CSV 目录）、CB_MIN_PATH（cb_min_all.parquet）。
+输出 research/v29/large_sample_daily.json 与 minute_bridge.json。
 """
 from __future__ import print_function
 import glob, json, os, sys

@@ -1,11 +1,7 @@
 # coding=utf-8
-"""v1.4 阈值曲线实验：命题 14 的等价形式、日聚类 bootstrap 与分半可迁移性。
+"""v1.4: 命题 14 的阈值曲线、日聚类 bootstrap 与分半检验。
 
-数据与 v1.2 完全同源：99 日 top5，分钟路径触价反事实，10bp 总成本，10:30 退出。
-本脚本只读数据，输出 research/v28/threshold_curves.json；不修改生产文件。
-
-用法：
-    CB_MIN_PATH=/path/to/cb_min_all.parquet python lab/threshold_curves.py
+数据同 v1.2：99 日 top5，10bp 总成本，10:30 退出，输出 research/v28/threshold_curves.json。
 """
 from __future__ import print_function
 
@@ -268,7 +264,7 @@ def main():
     second = curve_rows(s2)
     dec = decomposition_halves(first, second)
 
-    # g 四分位（按全样本 g 排序分组；仅作描述性异质性，不是独立样本外检验）
+    # g 四分位（按全样本 g 排序分组）
     sq = s.copy()
     sq['g_q'] = pd.qcut(sq['g'], 4, labels=False, duplicates='drop')
     quartiles = []
