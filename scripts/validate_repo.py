@@ -39,6 +39,7 @@ REQUIRED = [
     'theory/封板的形状_日线封板形态与成交选择_v3.3_20261224.md',
     'theory/封板的强度_连续梯度与成交选择_v3.4_20261224.md',
     'theory/流派理论与战法_可检验谱系_v3.5_20261224.md',
+    'theory/净优势的边界_低风险溢价的来源成本与容量_v3.6_20261224.md',
     'theory/投资思想综合与市场认识论_v2.7_20261223.md',
     'theory/投资思想综合与市场认识论_v2.8_20261223.md',
     'theory/理论精要_v1.0_20261220.md',
@@ -66,6 +67,7 @@ REQUIRED = [
     'theory/理论精要_v3.3_20261224.md',
     'theory/理论精要_v3.4_20261224.md',
     'theory/理论精要_v3.5_20261224.md',
+    'theory/理论精要_v3.6_20261224.md',
     'reading/书目索引_v1.0_20261223.md',
     'docs/公开审阅与复现指南.md',
     'docs/全面检查核验记录_v1.2.2.md',
@@ -123,6 +125,8 @@ REQUIRED = [
     'research/v42/limit_up_strength_v42.json',
     'research/v43/README.md',
     'research/v43/strategy_league_v43.json',
+    'research/v44/README.md',
+    'research/v44/low_risk_premium_v44.json',
     'lab/README.md',
     'lab/frontier_lab.py',
     'lab/threshold_curves.py',
@@ -143,6 +147,7 @@ REQUIRED = [
     'lab/limit_up_seal_v41.py',
     'lab/limit_up_strength_v42.py',
     'lab/strategy_league_v43.py',
+    'lab/strategy_edge_v44.py',
     'desk/theory_v1_tests.py', 'desk/theory_v1_1_tests.py', 'desk/theory_v1_2_tests.py',
     'desk/theory_v1_2_robustness.py',
     'paper/README.md', 'paper/main.tex', 'paper/build_tables.py',
@@ -1594,6 +1599,113 @@ def check_v43(errors):
             errors.append('lab/README.md missing v3.5 token: %s' % token)
 
 
+def check_v44(errors):
+    """校验 v3.6 净优势论文、精要、v44 结果与目录入口。"""
+    doc_path = os.path.join(ROOT, 'theory', '净优势的边界_低风险溢价的来源成本与容量_v3.6_20261224.md')
+    if not os.path.isfile(doc_path):
+        errors.append('missing v3.6 theory document')
+        return
+    doc = io.open(doc_path, encoding='utf-8').read()
+    for token in ('v3.6', 'H54', 'H58', '5,396,912', '0.887', '116.5bp', '36.3bp',
+                  '10.7bp', '+0.199%', '+0.196%', '+0.902%', '-0.167%',
+                  '1.79 / 14.15 / 28.10', 'B 级'):
+        if token not in doc:
+            errors.append('v3.6 theory document missing token: %s' % token)
+    for pat in (r'不是[^。；\n]{0,24}而是', r'并非[^。；\n]{0,24}而是', r'——'):
+        if re.search(pat, doc):
+            errors.append('v3.6 theory document has template pattern: %s' % pat)
+    brief_path = os.path.join(ROOT, 'theory', '理论精要_v3.6_20261224.md')
+    if not os.path.isfile(brief_path):
+        errors.append('missing v3.6 brief')
+    else:
+        brief = io.open(brief_path, encoding='utf-8').read()
+        for token in ('v3.6', 'H54', 'H58', '0.887', '116.5bp', '36.3bp', '10.7bp',
+                      '+0.199%', '1.82', 'B'):
+            if token not in brief:
+                errors.append('v3.6 brief missing token: %s' % token)
+        for pat in (r'不是[^。；\n]{0,24}而是', r'并非[^。；\n]{0,24}而是', r'——'):
+            if re.search(pat, brief):
+                errors.append('v3.6 brief has template pattern: %s' % pat)
+    r44_path = os.path.join(ROOT, 'research', 'v44', 'README.md')
+    if not os.path.isfile(r44_path):
+        errors.append('missing v44 README')
+    else:
+        r44 = io.open(r44_path, encoding='utf-8').read()
+        for token in ('v44.0', '5,396,912', '0.887', '116.5bp', 'B（探索性'):
+            if token not in r44:
+                errors.append('v44 README missing token: %s' % token)
+    j_path = os.path.join(ROOT, 'research', 'v44', 'low_risk_premium_v44.json')
+    if not os.path.isfile(j_path):
+        errors.append('missing v44 JSON')
+    else:
+        try:
+            obj = json.loads(io.open(j_path, encoding='utf-8').read())
+            if obj.get('version') != 'v44.0':
+                errors.append('v44 JSON version mismatch')
+            if obj.get('evidence_grade') != 'B':
+                errors.append('v44 JSON evidence_grade mismatch')
+            sample = obj.get('sample', {})
+            for key, want in (('n_days', 1200), ('n_stocks', 5210), ('n_rows', 5396912),
+                              ('n_rebalance_dates', 240), ('n_clean_excluded', 36175)):
+                if sample.get(key) != want:
+                    errors.append('v44 sample %s=%r expected %r' % (key, sample.get(key), want))
+            if abs(obj.get('correlations', {}).get('pstd20_r', {}).get('log_price_r', 0) - 0.887) > 1e-6:
+                errors.append('v44 pstd20/log_price correlation mismatch')
+            base = obj.get('baseline', {})
+            for key, ex, t in (('vol20_low20', 0.000439, 0.85), ('turn20_low20', 0.001985, 4.29)):
+                got = base.get(key, {})
+                if abs(got.get('excess_mean', 0) - ex) > 2e-5:
+                    errors.append('v44 baseline %s excess mismatch' % key)
+                if abs(got.get('excess_t', 0) - t) > 0.03:
+                    errors.append('v44 baseline %s t mismatch' % key)
+            m6 = obj.get('fm', {}).get('models', {}).get('M6_vol_turn20_controls', {}).get('terms', {})
+            if abs(m6.get('low_vol', {}).get('mean_pct', 0) + 0.1669) > 2e-3:
+                errors.append('v44 FM M6 low_vol mismatch')
+            if abs(m6.get('low_turn20', {}).get('mean_pct', 0) - 0.9017) > 2e-3:
+                errors.append('v44 FM M6 low_turn20 mismatch')
+            ports = obj.get('portfolios', {})
+            lt = ports.get('low_turn20', {})
+            for key, want, tol in (('breakeven_oneway_bp', 116.5, 0.3), ('ann_return', 0.1612, 0.002),
+                                   ('sharpe', 0.807, 0.01), ('turnover_avg_excl_first', 0.084, 0.002),
+                                   ('capacity_yi_median_of_min', 1.79, 0.05),
+                                   ('capacity_yi_median_of_p25', 14.15, 0.1),
+                                   ('capacity_yi_median_of_med', 28.10, 0.1)):
+                if abs(lt.get(key, 0) - want) > tol:
+                    errors.append('v44 low_turn20 %s mismatch: %r vs %r' % (key, lt.get(key), want))
+            lv = ports.get('low_vol20', {})
+            if abs(lv.get('breakeven_oneway_bp', 0) - 10.7) > 0.3:
+                errors.append('v44 low_vol20 breakeven mismatch')
+            if abs(ports.get('low_turn1', {}).get('breakeven_oneway_bp', 0) - 36.3) > 0.3:
+                errors.append('v44 low_turn1 breakeven mismatch')
+            bw = obj.get('benchmark_weekly', {})
+            if abs(bw.get('ann_return', 0) - 0.0403) > 0.002:
+                errors.append('v44 benchmark weekly annual return mismatch')
+        except (KeyError, TypeError, IndexError, ValueError) as exc:
+            errors.append('v44 JSON missing field: %s' % exc)
+    readme = io.open(os.path.join(ROOT, 'README.md'), encoding='utf-8').read()
+    for token in ('v3.6.0', '净优势的边界_低风险溢价的来源成本与容量_v3.6_20261224.md',
+                  '理论精要_v3.6_20261224.md', 'research/v44/README.md'):
+        if token not in readme:
+            errors.append('README missing v3.6 token: %s' % token)
+    theory_index = io.open(os.path.join(ROOT, 'theory', 'README.md'), encoding='utf-8').read()
+    for token in ('v3.6.0', '净优势的边界_低风险溢价的来源成本与容量_v3.6_20261224.md',
+                  '理论精要_v3.6_20261224.md', 'research/v44/README.md'):
+        if token not in theory_index:
+            errors.append('theory/README.md missing v3.6 token: %s' % token)
+    research_index = io.open(os.path.join(ROOT, 'research', 'README.md'), encoding='utf-8').read()
+    for token in ('v44/', 'strategy_edge_v44', 'B（探索性'):
+        if token not in research_index:
+            errors.append('research/README.md missing v3.6 token: %s' % token)
+    lab_readme = io.open(os.path.join(ROOT, 'lab', 'README.md'), encoding='utf-8').read()
+    for token in ('strategy_edge_v44.py', 'low_risk_premium_v44.json'):
+        if token not in lab_readme:
+            errors.append('lab/README.md missing v3.6 token: %s' % token)
+    roadmap = io.open(os.path.join(ROOT, 'ROADMAP.md'), encoding='utf-8').read()
+    for token in ('v3.6', 'v44', 'H54', 'H58'):
+        if token not in roadmap:
+            errors.append('ROADMAP.md missing v3.6 token: %s' % token)
+
+
 def check_v29(errors):
     """校验 v2.9 组合执行边界、容量判据、经验总结与目录索引一致。"""
     v29_path = os.path.join(ROOT, 'theory', '流动性角色与锚定价差理论_v2.9_20261224.md')
@@ -1715,6 +1827,7 @@ def main():
     check_v41(errors)
     check_v42(errors)
     check_v43(errors)
+    check_v44(errors)
     check_v36(errors)
     check_v16_shadow(errors)
     files = sorted(walk_files())

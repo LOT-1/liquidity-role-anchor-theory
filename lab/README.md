@@ -78,6 +78,16 @@ python lab/limit_up_strength_v42.py --data data/panel.parquet --out research/v42
 python lab/strategy_league_v43.py --data data/panel.parquet --out research/v43/strategy_league_v43.json
 ```
 
+## `strategy_edge_v44.py`
+
+- 读取与 v39–v43 同源的 A 股日线面板（需要 `open`、`high`、`low`、`close`、`amount`、`turnover`、`pct`、`isST` 等列），默认 `data/panel.parquet`；样本为 2022-01-01 至 2026-12-16，剔除 ST、停牌、上市未满 60 日的行，并剔除单日绝对涨跌幅超过 25% 的除权异常记录及其前 60 日、后 6 日窗口。
+- 同时构造 `pstd20`（20 日收盘价标准差）、`vol20`（20 日收益率标准差）、`turn1`（信号日换手）与 `turn20`（20 日平均换手），并按 20% 分位形成低组与综合防守组；统计定义相关性、日度重叠 cohort 超额、10 日块 bootstrap、5×5 双重排序、Fama-MacBeth 截面回归（NW lag 5）、成交额分层、周频可执行组合、成本敏感性、分年结果与 5% ADV 容量估算。
+- 写出 `research/v44/low_risk_premium_v44.json`；依赖 Python 3.9+、NumPy、pandas、pyarrow。公开仓库不含原始行情；全部为 B 级探索性结果，不修改生产参数。
+
+```bash
+python lab/strategy_edge_v44.py --data data/panel.parquet --out research/v44/low_risk_premium_v44.json
+```
+
 ## `frontier_lab.py`
 
 - 读取 `research/v26/execution_frontier.json`，按命题 14 重写 v1.2 执行前沿的阈值与差距，核对符号一致性。
