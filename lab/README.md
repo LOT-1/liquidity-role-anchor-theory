@@ -88,6 +88,16 @@ python lab/strategy_league_v43.py --data data/panel.parquet --out research/v43/s
 python lab/strategy_edge_v44.py --data data/panel.parquet --out research/v44/low_risk_premium_v44.json
 ```
 
+## `limit_up_path_v45.py`
+
+- 读取与 v39–v44 同源的 A 股日线面板，默认 `data/panel.parquet`；复用 v39 的涨停信号与 t+1 可买定义、v40 的状态面板与字段、v41 的一字板口径，样本为 2022-01-01 至 2026-12-16、1,200 个交易日、63,175 个完整信号。
+- 在 t 日收盘后把首板与全样本分为水下长阳、水上短阳、水上长阳、一字板、开盘涨停后开板五类；计算 mae5、mfe5、close5_ret、exec5（t+1 开盘买入、t+6 开盘卖出）、跌破前低、跌破信号日低点、连续两日放量出逃事件、事件后 `post3_ret`、Fama-MacBeth 截面回归（M1 事前状态、M2 加封板日流动性）、日期固定效应回归、10 日块 bootstrap、事件退出规则、一字板前低止损、时间分段与成本敏感性。
+- 写出 `research/v45/limit_up_path_v45.json`；依赖 Python 3.9+、NumPy、pandas、pyarrow。公开仓库不含原始行情；全部为 B 级探索性结果，不修改生产参数。`abovewater_short` 阈值取全样本水上盘中封板样本 `close/open - 1` 中位数 8.87%，属于样本内描述性切分。
+
+```bash
+python lab/limit_up_path_v45.py --data data/panel.parquet --out research/v45/limit_up_path_v45.json
+```
+
 ## `frontier_lab.py`
 
 - 读取 `research/v26/execution_frontier.json`，按命题 14 重写 v1.2 执行前沿的阈值与差距，核对符号一致性。
@@ -198,4 +208,4 @@ export CB_STOCK_MAP=/path/to/research/v35/cb_stock_map.csv
 python lab/anchor_elasticity_v36.py
 ```
 
-全部脚本的合成/实测参数边界见各自输出 JSON 与 `research/v27`、`research/v28`、`research/v29`、`research/v30`、`research/v31`、`research/v32`、`research/v33`、`research/v34`、`research/v35`、`research/v36`、`research/v37`、`research/v38`、`research/v39`、`research/v40`、`research/v41`、`research/v42`、`research/v43` 说明；均不构成投资建议，也不修改生产参数。
+全部脚本的合成/实测参数边界见各自输出 JSON 与 `research/v27`、`research/v28`、`research/v29`、`research/v30`、`research/v31`、`research/v32`、`research/v33`、`research/v34`、`research/v35`、`research/v36`、`research/v37`、`research/v38`、`research/v39`、`research/v40`、`research/v41`、`research/v42`、`research/v43`、`research/v44`、`research/v45` 说明；均不构成投资建议，也不修改生产参数。

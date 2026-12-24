@@ -40,6 +40,7 @@ REQUIRED = [
     'theory/封板的强度_连续梯度与成交选择_v3.4_20261224.md',
     'theory/流派理论与战法_可检验谱系_v3.5_20261224.md',
     'theory/净优势的边界_低风险溢价的来源成本与容量_v3.6_20261224.md',
+    'theory/涨停前路径_成本分布与回踩容忍_v3.7_20261225.md',
     'theory/投资思想综合与市场认识论_v2.7_20261223.md',
     'theory/投资思想综合与市场认识论_v2.8_20261223.md',
     'theory/理论精要_v1.0_20261220.md',
@@ -68,6 +69,7 @@ REQUIRED = [
     'theory/理论精要_v3.4_20261224.md',
     'theory/理论精要_v3.5_20261224.md',
     'theory/理论精要_v3.6_20261224.md',
+    'theory/理论精要_v3.7_20261225.md',
     'reading/书目索引_v1.0_20261223.md',
     'docs/公开审阅与复现指南.md',
     'docs/全面检查核验记录_v1.2.2.md',
@@ -127,6 +129,8 @@ REQUIRED = [
     'research/v43/strategy_league_v43.json',
     'research/v44/README.md',
     'research/v44/low_risk_premium_v44.json',
+    'research/v45/README.md',
+    'research/v45/limit_up_path_v45.json',
     'lab/README.md',
     'lab/frontier_lab.py',
     'lab/threshold_curves.py',
@@ -148,6 +152,7 @@ REQUIRED = [
     'lab/limit_up_strength_v42.py',
     'lab/strategy_league_v43.py',
     'lab/strategy_edge_v44.py',
+    'lab/limit_up_path_v45.py',
     'desk/theory_v1_tests.py', 'desk/theory_v1_1_tests.py', 'desk/theory_v1_2_tests.py',
     'desk/theory_v1_2_robustness.py',
     'paper/README.md', 'paper/main.tex', 'paper/build_tables.py',
@@ -1709,6 +1714,128 @@ def check_v44(errors):
             errors.append('ROADMAP.md missing v3.6 token: %s' % token)
 
 
+def check_v45(errors):
+    """校验 v3.7 涨停前路径论文、精要、v45 结果与目录入口。"""
+    doc_path = os.path.join(ROOT, 'theory', '涨停前路径_成本分布与回踩容忍_v3.7_20261225.md')
+    if not os.path.isfile(doc_path):
+        errors.append('missing v3.7 theory document')
+        return
+    doc = io.open(doc_path, encoding='utf-8').read()
+    for token in ('v3.7', 'H59', 'H62', 'H63', 'H66', '1,200', '63,175', '48,893',
+                  '44,944', '-7.54%', '-6.62%', '-7.22%', '-10.79%', '-3.68%',
+                  '52.02%', '+0.70%', '+16.40%', '+0.32%', '-0.04%', '-1.49%',
+                  't=-3.87', '+0.07%', '+3.26%', '10.31', '+0.58%', '-3.66%',
+                  '19.92%', '-12.05%', '0.95%', '8.87%', '证据等级：B'):
+        if token not in doc:
+            errors.append('v3.7 theory document missing token: %s' % token)
+    for pat in (r'不是[^。；\n]{0,24}而是', r'并非[^。；\n]{0,24}而是', r'——'):
+        if re.search(pat, doc):
+            errors.append('v3.7 theory document has template pattern: %s' % pat)
+    brief_path = os.path.join(ROOT, 'theory', '理论精要_v3.7_20261225.md')
+    if not os.path.isfile(brief_path):
+        errors.append('missing v3.7 brief')
+    else:
+        brief = io.open(brief_path, encoding='utf-8').read()
+        for token in ('v3.7', 'H63', 'H66', '-7.54%', '-6.62%', '-7.22%', '-10.79%',
+                      '52.02%', '+16.40%', '+0.07%', '0.57', '-3.66%', '-3.02%', 'B'):
+            if token not in brief:
+                errors.append('v3.7 brief missing token: %s' % token)
+        for pat in (r'不是[^。；\n]{0,24}而是', r'并非[^。；\n]{0,24}而是', r'——'):
+            if re.search(pat, brief):
+                errors.append('v3.7 brief has template pattern: %s' % pat)
+    r45_path = os.path.join(ROOT, 'research', 'v45', 'README.md')
+    if not os.path.isfile(r45_path):
+        errors.append('missing v45 README')
+    else:
+        r45 = io.open(r45_path, encoding='utf-8').read()
+        for token in ('v45.0', 'B（可复算探索性证据', '63,175', '44,944', '52.02%',
+                      'H59', 'H62', '-7.54%', '-3.68%'):
+            if token not in r45:
+                errors.append('v45 README missing token: %s' % token)
+        for pat in (r'不是[^。；\n]{0,24}而是', r'并非[^。；\n]{0,24}而是', r'——'):
+            if re.search(pat, r45):
+                errors.append('v45 README has template pattern: %s' % pat)
+    j_path = os.path.join(ROOT, 'research', 'v45', 'limit_up_path_v45.json')
+    if not os.path.isfile(j_path):
+        errors.append('missing v45 JSON')
+    else:
+        try:
+            obj = json.loads(io.open(j_path, encoding='utf-8').read())
+            if obj.get('version') != 'v45.0':
+                errors.append('v45 JSON version mismatch')
+            if obj.get('evidence_grade') != 'B':
+                errors.append('v45 JSON evidence_grade mismatch')
+            sample = obj.get('sample', {})
+            for key, want in (('n_days', 1200), ('n_signals', 63175), ('n_valid5', 62864),
+                              ('n_first', 48893), ('n_first_fill', 44944),
+                              ('n_days_valid5', 1135)):
+                if sample.get(key) != want:
+                    errors.append('v45 sample %s=%r expected %r' % (key, sample.get(key), want))
+            if abs(sample.get('fill_rate_first', 0) - 0.91923179) > 1e-5:
+                errors.append('v45 first fill rate mismatch')
+            ff = obj.get('class_table', {}).get('first_fill', {})
+            for key, col, want, tol in (
+                    ('underwater_long', 'mae5', -0.0754, 0.0005),
+                    ('abovewater_short', 'mae5', -0.0662, 0.0005),
+                    ('abovewater_long', 'mae5', -0.0650, 0.0005),
+                    ('one_word', 'mae5', -0.0722, 0.0005),
+                    ('open_broken', 'mae5', -0.1079, 0.0005),
+                    ('one_word', 'fill_exec5_net10', -0.0368, 0.0005)):
+                got = ff.get(key, {}).get(col)
+                if got is None or abs(got - want) > tol:
+                    errors.append('v45 class_table %s/%s mismatch: %r vs %r' % (key, col, got, want))
+            fa = obj.get('class_table', {}).get('first_all', {}).get('one_word', {})
+            if abs(fa.get('fill_rate', 0) - 0.5202) > 0.002:
+                errors.append('v45 first_all one_word fill_rate mismatch')
+            if abs(fa.get('mae5', 0) + 0.0323) > 0.0005:
+                errors.append('v45 first_all one_word mae5 mismatch')
+            fm = obj.get('fm_regression', {}).get('first_fill', {})
+            for model, name, want, tol in (
+                    ('mae5__pre', 'd_abovewater_short', 0.00319, 0.0003),
+                    ('mae5__seal', 'd_abovewater_short', -0.00040, 0.0003),
+                    ('mae5__pre', 'd_open_broken', -0.01490, 0.0004)):
+                term = fm.get(model, {}).get('coef', {}).get(name, {})
+                if abs(term.get('coef', 0) - want) > tol:
+                    errors.append('v45 FM %s/%s coef mismatch' % (model, name))
+            fe = obj.get('vol_exit_fe', {}).get('coef', {}).get('vol_exit_2_f', {})
+            if abs(fe.get('coef', 0) - 0.000738) > 0.00025:
+                errors.append('v45 vol_exit_fe event coef mismatch')
+            if abs(fe.get('t_cluster', 0) - 0.574) > 0.05:
+                errors.append('v45 vol_exit_fe event t mismatch')
+            stops = obj.get('one_word_support', {}).get('stop_rules', {})
+            for key, want in (('no_stop', -0.03678), ('prev_low', -0.03662),
+                              ('fixed_5pct', -0.03016)):
+                if abs(stops.get(key, {}).get('mean_net', 0) - want) > 0.0004:
+                    errors.append('v45 one_word stop %s mean_net mismatch' % key)
+            delta = obj.get('vol_exit_rule', {}).get('all', {}).get('delta', 0)
+            if abs(delta - 0.000738) > 0.00025:
+                errors.append('v45 vol_exit_rule delta mismatch')
+        except (KeyError, TypeError, IndexError, ValueError) as exc:
+            errors.append('v45 JSON missing field: %s' % exc)
+    readme = io.open(os.path.join(ROOT, 'README.md'), encoding='utf-8').read()
+    for token in ('v3.7.0', '涨停前路径_成本分布与回踩容忍_v3.7_20261225.md',
+                  '理论精要_v3.7_20261225.md', 'research/v45/README.md'):
+        if token not in readme:
+            errors.append('README missing v3.7 token: %s' % token)
+    theory_index = io.open(os.path.join(ROOT, 'theory', 'README.md'), encoding='utf-8').read()
+    for token in ('v3.7.0', '涨停前路径_成本分布与回踩容忍_v3.7_20261225.md',
+                  '理论精要_v3.7_20261225.md', 'research/v45/README.md'):
+        if token not in theory_index:
+            errors.append('theory/README.md missing v3.7 token: %s' % token)
+    research_index = io.open(os.path.join(ROOT, 'research', 'README.md'), encoding='utf-8').read()
+    for token in ('v45/', 'limit_up_path_v45', 'B（探索性'):
+        if token not in research_index:
+            errors.append('research/README.md missing v3.7 token: %s' % token)
+    lab_readme = io.open(os.path.join(ROOT, 'lab', 'README.md'), encoding='utf-8').read()
+    for token in ('limit_up_path_v45.py', 'limit_up_path_v45.json'):
+        if token not in lab_readme:
+            errors.append('lab/README.md missing v3.7 token: %s' % token)
+    roadmap = io.open(os.path.join(ROOT, 'ROADMAP.md'), encoding='utf-8').read()
+    for token in ('v3.7', 'v45', 'H59', 'H66'):
+        if token not in roadmap:
+            errors.append('ROADMAP.md missing v3.7 token: %s' % token)
+
+
 def check_v29(errors):
     """校验 v2.9 组合执行边界、容量判据、经验总结与目录索引一致。"""
     v29_path = os.path.join(ROOT, 'theory', '流动性角色与锚定价差理论_v2.9_20261224.md')
@@ -1831,6 +1958,7 @@ def main():
     check_v42(errors)
     check_v43(errors)
     check_v44(errors)
+    check_v45(errors)
     check_v36(errors)
     check_v16_shadow(errors)
     files = sorted(walk_files())
