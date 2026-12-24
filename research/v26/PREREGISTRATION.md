@@ -42,7 +42,7 @@ $$
 
 $$
 W_i^\ast=\frac{P_{i,10:30}}{L_i}-1-c,\qquad
-E[W^\ast\mid F=1]-E[W^\ast]=\frac{\operatorname{Cov}(F,W^\ast)}{P(F=1)}.
+E[W^\ast\mid F=1]-E[W^\ast]=\frac{\mathrm{Cov}(F,W^\ast)}{P(F=1)}.
 $$
 
 报告成交率 $p$、条件均值、全候选潜在均值、选择项及其按交易日聚类/重抽的 95% 区间。检验恒等式误差不超过 $10^{-8}$。

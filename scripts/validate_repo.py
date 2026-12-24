@@ -238,6 +238,9 @@ def check_markdown(rel, text, errors):
             errors.append('odd inline $ count in ' + rel + ': ' + line.strip()[:80])
     if display_markers % 2:
         errors.append('unbalanced display math $$ in ' + rel)
+    for macro in ('\\operatorname', '\\DeclareMathOperator'):
+        if macro in text:
+            errors.append('GitHub-disallowed macro %s in %s' % (macro, rel))
     for m in re.finditer(r'\]\(([^)]+)\)', text):
         target = m.group(1).strip()
         if target.startswith(('http://', 'https://', 'mailto:', '#')):
@@ -1108,7 +1111,7 @@ def check_v32(errors):
     for token in ('v3.2.0', '命题 32（缺口链恒等式，C 级）',
                   '命题 33（事件等权—日度等权楔子，C 级）',
                   '1+R^{oo}_{t+1}=(1+R^{cc}_{t+1})',
-                  '\\bar r_E-\\bar r_D=\\frac{\\operatorname{Cov}_D(n_d,\\bar r_d)}{\\bar n}',
+                  '\\bar r_E-\\bar r_D=\\frac{\\mathrm{Cov}_D(n_d,\\bar r_d)}{\\bar n}',
                   '注意力租金', '三只时钟', '4.4\\times10^{-16}',
                   '+1.27%', '+0.32%', '69 个交易日',
                   '滚动阈值', '4,936', '+0.87%', '-0.09%',
