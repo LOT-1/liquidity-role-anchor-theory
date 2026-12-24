@@ -1,8 +1,8 @@
-# 流动性角色与锚定价差：中国可转债集合竞价的可执行边界
+# 看见的价格，取不到的收益：流动性、注意力与执行边界
 
-**Liquidity Roles and Anchor Spreads: Executable Boundaries in Chinese Convertible-Bond Opening Auctions**
+**Visible Prices, Unavailable Returns: Liquidity, Attention, and Execution Boundaries**
 
-*从可转债开盘竞价，到宽基 ETF 风险预算、A 股涨停接力、状态地形与封板形态。*
+*从可转债开盘竞价、宽基 ETF 风险预算，到 A 股涨停接力、状态依赖与封板形态；核心框架为流动性角色与锚定价差理论。*
 
 **版本：v3.3.0**（2026-12-24） · 定位：可证伪的工作假说、投资思想综合、初步实证与组合治理 · 文档许可：CC BY 4.0 · 代码许可：MIT
 
