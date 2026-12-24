@@ -252,6 +252,9 @@ def check_markdown(rel, text, errors):
             display_markers += 1
             continue
         clean = re.sub(r'`[^`]*`', '', line)
+        if rel != 'research/v30/PREREGISTRATION_v1_6.md' and (
+                '\\(' in clean or '\\)' in clean or '\\[' in clean or '\\]' in clean):
+            errors.append('GitHub-incompatible LaTeX delimiter in ' + rel + ': ' + line.strip()[:80])
         if '$$' in clean:
             errors.append('display math $$ must be on its own line in ' + rel)
         if clean.count('$') % 2:
