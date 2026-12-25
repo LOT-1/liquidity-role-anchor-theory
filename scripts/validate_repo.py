@@ -7,6 +7,7 @@ import io
 import json
 import os
 import re
+import subprocess
 import sys
 from urllib.parse import unquote
 
@@ -1994,6 +1995,7 @@ def main():
                             json.loads(ln)
                         except Exception as exc:
                             errors.append('invalid JSONL %s:%d: %s' % (rel, i, exc))
+    check_governance(errors)
     if errors:
         print('VALIDATION FAILED (%d)' % len(errors))
         for e in errors:
@@ -2001,6 +2003,32 @@ def main():
         return 1
     print('VALIDATION OK: %d text files, %d required files' % (checked, len(REQUIRED)))
     return 0
+
+
+def check_governance(errors):
+    """把试验账本与统计门控纳入推送前校验，防止门控代码被误删或绕过。"""
+    ledger = os.path.join(ROOT, 'research', 'trial_ledger.csv')
+    if not os.path.isfile(ledger):
+        errors.append('missing research/trial_ledger.csv')
+    else:
+        first = io.open(ledger, encoding='utf-8-sig').readline().strip()
+        if 'n_trials_so_far' not in first:
+            errors.append('trial_ledger.csv missing n_trials_so_far column')
+    gate = os.path.join(ROOT, 'lab', 'cpcv_gate.py')
+    if not os.path.isfile(gate):
+        errors.append('missing lab/cpcv_gate.py')
+    else:
+        try:
+            out = subprocess.check_output(
+                [sys.executable, gate, '--self-test'],
+                cwd=os.path.join(ROOT, 'lab'), stderr=subprocess.STDOUT, timeout=120)
+            obj = json.loads(out.decode('utf-8'))
+            expected = {'good_with_n': 'PASS', 'no_n_trials': 'FAIL', 'noise_with_n': 'FAIL'}
+            actual = {k: v.get('gate') for k, v in obj.items()}
+            if actual != expected:
+                errors.append('cpcv_gate self-test: unexpected gate status %s' % actual)
+        except Exception as exc:
+            errors.append('cpcv_gate self-test failed: %s' % exc)
 
 
 if __name__ == '__main__':
