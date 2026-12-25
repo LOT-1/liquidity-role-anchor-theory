@@ -38,6 +38,20 @@
 4. 区分探索性分析与确认性检验：探索性结果不得在同一数据上多次调参后宣称样本外有效。
 5. 脚本只读数据，输出 JSON 与可复现日志；不写入 token、账户、本机绝对路径、UUID 等敏感信息。
 
+## 4.1 试验账本与统计可信度门（v4.0 新增）
+
+- 每次新实验运行前必须在 `research/trial_ledger.csv` 追加一行，并按
+  `research/PREREGISTRATION_TEMPLATE_v1.md` 固定假设、样本期、成交与成本口径、
+  决策规则及 `n_trials_so_far`。运行后补写的标 `post_hoc`，不计入 A 级证据。
+- 历史 v29→v45 共有 18 个脚本版本，因当时未记账，`outcome` 统一标
+  `unrecorded_historical`，`n_trials_so_far` 留空。试验次数基线从 18 起，
+  不得清零重计；这些历史结果最多维持 B 级，不得升格 A 级。
+- 所有新候选策略族须经 `lab/cpcv_gate.py` 门控：显式输入 `n_trials`，
+  要求 `PBO < 0.05`、`DSR >= 0.95`、按日聚类 `t > 1.96` 且块状 bootstrap
+  95% 区间不含 0。未给出 `n_trials` 时门控直接 FAIL，不得以「近似显著」放行。
+- `lab/cpcv_gate.py` 对给定 OOS 收益序列做组合式重采样，不重新拟合参数；
+  因此它是 PBO/DSR 的必要门控，不能替代完整重训 CPCV。
+
 ## 5. 迭代流程
 
 ```text

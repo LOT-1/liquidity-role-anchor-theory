@@ -1,0 +1,19 @@
+﻿trial_id,date,hypothesis,script,params_json,sample_period,cost_model,decision_rule,n_trials_so_far,outcome
+HIST-v29,unrecorded,大样本下锚定价差基础检验,lab/large_sample_v29.py,,,,not_preregistered,,unrecorded_historical
+HIST-v30a,unrecorded,退出几何路径检验,lab/exit_geometry_v30.py,,,,not_preregistered,,unrecorded_historical
+HIST-v30b,unrecorded,大样本复算与口径修订,lab/large_sample_v30.py,,,,not_preregistered,,unrecorded_historical
+HIST-v31,unrecorded,压力状态与流动性角色,lab/pressure_state_v31.py,,,,not_preregistered,,unrecorded_historical
+HIST-v32,unrecorded,状态依赖检验,lab/state_dependence_v32.py,,,,not_preregistered,,unrecorded_historical
+HIST-v33,unrecorded,基本面分层初版,lab/fundamental_split_v33.py,,,,not_preregistered,,unrecorded_historical
+HIST-v34,unrecorded,基本面分层修订,lab/fundamental_split_v34.py,,,,not_preregistered,,unrecorded_historical
+HIST-v35,unrecorded,分歧与锚定价差,lab/disagreement_anchor_v35.py,,,,not_preregistered,,unrecorded_historical
+HIST-v36,unrecorded,锚弹性检验,lab/anchor_elasticity_v36.py,,,,not_preregistered,,unrecorded_historical
+HIST-v37,unrecorded,ETF 因子检验,lab/etf_factor_v37.py,,,,not_preregistered,,unrecorded_historical
+HIST-v38,unrecorded,ETF 股票池边界,lab/etf_universe_v38.py,,,,not_preregistered,,unrecorded_historical
+HIST-v39,unrecorded,涨停可执行性检验,lab/limit_up_execution_v39.py,,,,not_preregistered,,unrecorded_historical
+HIST-v40,unrecorded,涨停状态与情绪地形,lab/limit_up_state_v40.py,,,,not_preregistered,,unrecorded_historical
+HIST-v41,unrecorded,封板形态与成交选择,lab/limit_up_seal_v41.py,,,,not_preregistered,,unrecorded_historical
+HIST-v42,unrecorded,封板强度检验,lab/limit_up_strength_v42.py,,,,not_preregistered,,unrecorded_historical
+HIST-v43,unrecorded,多战法同口径对照,lab/strategy_league_v43.py,,,no_costs,not_preregistered,,unrecorded_historical
+HIST-v44,unrecorded,策略净优势边界,lab/strategy_edge_v44.py,,,,not_preregistered,,unrecorded_historical
+HIST-v45,unrecorded,涨停前路径与回踩容忍,lab/limit_up_path_v45.py,,,10bp,not_preregistered,,unrecorded_historical

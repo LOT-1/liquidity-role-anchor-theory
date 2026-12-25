@@ -1,6 +1,7 @@
 # local data and secrets
 *.parquet
 *.csv
+!research/trial_ledger.csv
 *.log
 .env
 .env.*

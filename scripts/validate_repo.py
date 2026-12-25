@@ -288,11 +288,18 @@ def check_python(rel, text, errors):
         errors.append('python syntax error in %s: %s' % (rel, exc))
 
 
-def sha256_file(path):
+BINARY_EXT = {'.pdf', '.png', '.jpg', '.jpeg', '.gif', '.zip', '.gz',
+              '.parquet', '.xlsx', '.xls', '.docx', '.pptx', '.bin', '.woff2'}
+
+
+def sha256_file(path, canonical_text=None):
+    """Canonical LF-normalized SHA-256 for text; raw bytes for binary artifacts."""
+    if canonical_text is None:
+        canonical_text = os.path.splitext(path)[1].lower() not in BINARY_EXT
     h = hashlib.sha256()
     with open(path, 'rb') as f:
         for chunk in iter(lambda: f.read(65536), b''):
-            h.update(chunk)
+            h.update(chunk.replace(b'\r\n', b'\n') if canonical_text else chunk)
     return h.hexdigest()
 
 

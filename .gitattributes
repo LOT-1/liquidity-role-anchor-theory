@@ -1,0 +1,13 @@
+# Keep text files LF-normalized in the repository so SHA-256 manifests are
+# deterministic across Windows and Linux checkouts.
+* text=auto eol=lf
+*.pdf binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.zip binary
+*.gz binary
+*.parquet binary
+*.xlsx binary
+*.docx binary

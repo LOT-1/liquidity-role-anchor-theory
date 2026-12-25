@@ -872,17 +872,20 @@ def main():
                 float(k), r['portfolio_daily']['mean_pct'], r['fill_rate_pct'],
                 r['trade_conditional_net_pct'], r['selection_term_pct']))
 
-    # Manifest
+    # Manifest: canonical LF-normalized SHA-256 for cross-platform reproducibility
+    def _lf_sha256(raw):
+        return hashlib.sha256(raw.replace(b'\r\n', b'\n')).hexdigest()
+
     sources = {}
     for rel in SOURCES:
         with open(os.path.join(RESEARCH, rel), 'rb') as f:
-            sources['research/' + rel] = hashlib.sha256(f.read()).hexdigest()
+            sources['research/' + rel] = _lf_sha256(f.read())
     outputs = {}
     for fn in sorted(os.listdir(OUT)):
         if fn == 'manifest.json' or not os.path.isfile(os.path.join(OUT, fn)):
             continue
         with open(os.path.join(OUT, fn), 'rb') as f:
-            outputs['paper/generated/' + fn] = hashlib.sha256(f.read()).hexdigest()
+            outputs['paper/generated/' + fn] = _lf_sha256(f.read())
     manifest = {
         'generator': 'paper/build_tables.py',
         'note': 'Generated deterministically from public JSON files; do not edit generated files by hand.',

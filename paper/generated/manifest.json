@@ -48,21 +48,21 @@
     "paper/generated/v32_quintiles.dat": "ee72b2748b091af98882f9da3de609efadf9a914288193bced66ae31be601077"
   },
   "sources_sha256": {
-    "research/v22/anchor_theory_tests.json": "9b4189337834ff8f43c8172aba141ad73c3a793521967a7c930126be870e8e34",
-    "research/v23/execution_aware_gap_tests.json": "5e6dab0fc5c18344cb0e13cef8f49ff664b8abb00d758b29a346667975c9fab7",
-    "research/v23/execution_boundary_tests.json": "913063d199e4f15ac38af44aa7a7128e0426e3ab2182b5ced4ac70dd37c74db4",
-    "research/v23/live_execution_quality_latest.json": "c88449df9b9e1d4df360225617e39e692002693bd0dc149cacb01423c2d7a0d2",
-    "research/v24/theory_extensions.json": "8bdcab18f04999e633945ddcf5daade4a586a74b656c9d25f0def65901c254af",
-    "research/v25/comparative_statics.json": "3709136c79dad9472bd9f33f5ffd1590f3c9972a824fbc437d7fefcef22701c9",
-    "research/v26/execution_frontier.json": "3f5562630031808bceee60ffd02aa459e4e3b70c00ad73096947773c272e7f1e",
-    "research/v26/robustness.json": "c32edf1a61caa379c023b4f8f230c940cc60e36c103f2b833727449155df1574",
-    "research/v27/simulation_lab.json": "df008e679c1387a803eecbe0a972a733a270e2e59303e8c2c7f72f998dba2a48",
-    "research/v28/threshold_curves.json": "3e04a498f7a5baddefd81aa606e902a5478f56a3dac5136426feafb4ac218f41",
-    "research/v29/large_sample_daily.json": "21f19e75c44b15e971085511f1d933d1e8bf9b6d88fb417260f883684bcc398d",
-    "research/v29/minute_bridge.json": "5d973c32e100f1087f38e94e5eb7d89dde77d744e62fafd94749e12991898f26",
-    "research/v30/exit_geometry_v30.json": "4b3617b349c8f3618e42bac1301a61c6c99622d98fa05b5247e98bf168444081",
-    "research/v30/large_sample_v30.json": "4717bfa21e0307cd8351c4bde4f05aa186900f0d4f73ce237ece9030c4b6aefa",
-    "research/v31/pressure_state_v31.json": "fd4cd94b4e72d1dc33963e83d4cea676e6541f292849e8074b9af3b130ce7595",
-    "research/v32/state_dependence_v32.json": "27d2328408d0cee9c0f1cdbfba7435e944350ad2fe97230614bdcb3990761bbe"
+    "research/v22/anchor_theory_tests.json": "7452f704343a6fa59e17860bd2ba8ca510f829ba6b9f8a6b38a029e6bd91191d",
+    "research/v23/execution_aware_gap_tests.json": "caaea22a8512b0c6b1cc11a2cf62e0a4fe230920ea7203e91d9d918bd7a01b17",
+    "research/v23/execution_boundary_tests.json": "914b37b4ed8b02faa36bef864c4ff6b8cc9f6b92bb4065611604cdc4aea43d87",
+    "research/v23/live_execution_quality_latest.json": "8121d65c6940df88a8e81cc1bdd7e112d2ede53c44344b4875da516efc67e2e6",
+    "research/v24/theory_extensions.json": "2c803b5ca3a48e37ecaed19e04905f5700fcf035f144dfd9a5ccc65c831eeecd",
+    "research/v25/comparative_statics.json": "8beaf7b25bf8381bfc65f905ffb4e187f803cfcb8d4e2c0c304679cece545272",
+    "research/v26/execution_frontier.json": "54e2ccdeff4ffc2513335e60bd09b6f084b8341fc0d30907a0f417dbcd84d264",
+    "research/v26/robustness.json": "6d9e4317996b568818eba33c9fd3b60713ae93196081c8192c886eabe4fe5a86",
+    "research/v27/simulation_lab.json": "a028d478b9444c6e3246d17e5bda45c197e6e672c0a481aee72f16dfc73b01a6",
+    "research/v28/threshold_curves.json": "72b301046dc24cd0aaa03d4be245b7e3b429d8735b6598c126ec88c67a3e7395",
+    "research/v29/large_sample_daily.json": "ce3f1904326367c3edaafa05ccbf38baa0399c82f1707a8b2d60ad85b5478a37",
+    "research/v29/minute_bridge.json": "bcd01922faa5ef9f765904da56472303313a97cfd36e33da0ffc851b9dee9cc9",
+    "research/v30/exit_geometry_v30.json": "741b878fc6f5112fd9e8a3086fd38ec75ffd5bf57306f5fa1c3a188766513e65",
+    "research/v30/large_sample_v30.json": "b523d5a6600fd135167413190c6c2ae67c998cd94ce3336362bd684d62c87316",
+    "research/v31/pressure_state_v31.json": "d7f8c28145efa816766bfce1518bf730edf2cfbb8c38c73dca0ef277ad4d4d78",
+    "research/v32/state_dependence_v32.json": "f440d3c576a80093430c1a7a149149bc0dcf14fb61d54154971327ac9d51e695"
   }
 }
