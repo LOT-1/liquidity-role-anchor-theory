@@ -2029,6 +2029,17 @@ def check_governance(errors):
                 errors.append('cpcv_gate self-test: unexpected gate status %s' % actual)
         except Exception as exc:
             errors.append('cpcv_gate self-test failed: %s' % exc)
+    # 跨仓口径总控：仅当三仓处于同一工作区时对账，单仓克隆不误报
+    reg_check = os.path.join(ROOT, 'scripts', 'check_master_registry.py')
+    if os.path.isfile(reg_check) and os.path.isdir(os.path.join(ROOT, '..', 'butian')):
+        try:
+            out = subprocess.check_output(
+                [sys.executable, reg_check], cwd=os.path.join(ROOT, 'scripts'),
+                stderr=subprocess.STDOUT, timeout=120)
+            if b'MASTER REGISTRY OK' not in out:
+                errors.append('check_master_registry: unexpected output')
+        except Exception as exc:
+            errors.append('check_master_registry failed: %s' % exc)
 
 
 if __name__ == '__main__':

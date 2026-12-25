@@ -1,0 +1,59 @@
+{
+  "version": "4.1.0",
+  "as_of": "2026-12-25",
+  "purpose": "三仓口径单一事实来源；任何一仓改动成本、执行口径、风险预算或证据等级，必须同步更新本表并通过 check_master_registry.py 对账",
+  "authority_rules": [
+    "成本口径以 butian2/execution_model.py 的 CostModel 为唯一显式定义；历史 35.4bp 的 0.00102 分项未复核前不得改生产回测参数",
+    "执行口径差值即开盘楔子与成交选择偏差；同一比较必须固定同一成本情景与同一持有期",
+    "证据等级遵循 ITERATION_PROTOCOL.md 的 A/B/C；当前全部实证为 B 或 C，A 级预注册确认为 0",
+    "P2 分层样本（86 只、创业板层缺失）仅用于口径对照与方法验证，禁止外推为全市场或生产收益",
+    "F10 当日快照 point_in_time=false；PIT 表仅覆盖 research/pit_fundamentals_2025.csv 内 20 只，未覆盖标的不得声称 PIT"
+  ],
+  "butian": {
+    "cost_bp": {
+      "legacy_round_trip": 35.4,
+      "explicit_post_20230828": 31.2,
+      "explicit_pre_20230828": 36.2,
+      "unexplained_legacy_component": "0.00102 双边未独立复核"
+    },
+    "execution_calibers": ["close_next", "next_open", "limit_price_fill"],
+    "risk_tier_multiplier": {"normal": 1.0, "cautious": 0.6, "defensive": 0.3, "halt": 0.0},
+    "pit": {
+      "file": "research/pit_fundamentals_2025.csv",
+      "codes": 20,
+      "rows": 80,
+      "as_of_rule": "disclosure_date <= trade_date",
+      "f10_point_in_time": false
+    },
+    "p2_sample": {
+      "seed": 20261225,
+      "codes": 86,
+      "failed_codes": 34,
+      "missing_layer": "gem",
+      "start": "2018-01-02",
+      "end": "2026-12-24",
+      "dataset_sha256": "6f2e14592084f8ba",
+      "scope": "口径对照与方法验证，非随机缺失，禁止外推"
+    }
+  },
+  "liquidity-role-anchor-theory": {
+    "evidence_grade_ceiling": "B",
+    "a_grade_confirmed": 0,
+    "historical_trials_floor": 18,
+    "governance": ["research/trial_ledger.csv", "lab/cpcv_gate.py", "ITERATION_PROTOCOL.md"],
+    "cpcv_gate_required": ["n_trials", "pbo", "dsr", "clustered_t", "block_bootstrap"]
+  },
+  "juejin-cb-auction-public": {
+    "execution_reference_annual_pct": {
+      "full": {"close_next": 25.34, "next_open": 23.41, "next_close": 21.72},
+      "since_2023": {"close_next": 18.78, "next_open": 15.97, "next_close": 13.18}
+    },
+    "execution_wedge_pp": {"full": 3.62, "since_2023": 5.60},
+    "privacy": {
+      "sensitive_baseline_blobs": 56,
+      "rewritten_commits": 71,
+      "residual_sensitive_blobs": 0,
+      "public_validation": "PUBLIC VALIDATION OK"
+    }
+  }
+}
